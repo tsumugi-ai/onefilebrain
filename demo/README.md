@@ -15,6 +15,21 @@ statically and it works fully offline.
 
 Then open <http://localhost:8765> in a browser.
 
+## Deploy it (GitHub Pages, one command)
+
+```sh
+./make_deploy.sh        # assembles demo/deploy/ — the exact publishable site
+npx gh-pages -d deploy  # run from demo/; publishes deploy/ as the Pages site
+```
+
+`deploy/` is fully self-contained (13 files, ~7 MB — almost all of it
+the vendored WASM engine): no build step, no CDN, and every reference
+is relative, so it works from any subpath, including a project Pages
+URL. The directory was verified by serving it over HTTP (all assets
+200) and running `test_wasm.mjs` against the deploy tree itself —
+ALL TESTS PASSED. Any static host works the same way: upload the
+contents of `deploy/`.
+
 > Serve over HTTP — do not open `index.html` via `file://`. Browsers refuse to
 > load WASM ES modules from `file://` URLs.
 
@@ -85,3 +100,4 @@ instance answers the episode-5 query. Expected tail: `ALL TESTS PASSED`.
 | `vendor/` | `@relate/relate-wasm` v1.5.0: `relate.js`, `relate_bg.wasm`, `trap.js`, `opfs.js`, `snippets/…/opfs.js` (+ type defs) |
 | `serve.sh` | `python3 -m http.server 8765` in this directory |
 | `test_wasm.mjs` | Node verification test (not loaded by the page) |
+| `make_deploy.sh` / `deploy/` | Assembles / holds the exact static site to publish (see "Deploy it") |

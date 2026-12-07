@@ -1,0 +1,57 @@
+:root{
+  --bg:#0b0f17; --panel:#121826; --panel2:#0f1420; --border:#232c42;
+  --text:#e6ebf5; --muted:#93a0b8; --accent:#5eead4; --accent2:#818cf8;
+  --warn:#fbbf24; --danger:#f87171; --good:#34d399;
+  --c-agent:#f472b6; --c-person:#fbbf24; --c-entity:#38bdf8; --c-episode:#a78bfa; --c-fact:#34d399; --c-artifact:#fb923c;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--accent)}
+header{padding:22px 28px 14px;border-bottom:1px solid var(--border);background:linear-gradient(180deg,#101828,#0b0f17)}
+header h1{margin:0;font-size:30px;letter-spacing:.3px}
+header h1 .brain{color:var(--accent)}
+.tagline{color:var(--muted);font-size:15px;margin-top:4px}
+.statsbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.stat{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:8px 14px;min-width:110px}
+.stat b{display:block;font-size:20px;color:#fff}
+.stat span{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid var(--border);font-size:12px;color:var(--muted)}
+.badge.live{color:var(--good);border-color:#14532d}
+main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(340px,1fr);gap:16px;padding:16px 20px 28px;max-width:1600px;margin:0 auto}
+@media (max-width:980px){main{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px}
+.card h2{margin:0 0 6px;font-size:17px}
+.card h3{margin:14px 0 6px;font-size:14px;color:var(--accent)}
+.sub{color:var(--muted);font-size:13px;margin:0 0 10px}
+#graphWrap{position:relative}
+#graph{width:100%;height:560px;display:block;background:var(--panel2);border:1px solid var(--border);border-radius:10px;cursor:grab}
+#graph:active{cursor:grabbing}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--muted)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+#nodePanel{margin-top:12px;background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:12px;font-size:13px;min-height:74px}
+#nodePanel .np-title{font-weight:700;font-size:14px;margin-bottom:4px}
+#nodePanel table{border-collapse:collapse;width:100%}
+#nodePanel td{padding:2px 6px;vertical-align:top;border-bottom:1px solid #1b2336}
+#nodePanel td.k{color:var(--muted);white-space:nowrap;width:110px}
+.qbtns{display:flex;flex-direction:column;gap:8px}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--border);background:#182136;color:var(--text);padding:10px 12px;text-align:left;transition:border-color .15s,background .15s}
+button:hover{border-color:var(--accent2);background:#1d2947}
+button:disabled{opacity:.45;cursor:wait}
+button .q{font-weight:600;display:block}
+button .d{font-size:12px;color:var(--muted);display:block;margin-top:2px}
+button.primary{background:linear-gradient(135deg,#134e4a,#1e1b4b);border-color:var(--accent);text-align:center;font-weight:700}
+button.danger{border-color:#7f1d1d}
+button.danger:hover{border-color:var(--danger)}
+pre.cypher{background:#0a0e18;border:1px solid var(--border);border-radius:10px;padding:10px 12px;overflow:auto;font-size:12px;line-height:1.5;color:#c4b5fd;white-space:pre-wrap;word-break:break-word;margin:8px 0}
+.answer{background:#0d1f1a;border:1px solid #14532d;border-radius:10px;padding:12px;font-size:14px;line-height:1.55}
+.answer.warnbox{background:#241a05;border-color:#713f12}
+table.res{border-collapse:collapse;width:100%;font-size:12px;margin-top:8px}
+table.res th,table.res td{border:1px solid var(--border);padding:5px 7px;text-align:left;vertical-align:top}
+table.res th{background:#182136;color:var(--muted);font-weight:600}
+.meta{font-size:12px;color:var(--muted);margin-top:8px}
+#log{background:#05070c;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-family:ui-monospace,Consolas,monospace;font-size:12px;line-height:1.7;min-height:44px;white-space:pre-wrap}
+#log .ok{color:var(--good)} #log .hl{color:var(--accent)} #log .wr{color:var(--warn)}
+.err{color:var(--danger)}
+footer{padding:0 28px 24px;color:var(--muted);font-size:12px;max-width:1600px;margin:0 auto}
+.edge-label{font-size:8px;fill:#5b6a88}
+.node-label{font-size:9px;fill:#dbe4f3;pointer-events:none}
