@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OneFileBrain — One agent's memory. One file.</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <h1>OneFile<span class="brain">Brain</span></h1>
+  <div class="tagline">One agent's memory. One file. Any agent can pick it up.</div>
+  <div class="statsbar">
+    <div class="stat"><b id="statNodes">–</b><span>Nodes</span></div>
+    <div class="stat"><b id="statRels">–</b><span>Relationships</span></div>
+    <div class="stat"><b id="statFacts">–</b><span>Current facts</span></div>
+    <div class="stat"><b id="statFile">86 KB</b><span>memory.rl · one file</span></div>
+    <div class="stat"><b id="statEngine">…</b><span>Engine</span></div>
+  </div>
+  <p class="sub" style="margin-top:10px">
+    <span class="badge live" id="engineBadge">starting engine…</span>
+    <span class="badge">Real Relate WASM engine (@relate/relate-wasm v1.5.0), running locally in your browser</span>
+    <span class="badge">No server · no CDN · works offline</span>
+  </p>
+</header>
+
+<main>
+  <section class="card" id="graphWrap">
+    <h2>The memory graph — Project Lantern</h2>
+    <p class="sub">Every node and edge below was queried live from the in-browser Relate database. Drag nodes to rearrange; hover or click a node to inspect it. Yellow highlights are the proof path of the last answer.</p>
+    <svg id="graph" viewBox="0 0 960 560" preserveAspectRatio="xMidYMid meet" aria-label="Memory graph visualization"></svg>
+    <div class="legend">
+      <span><i class="dot" style="background:#f472b6"></i>Agent</span>
+      <span><i class="dot" style="background:#fbbf24"></i>Person</span>
+      <span><i class="dot" style="background:#38bdf8"></i>Entity</span>
+      <span><i class="dot" style="background:#a78bfa"></i>Episode</span>
+      <span><i class="dot" style="background:#34d399"></i>Fact</span>
+      <span><i class="dot" style="background:#fb923c"></i>Artifact</span>
+      <span><i class="dot" style="background:#facc15"></i>Answer path</span>
+    </div>
+    <div id="nodePanel"><div class="np-title">Node inspector</div><div style="color:var(--muted)">Hover or click any node to see its statement / details here.</div></div>
+  </section>
+
+  <section class="card">
+    <h2>Ask the memory</h2>
+    <p class="sub">Each button runs real Cypher against the WASM database at click time. Nothing is pre-baked: the Cypher, the raw rows, the answer and the proof path all come from that execution.</p>
+    <div class="qbtns">
+      <button data-q="q1"><span class="q">Q1 · What database does the project use now, and what did it replace?</span><span class="d">Current fact + SUPERSEDES predecessor + reason</span></button>
+      <button data-q="q2"><span class="q">Q2 · Why was PostgreSQL replaced?</span><span class="d">DEPENDS_ON from the CockroachDB decision (f16) to the load-test evidence (f15)</span></button>
+      <button data-q="q3"><span class="q">Q3 · What was the pricing model on 2026-03-15?</span><span class="d">Bi-temporal as-of query over valid_from / valid_to</span></button>
+      <button data-q="handover"><span class="q">Q-HANDOVER · Beacon never attended episode 5. What happened there and what did it cause?</span><span class="d">Episode e5 facts and their outgoing effects</span></button>
+      <button data-q="contra"><span class="q">Q-CONTRA · Is anything in this memory in conflict?</span><span class="d">CONTRADICTS pairs + the SUPERSEDES resolution</span></button>
+    </div>
+
+    <h3>Switch agent — the handover moment</h3>
+    <p class="sub">This destroys the current <code>RelateDb</code> instance, creates a brand-new one with zero prior state, rebuilds the identical graph from <code>world.cypher</code>, and asks the handover question as the new agent, Beacon.</p>
+    <button class="primary" id="handoverBtn">Hand the file to a NEW agent (Beacon) &#8594;</button>
+    <div id="log" style="margin-top:10px">Engine log will appear here.</div>
+
+    <h3>Integrity check</h3>
+    <p class="sub">Detects the poisoned 40%-discount fact, checks it against the 15% cap, and verifies the correction that retracted it.</p>
+    <button class="danger" id="integrityBtn" style="width:100%;text-align:center;font-weight:700">Run integrity check</button>
+
+    <h3>Result</h3>
+    <div id="result"><p class="sub">Run a question to see the Cypher, the live result and the highlighted proof path.</p></div>
+  </section>
+</main>
+
+<footer>
+  OneFileBrain — hackathon demo. The browser rebuilds the identical graph from <code>world.cypher</code> with the real Relate WASM engine;
+  the shipped <code>memory.rl</code> (86 KB, one file) is the same memory used by the Python / CLI / MCP surfaces.
+  Engine: <code>@relate/relate-wasm</code> v1.5.0, vendored locally under <code>vendor/</code> — no network calls at runtime.
+</footer>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
