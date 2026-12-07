@@ -213,11 +213,14 @@ https://relatedb.ai) is needed **only** for the CLI and MCP surfaces —
 `make build`, `make test`, `make benchmark`, `make switch` and
 `make demo` run on Python + the vendored WASM package alone.
 Everything else is in the repo. (`make setup` in the judges' path
-above is exactly the `pip install` below; the Makefile's `PY`
-variable selects the interpreter, default `python3`.)
+above creates a local `.venv` and installs the requirements into
+it — this avoids PEP 668 "externally managed environment" refusals
+on stock Debian/Ubuntu Pythons. All other `make` targets then run
+on `.venv/bin/python`; override with `make PY=python3 …` if you
+prefer your own interpreter with the requirements installed.)
 
 ```sh
-pip install -r requirements.txt          # relate-db + pytest (= make setup)
+make setup                               # .venv + relate-db + pytest
 make build                               # rebuild both stores + Cypher exports
 make test                                # test suite: ingest, recall, supersession, benchmarks, agent tasks, handover
 make benchmark                           # all three sealed evaluations -> benchmark/results.md

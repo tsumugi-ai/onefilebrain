@@ -1,4 +1,6 @@
-PY ?= python3
+SYS_PY ?= python3
+VENV := .venv
+PY ?= $(VENV)/bin/python
 export PYTHONPATH := src
 
 SEALED_HASH := 00965608eab5baa0899e71eca29ee7d3db7da2cd1d724baf1ae900cdf6863037
@@ -7,7 +9,8 @@ SEALED_HASH_TASKS := 10ed20f930dba7edc354a3890099781519d7952ad04a301a60254e2ec38
 
 .PHONY: setup build benchmark demo test switch clean
 
-setup:  ## install dependencies (relate-db, pytest)
+setup:  ## create .venv and install dependencies (relate-db, pytest)
+	$(SYS_PY) -m venv $(VENV)
 	$(PY) -m pip install -r requirements.txt
 
 build:  ## (re)build the persistent memory stores + Cypher exports
