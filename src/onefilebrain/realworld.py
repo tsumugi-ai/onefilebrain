@@ -9,10 +9,14 @@ whose value changed over time. `valid_from` is the date the value took
 effect; a superseding fact closes its predecessor's window, exactly as
 in the Lantern world.
 
-Two recorder agents ran four "recording sessions" (episodes): Scribe
+Two recorder agents ran six "recording sessions" (episodes): Scribe
 recorded the baseline and the 2023/2024 changes; Herald recorded the
-2025 changes. Episode dates are the recording dates; fact dates are the
-effective dates.
+2025 changes; two later backfill sessions (we5, we6) filled in older
+history. Episode dates are the recording dates; fact dates are the
+effective dates. The v2 expansion (realworld_ext.py) grows the suite
+to 318 facts in 135 chains and adds documented DEPENDS_ON relations
+between real facts (framework -> runtime, product -> bundled OS,
+distribution -> kernel).
 
 No fact here is invented. Dates are effective dates as reported by the
 cited source (inauguration / election / release / final dates).
@@ -36,6 +40,12 @@ EPISODES = [
     {"id": "we4", "n": 4, "date": "2025-12-20", "agent": "herald",
      "title": "2025 changes recorded",
      "summary": "Changes that took effect during 2025, recorded by a different agent harness (Herald) from the same memory file."},
+    {"id": "we5", "n": 5, "date": "2026-01-15", "agent": "herald",
+     "title": "Deep archive backfill",
+     "summary": "Older history backfilled from the public record in January 2026: long-running office holders, founders, and earlier releases that predate the baseline snapshot."},
+    {"id": "we6", "n": 6, "date": "2026-06-15", "agent": "scribe",
+     "title": "Archive backfill, second pass",
+     "summary": "Remaining gaps in the record backfilled in June 2026: interim office holders, award winners and champions the first sessions missed."},
 ]
 
 PEOPLE = []
@@ -322,6 +332,14 @@ CHAINS = [
     ]),
 ]
 
+# v2 expansion: 106 further chains live in realworld_ext.py under the
+# same contract (real facts, source notes, verbatim values). They are
+# appended after the original 29 chains so the original fact ids
+# (r01..r81) are unchanged; new facts continue from r82.
+from .realworld_ext import EXT_CHAINS, DEPENDENCIES
+
+CHAINS = CHAINS + EXT_CHAINS
+
 ENTITIES = [
     {"id": c[0], "name": c[1], "kind": c[2]} for c in CHAINS
 ]
@@ -340,6 +358,17 @@ for entity_id, _name, _kind, predicate, source, entries in CHAINS:
             "supersedes": prev_id, "reason": reason, "source": source,
         })
         prev_id = fid
+
+# Resolve the documented dependency relations declared in
+# realworld_ext.DEPENDENCIES ((entity, value) refs) into fact ids.
+_BY_REF = {}
+for _f in FACTS:
+    _BY_REF.setdefault((_f["entity"], _f["value"]), []).append(_f)
+for _dependent_ref, _dep_refs in DEPENDENCIES:
+    _dependent = _BY_REF[_dependent_ref][0]
+    for _ref in _dep_refs:
+        _candidates = [c for c in _BY_REF[_ref] if c["id"] != _dependent["id"]]
+        _dependent["depends_on"].append(_candidates[0]["id"])
 
 
 def valid_to_map():

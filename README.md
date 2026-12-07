@@ -129,21 +129,28 @@ make setup && make build && make benchmark
 
 ## Two more sealed evaluations
 
-### Suite 2 — real-world facts (46 questions)
+### Suite 2 — real-world facts (177 questions)
 
 The Lantern world is fictional, so suite 2 asks the same kinds of
-questions over **real, verifiable changing-world facts**: 81 facts in
-29 chains (office holders, software versions, reigning champions) in
-`src/onefilebrain/realworld.py`. Every fact carries a **source note**
-naming where a judge can verify it (gov.uk, python.org, fifa.com, …),
-and its supersession history is the real one. Categories: current,
-as-of, supersession, provenance. The flat condition sees the same
-facts as text lines — statement, source note, and recording session —
-so the only difference is, again, structure. Sealed SHA-256 of
-`benchmark/real_questions.json`, recorded here before its official run:
+questions over **real, verifiable changing-world facts**: 318 facts in
+135 chains (office holders, CEOs, software versions, reigning
+champions, award winners) in `src/onefilebrain/realworld.py` and
+`src/onefilebrain/realworld_ext.py`. Every fact carries a **source
+note** naming where a judge can verify it (gov.uk, python.org,
+fifa.com, …), and its supersession history is the real one. Suite 2
+also carries **documented DEPENDS_ON relations between real facts**
+(Django's supported Python versions, the Go release each Kubernetes
+version was built with, the iOS each iPhone Pro shipped with, the
+longterm kernel inside Debian 13 and Android 16), so it adds
+dependency and impact questions to the original four categories:
+current, as-of, supersession, provenance. The flat condition sees the
+same facts as text lines — statement, source note, and recording
+session — so the only difference is, again, structure. Sealed SHA-256
+of `benchmark/real_questions.json`, recorded here before its official
+run:
 
 ```
-4cc9e4394562713de4f3251db6177081b1af5671aa60db3e993d3d1165a3ef34
+55c5e1fb8b4881061981a12d815785cb7f1c402ea1175e379c34f97e8b6f77d1
 ```
 
 ### Agent-level task evaluation (7 tasks)
@@ -238,8 +245,9 @@ Configs for Claude Code / Claude Desktop / Cursor:
   used by the browser demo, and by CLI users to rebuild the store:
   `relate query --database copy.rl < data/world.cypher` (verified: it
   reproduces the same 74 nodes / 166 relationships).
-- **`data/real_memory.rl`** — the real-world suite's store (81 real
-  facts, 29 chains), built from `src/onefilebrain/realworld.py`;
+- **`data/real_memory.rl`** — the real-world suite's store (318 real
+  facts, 135 chains, 461 nodes / 836 relationships), built from
+  `src/onefilebrain/realworld.py` + `realworld_ext.py`;
   `data/real_world.cypher` is its Cypher export.
 - `benchmark/questions.json` — the sealed Lantern question set;
   `benchmark/real_questions.json` — the sealed real-world question set;
@@ -254,7 +262,7 @@ Configs for Claude Code / Claude Desktop / Cursor:
 
 ```
 src/onefilebrain/  model.py (schema) · world.py (Lantern world, source of truth)
-                   realworld.py (81 real source-cited facts, 29 chains)
+                   realworld.py + realworld_ext.py (318 real source-cited facts, 135 chains)
                    ingest.py (.rl builder + Cypher export + contradiction derivation)
                    recall.py (graph recall API) · baseline.py (BM25 flat memory)
                    benchmark.py (sealed recall runner) · agentbench.py (sealed task runner)

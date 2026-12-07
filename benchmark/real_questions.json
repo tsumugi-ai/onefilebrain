@@ -1,6 +1,6 @@
 {
- "name": "OneFileBrain real-world recall benchmark v1",
- "notes": "Questions over REAL changing-world facts (81 facts, 29 chains: office holders, software versions, reigning champions), every fact carrying a source note in src/onefilebrain/realworld.py naming where a judge can verify it. Graph condition: recall API over the Relate store built from that fact base. Flat condition: BM25 top-5 over the same facts as dated text lines (statement + source note + recording session), answers extracted from retrieved lines only. A question is correct only if every expected field matches.",
+ "name": "OneFileBrain real-world recall benchmark v2",
+ "notes": "Questions over REAL changing-world facts (318 facts, 135 chains: office holders, software versions, reigning champions, award winners), every fact carrying a source note in src/onefilebrain/realworld.py + realworld_ext.py naming where a judge can verify it. v2 adds dependency and impact questions over documented DEPENDS_ON relations between real facts. Graph condition: recall API over the Relate store. Flat condition: BM25 top-5 over the same facts as dated text lines (statement + source note + recording session), answers extracted from retrieved lines only. A question is correct only if every expected field matches.",
  "questions": [
   {
    "baseline_candidates": {
@@ -2215,6 +2215,4784 @@
    },
    "id": "rq46",
    "question": "Which source is cited for the current Apple CEO fact?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Emmanuel Macron",
+       "Emmanuel Macron"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Emmanuel Macron"
+   },
+   "graph": {
+    "args": {
+     "entity": "france",
+     "predicate": "president"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq47",
+   "question": "Who is the President of France now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Justin Trudeau",
+       "Justin Trudeau"
+      ],
+      [
+       "Mark Carney",
+       "Mark Carney"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Mark Carney"
+   },
+   "graph": {
+    "args": {
+     "entity": "canada",
+     "predicate": "prime_minister"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq48",
+   "question": "Who is the Prime Minister of Canada now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Scott Morrison",
+       "Scott Morrison"
+      ],
+      [
+       "Anthony Albanese",
+       "Anthony Albanese"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Anthony Albanese"
+   },
+   "graph": {
+    "args": {
+     "entity": "australia",
+     "predicate": "prime_minister"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq49",
+   "question": "Who is the Prime Minister of Australia now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Narendra Modi",
+       "Narendra Modi"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Narendra Modi"
+   },
+   "graph": {
+    "args": {
+     "entity": "india",
+     "predicate": "prime_minister"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq50",
+   "question": "Who is the Prime Minister of India now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Jair Bolsonaro",
+       "Jair Bolsonaro"
+      ],
+      [
+       "Luiz Inácio Lula da Silva",
+       "Luiz Inácio Lula da Silva"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Luiz Inácio Lula da Silva"
+   },
+   "graph": {
+    "args": {
+     "entity": "brazil",
+     "predicate": "president"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq51",
+   "question": "Who is the President of Brazil now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Yoon Suk Yeol",
+       "Yoon Suk Yeol"
+      ],
+      [
+       "Lee Jae-myung",
+       "Lee Jae-myung"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Lee Jae-myung"
+   },
+   "graph": {
+    "args": {
+     "entity": "south-korea",
+     "predicate": "president"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq52",
+   "question": "Who is the President of South Korea now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Mario Draghi",
+       "Mario Draghi"
+      ],
+      [
+       "Giorgia Meloni",
+       "Giorgia Meloni"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Giorgia Meloni"
+   },
+   "graph": {
+    "args": {
+     "entity": "italy",
+     "predicate": "prime_minister"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq53",
+   "question": "Who is the Prime Minister of Italy now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Mark Rutte",
+       "Mark Rutte"
+      ],
+      [
+       "Dick Schoof",
+       "Dick Schoof"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Dick Schoof"
+   },
+   "graph": {
+    "args": {
+     "entity": "netherlands",
+     "predicate": "prime_minister"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq54",
+   "question": "Who is the Prime Minister of Netherlands now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Mateusz Morawiecki",
+       "Mateusz Morawiecki"
+      ],
+      [
+       "Donald Tusk",
+       "Donald Tusk"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Donald Tusk"
+   },
+   "graph": {
+    "args": {
+     "entity": "poland",
+     "predicate": "prime_minister"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq55",
+   "question": "Who is the Prime Minister of Poland now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Ursula von der Leyen",
+       "Ursula von der Leyen"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Ursula von der Leyen"
+   },
+   "graph": {
+    "args": {
+     "entity": "eu-commission",
+     "predicate": "president"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq56",
+   "question": "Who is the President of European Commission now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "António Guterres",
+       "António Guterres"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "António Guterres"
+   },
+   "graph": {
+    "args": {
+     "entity": "un",
+     "predicate": "secretary_general"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq57",
+   "question": "Who is the Secretary-General of United Nations now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Tedros Adhanom Ghebreyesus",
+       "Tedros Adhanom Ghebreyesus"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Tedros Adhanom Ghebreyesus"
+   },
+   "graph": {
+    "args": {
+     "entity": "who",
+     "predicate": "director_general"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq58",
+   "question": "Who is the Director-General of World Health Organization now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Kristalina Georgieva",
+       "Kristalina Georgieva"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Kristalina Georgieva"
+   },
+   "graph": {
+    "args": {
+     "entity": "imf",
+     "predicate": "managing_director"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq59",
+   "question": "Who is the Managing Director of International Monetary Fund now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "David Malpass",
+       "David Malpass"
+      ],
+      [
+       "Ajay Banga",
+       "Ajay Banga"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Ajay Banga"
+   },
+   "graph": {
+    "args": {
+     "entity": "world-bank",
+     "predicate": "president"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq60",
+   "question": "Who is the President of World Bank now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Jerome Powell",
+       "Jerome Powell"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Jerome Powell"
+   },
+   "graph": {
+    "args": {
+     "entity": "fed",
+     "predicate": "chair"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq61",
+   "question": "Who is the Chair of Federal Reserve now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Haruhiko Kuroda",
+       "Haruhiko Kuroda"
+      ],
+      [
+       "Kazuo Ueda",
+       "Kazuo Ueda"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Kazuo Ueda"
+   },
+   "graph": {
+    "args": {
+     "entity": "boj",
+     "predicate": "governor"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq62",
+   "question": "Who is the Governor of Bank of Japan now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Jens Stoltenberg",
+       "Jens Stoltenberg"
+      ],
+      [
+       "Mark Rutte",
+       "Mark Rutte"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Mark Rutte"
+   },
+   "graph": {
+    "args": {
+     "entity": "nato",
+     "predicate": "secretary_general"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq63",
+   "question": "Who is the Secretary-General of NATO now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Jacinda Ardern",
+       "Jacinda Ardern"
+      ],
+      [
+       "Chris Hipkins",
+       "Chris Hipkins"
+      ],
+      [
+       "Christopher Luxon",
+       "Christopher Luxon"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Christopher Luxon"
+   },
+   "graph": {
+    "args": {
+     "entity": "new-zealand",
+     "predicate": "prime_minister"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq64",
+   "question": "Who is the Prime Minister of New Zealand now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Andrés Manuel López Obrador",
+       "Andrés Manuel López Obrador"
+      ],
+      [
+       "Claudia Sheinbaum",
+       "Claudia Sheinbaum"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Claudia Sheinbaum"
+   },
+   "graph": {
+    "args": {
+     "entity": "mexico",
+     "predicate": "president"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq65",
+   "question": "Who is the President of Mexico now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Alberto Fernández",
+       "Alberto Fernández"
+      ],
+      [
+       "Javier Milei",
+       "Javier Milei"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Javier Milei"
+   },
+   "graph": {
+    "args": {
+     "entity": "argentina",
+     "predicate": "president"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq66",
+   "question": "Who is the President of Argentina now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Naftali Bennett",
+       "Naftali Bennett"
+      ],
+      [
+       "Yair Lapid",
+       "Yair Lapid"
+      ],
+      [
+       "Benjamin Netanyahu",
+       "Benjamin Netanyahu"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Benjamin Netanyahu"
+   },
+   "graph": {
+    "args": {
+     "entity": "israel",
+     "predicate": "prime_minister"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq67",
+   "question": "Who is the Prime Minister of Israel now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Joko Widodo",
+       "Joko Widodo"
+      ],
+      [
+       "Prabowo Subianto",
+       "Prabowo Subianto"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Prabowo Subianto"
+   },
+   "graph": {
+    "args": {
+     "entity": "indonesia",
+     "predicate": "president"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq68",
+   "question": "Who is the President of Indonesia now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Queen Margrethe II",
+       "Queen Margrethe II"
+      ],
+      [
+       "King Frederik X",
+       "King Frederik X"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "King Frederik X"
+   },
+   "graph": {
+    "args": {
+     "entity": "denmark-monarchy",
+     "predicate": "monarch"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq69",
+   "question": "Who is the monarch of Denmark (monarchy) now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Sauli Niinistö",
+       "Sauli Niinistö"
+      ],
+      [
+       "Alexander Stubb",
+       "Alexander Stubb"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Alexander Stubb"
+   },
+   "graph": {
+    "args": {
+     "entity": "finland",
+     "predicate": "president"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq70",
+   "question": "Who is the President of Finland now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Akio Toyoda",
+       "Akio Toyoda"
+      ],
+      [
+       "Koji Sato",
+       "Koji Sato"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Koji Sato"
+   },
+   "graph": {
+    "args": {
+     "entity": "toyota",
+     "predicate": "ceo"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq71",
+   "question": "Who is the CEO of Toyota now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Ben van Beurden",
+       "Ben van Beurden"
+      ],
+      [
+       "Wael Sawan",
+       "Wael Sawan"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Wael Sawan"
+   },
+   "graph": {
+    "args": {
+     "entity": "shell",
+     "predicate": "ceo"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq72",
+   "question": "Who is the CEO of Shell now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Herbert Diess",
+       "Herbert Diess"
+      ],
+      [
+       "Oliver Blume",
+       "Oliver Blume"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Oliver Blume"
+   },
+   "graph": {
+    "args": {
+     "entity": "volkswagen",
+     "predicate": "ceo"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq73",
+   "question": "Who is the CEO of Volkswagen Group now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Pat Gelsinger",
+       "Pat Gelsinger"
+      ],
+      [
+       "Lip-Bu Tan",
+       "Lip-Bu Tan"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Lip-Bu Tan"
+   },
+   "graph": {
+    "args": {
+     "entity": "intel",
+     "predicate": "ceo"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq74",
+   "question": "Who is the CEO of Intel now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Dave Calhoun",
+       "Dave Calhoun"
+      ],
+      [
+       "Kelly Ortberg",
+       "Kelly Ortberg"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Kelly Ortberg"
+   },
+   "graph": {
+    "args": {
+     "entity": "boeing",
+     "predicate": "ceo"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq75",
+   "question": "Who is the CEO of Boeing now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "John Donahoe",
+       "John Donahoe"
+      ],
+      [
+       "Elliott Hill",
+       "Elliott Hill"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Elliott Hill"
+   },
+   "graph": {
+    "args": {
+     "entity": "nike",
+     "predicate": "ceo"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq76",
+   "question": "Who is the CEO of Nike now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Kevin Johnson",
+       "Kevin Johnson"
+      ],
+      [
+       "Howard Schultz",
+       "Howard Schultz"
+      ],
+      [
+       "Laxman Narasimhan",
+       "Laxman Narasimhan"
+      ],
+      [
+       "Brian Niccol",
+       "Brian Niccol"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Brian Niccol"
+   },
+   "graph": {
+    "args": {
+     "entity": "starbucks",
+     "predicate": "ceo"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq77",
+   "question": "Who is the CEO of Starbucks now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Sam Altman",
+       "Sam Altman"
+      ],
+      [
+       "Mira Murati",
+       "Mira Murati"
+      ],
+      [
+       "Sam Altman",
+       "Sam Altman"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Sam Altman"
+   },
+   "graph": {
+    "args": {
+     "entity": "openai",
+     "predicate": "ceo"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq78",
+   "question": "Who is the CEO of OpenAI now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Jack Dorsey",
+       "Jack Dorsey"
+      ],
+      [
+       "Parag Agrawal",
+       "Parag Agrawal"
+      ],
+      [
+       "Elon Musk",
+       "Elon Musk"
+      ],
+      [
+       "Linda Yaccarino",
+       "Linda Yaccarino"
+      ],
+      [
+       "Elon Musk",
+       "Elon Musk"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Elon Musk"
+   },
+   "graph": {
+    "args": {
+     "entity": "x-corp",
+     "predicate": "ceo"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq79",
+   "question": "Who is the CEO of X (formerly Twitter) now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Go 1.21",
+       "Go 1.21"
+      ],
+      [
+       "Go 1.22",
+       "Go 1.22"
+      ],
+      [
+       "Go 1.23",
+       "Go 1.23"
+      ],
+      [
+       "Go 1.24",
+       "Go 1.24"
+      ],
+      [
+       "Go 1.25",
+       "Go 1.25"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Go 1.25"
+   },
+   "graph": {
+    "args": {
+     "entity": "go",
+     "predicate": "latest_version"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq80",
+   "question": "What is the latest version of Go (programming language) now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Ruby 3.2",
+       "Ruby 3.2"
+      ],
+      [
+       "Ruby 3.3",
+       "Ruby 3.3"
+      ],
+      [
+       "Ruby 3.4",
+       "Ruby 3.4"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Ruby 3.4"
+   },
+   "graph": {
+    "args": {
+     "entity": "ruby",
+     "predicate": "latest_version"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq81",
+   "question": "What is the latest version of Ruby (programming language) now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "React 18",
+       "React 18"
+      ],
+      [
+       "React 19",
+       "React 19"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "React 19"
+   },
+   "graph": {
+    "args": {
+     "entity": "react",
+     "predicate": "latest_version"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq82",
+   "question": "What is the latest version of React now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Kubernetes 1.29",
+       "Kubernetes 1.29"
+      ],
+      [
+       "Kubernetes 1.30",
+       "Kubernetes 1.30"
+      ],
+      [
+       "Kubernetes 1.31",
+       "Kubernetes 1.31"
+      ],
+      [
+       "Kubernetes 1.32",
+       "Kubernetes 1.32"
+      ],
+      [
+       "Kubernetes 1.33",
+       "Kubernetes 1.33"
+      ],
+      [
+       "Kubernetes 1.34",
+       "Kubernetes 1.34"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Kubernetes 1.34"
+   },
+   "graph": {
+    "args": {
+     "entity": "kubernetes",
+     "predicate": "latest_version"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq83",
+   "question": "What is the latest version of Kubernetes now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "PostgreSQL 15",
+       "PostgreSQL 15"
+      ],
+      [
+       "PostgreSQL 16",
+       "PostgreSQL 16"
+      ],
+      [
+       "PostgreSQL 17",
+       "PostgreSQL 17"
+      ],
+      [
+       "PostgreSQL 18",
+       "PostgreSQL 18"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "PostgreSQL 18"
+   },
+   "graph": {
+    "args": {
+     "entity": "postgresql",
+     "predicate": "latest_version"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq84",
+   "question": "What is the latest version of PostgreSQL now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "MongoDB 7.0",
+       "MongoDB 7.0"
+      ],
+      [
+       "MongoDB 8.0",
+       "MongoDB 8.0"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "MongoDB 8.0"
+   },
+   "graph": {
+    "args": {
+     "entity": "mongodb",
+     "predicate": "latest_version"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq85",
+   "question": "What is the latest version of MongoDB now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Linux 5.15 (longterm)",
+       "Linux 5.15 (longterm)"
+      ],
+      [
+       "Linux 6.1 (longterm)",
+       "Linux 6.1 (longterm)"
+      ],
+      [
+       "Linux 6.6 (longterm)",
+       "Linux 6.6 (longterm)"
+      ],
+      [
+       "Linux 6.12 (longterm)",
+       "Linux 6.12 (longterm)"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Linux 6.12 (longterm)"
+   },
+   "graph": {
+    "args": {
+     "entity": "linux-kernel",
+     "predicate": "current_longterm"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq86",
+   "question": "What is the current longterm Linux kernel?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Debian 11 (Bullseye)",
+       "Debian 11 (Bullseye)"
+      ],
+      [
+       "Debian 12 (Bookworm)",
+       "Debian 12 (Bookworm)"
+      ],
+      [
+       "Debian 13 (Trixie)",
+       "Debian 13 (Trixie)"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Debian 13 (Trixie)"
+   },
+   "graph": {
+    "args": {
+     "entity": "debian",
+     "predicate": "latest_version"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq87",
+   "question": "What is the latest version of Debian now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Windows 10",
+       "Windows 10"
+      ],
+      [
+       "Windows 11",
+       "Windows 11"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Windows 11"
+   },
+   "graph": {
+    "args": {
+     "entity": "windows",
+     "predicate": "latest_version"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq88",
+   "question": "What is the latest version of Windows (client) now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "macOS Ventura",
+       "macOS Ventura"
+      ],
+      [
+       "macOS Sonoma",
+       "macOS Sonoma"
+      ],
+      [
+       "macOS Sequoia",
+       "macOS Sequoia"
+      ],
+      [
+       "macOS Tahoe 26",
+       "macOS Tahoe 26"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "macOS Tahoe 26"
+   },
+   "graph": {
+    "args": {
+     "entity": "macos",
+     "predicate": "latest_version"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq89",
+   "question": "What is the latest version of macOS now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Django 4.2 LTS",
+       "Django 4.2 LTS"
+      ],
+      [
+       "Django 5.2 LTS",
+       "Django 5.2 LTS"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Django 5.2 LTS"
+   },
+   "graph": {
+    "args": {
+     "entity": "django",
+     "predicate": "current_lts"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq90",
+   "question": "What is the current LTS release of Django?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Java 17 LTS",
+       "Java 17 LTS"
+      ],
+      [
+       "Java 21 LTS",
+       "Java 21 LTS"
+      ],
+      [
+       "Java 25 LTS",
+       "Java 25 LTS"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Java 25 LTS"
+   },
+   "graph": {
+    "args": {
+     "entity": "java",
+     "predicate": "latest_lts"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq91",
+   "question": "What is the latest LTS release of Java (OpenJDK LTS) now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       ".NET 7",
+       ".NET 7"
+      ],
+      [
+       ".NET 8",
+       ".NET 8"
+      ],
+      [
+       ".NET 9",
+       ".NET 9"
+      ],
+      [
+       ".NET 10",
+       ".NET 10"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": ".NET 10"
+   },
+   "graph": {
+    "args": {
+     "entity": "dotnet",
+     "predicate": "latest_version"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq92",
+   "question": "What is the latest version of .NET now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Swift 5.9",
+       "Swift 5.9"
+      ],
+      [
+       "Swift 6.0",
+       "Swift 6.0"
+      ],
+      [
+       "Swift 6.1",
+       "Swift 6.1"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Swift 6.1"
+   },
+   "graph": {
+    "args": {
+     "entity": "swift",
+     "predicate": "latest_version"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq93",
+   "question": "What is the latest version of Swift (programming language) now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Kotlin 1.9",
+       "Kotlin 1.9"
+      ],
+      [
+       "Kotlin 2.0",
+       "Kotlin 2.0"
+      ],
+      [
+       "Kotlin 2.1",
+       "Kotlin 2.1"
+      ],
+      [
+       "Kotlin 2.2",
+       "Kotlin 2.2"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Kotlin 2.2"
+   },
+   "graph": {
+    "args": {
+     "entity": "kotlin",
+     "predicate": "latest_version"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq94",
+   "question": "What is the latest version of Kotlin now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "PHP 8.2",
+       "PHP 8.2"
+      ],
+      [
+       "PHP 8.3",
+       "PHP 8.3"
+      ],
+      [
+       "PHP 8.4",
+       "PHP 8.4"
+      ],
+      [
+       "PHP 8.5",
+       "PHP 8.5"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "PHP 8.5"
+   },
+   "graph": {
+    "args": {
+     "entity": "php",
+     "predicate": "latest_version"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq95",
+   "question": "What is the latest version of PHP now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Kansas City Chiefs",
+       "Kansas City Chiefs"
+      ],
+      [
+       "Kansas City Chiefs",
+       "Kansas City Chiefs"
+      ],
+      [
+       "Philadelphia Eagles",
+       "Philadelphia Eagles"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Philadelphia Eagles"
+   },
+   "graph": {
+    "args": {
+     "entity": "nfl",
+     "predicate": "reigning_champion"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq96",
+   "question": "Which team is the reigning Super Bowl champion?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Vegas Golden Knights",
+       "Vegas Golden Knights"
+      ],
+      [
+       "Florida Panthers",
+       "Florida Panthers"
+      ],
+      [
+       "Florida Panthers",
+       "Florida Panthers"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Florida Panthers"
+   },
+   "graph": {
+    "args": {
+     "entity": "stanley-cup",
+     "predicate": "reigning_champion"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq97",
+   "question": "Which team is the reigning Stanley Cup champion?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Las Vegas Aces",
+       "Las Vegas Aces"
+      ],
+      [
+       "New York Liberty",
+       "New York Liberty"
+      ],
+      [
+       "Las Vegas Aces",
+       "Las Vegas Aces"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Las Vegas Aces"
+   },
+   "graph": {
+    "args": {
+     "entity": "wnba",
+     "predicate": "reigning_champion"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq98",
+   "question": "Which team is the reigning WNBA champion?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Red Bull Racing",
+       "Red Bull Racing"
+      ],
+      [
+       "McLaren",
+       "McLaren"
+      ],
+      [
+       "McLaren",
+       "McLaren"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "McLaren"
+   },
+   "graph": {
+    "args": {
+     "entity": "f1-constructors",
+     "predicate": "world_champion"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq99",
+   "question": "Which team is the reigning Formula One Constructors' Champion?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Francesco Bagnaia",
+       "Francesco Bagnaia"
+      ],
+      [
+       "Jorge Martín",
+       "Jorge Martín"
+      ],
+      [
+       "Marc Márquez",
+       "Marc Márquez"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Marc Márquez"
+   },
+   "graph": {
+    "args": {
+     "entity": "motogp",
+     "predicate": "world_champion"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq100",
+   "question": "Who is the reigning MotoGP World Champion?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "England",
+       "England"
+      ],
+      [
+       "Australia",
+       "Australia"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Australia"
+   },
+   "graph": {
+    "args": {
+     "entity": "cricket-world-cup",
+     "predicate": "reigning_champion"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq101",
+   "question": "Which team is the reigning ICC Cricket World Cup champion?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Italy",
+       "Italy"
+      ],
+      [
+       "Spain",
+       "Spain"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Spain"
+   },
+   "graph": {
+    "args": {
+     "entity": "uefa-euro",
+     "predicate": "reigning_champion"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq102",
+   "question": "Which team is the reigning UEFA European Championship champion?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Tokyo",
+       "Tokyo"
+      ],
+      [
+       "Paris",
+       "Paris"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Paris"
+   },
+   "graph": {
+    "args": {
+     "entity": "olympics-summer",
+     "predicate": "most_recent_host"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq103",
+   "question": "Which city hosted the most recent Summer Olympic Games?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Lionel Messi",
+       "Lionel Messi"
+      ],
+      [
+       "Rodri",
+       "Rodri"
+      ],
+      [
+       "Ousmane Dembélé",
+       "Ousmane Dembélé"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Ousmane Dembélé"
+   },
+   "graph": {
+    "args": {
+     "entity": "ballon-dor",
+     "predicate": "latest_winner"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq104",
+   "question": "Who is the most recent Ballon d'Or winner?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Caleb Williams",
+       "Caleb Williams"
+      ],
+      [
+       "Jayden Daniels",
+       "Jayden Daniels"
+      ],
+      [
+       "Travis Hunter",
+       "Travis Hunter"
+      ],
+      [
+       "Fernando Mendoza",
+       "Fernando Mendoza"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Fernando Mendoza"
+   },
+   "graph": {
+    "args": {
+     "entity": "heisman",
+     "predicate": "latest_winner"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq105",
+   "question": "Who is the most recent Heisman Trophy winner?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Markéta Vondroušová",
+       "Markéta Vondroušová"
+      ],
+      [
+       "Barbora Krejčíková",
+       "Barbora Krejčíková"
+      ],
+      [
+       "Iga Świątek",
+       "Iga Świątek"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Iga Świątek"
+   },
+   "graph": {
+    "args": {
+     "entity": "wimbledon-women",
+     "predicate": "reigning_champion"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq106",
+   "question": "Who is the reigning Wimbledon women's singles champion?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Novak Djokovic",
+       "Novak Djokovic"
+      ],
+      [
+       "Jannik Sinner",
+       "Jannik Sinner"
+      ],
+      [
+       "Carlos Alcaraz",
+       "Carlos Alcaraz"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Carlos Alcaraz"
+   },
+   "graph": {
+    "args": {
+     "entity": "us-open-tennis",
+     "predicate": "reigning_champion"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq107",
+   "question": "Who is the reigning US Open men's singles champion?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Jon Rahm",
+       "Jon Rahm"
+      ],
+      [
+       "Scottie Scheffler",
+       "Scottie Scheffler"
+      ],
+      [
+       "Rory McIlroy",
+       "Rory McIlroy"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Rory McIlroy"
+   },
+   "graph": {
+    "args": {
+     "entity": "masters-golf",
+     "predicate": "reigning_champion"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq108",
+   "question": "Who is the reigning Masters champion in golf?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Chennai Super Kings",
+       "Chennai Super Kings"
+      ],
+      [
+       "Kolkata Knight Riders",
+       "Kolkata Knight Riders"
+      ],
+      [
+       "Royal Challengers Bengaluru",
+       "Royal Challengers Bengaluru"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Royal Challengers Bengaluru"
+   },
+   "graph": {
+    "args": {
+     "entity": "ipl",
+     "predicate": "reigning_champion"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq109",
+   "question": "Which team is the reigning Indian Premier League champion?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Jon Fosse",
+       "Jon Fosse"
+      ],
+      [
+       "Han Kang",
+       "Han Kang"
+      ],
+      [
+       "László Krasznahorkai",
+       "László Krasznahorkai"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "László Krasznahorkai"
+   },
+   "graph": {
+    "args": {
+     "entity": "nobel-literature",
+     "predicate": "latest_laureate"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq110",
+   "question": "Who is the most recent laureate of Nobel Prize in Literature now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Pierre Agostini, Ferenc Krausz and Anne L'Huillier",
+       "Pierre Agostini, Ferenc Krausz and Anne L'Huillier"
+      ],
+      [
+       "John Hopfield and Geoffrey Hinton",
+       "John Hopfield and Geoffrey Hinton"
+      ],
+      [
+       "John Clarke, Michel Devoret and John Martinis",
+       "John Clarke, Michel Devoret and John Martinis"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "John Clarke, Michel Devoret and John Martinis"
+   },
+   "graph": {
+    "args": {
+     "entity": "nobel-physics",
+     "predicate": "latest_laureate"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq111",
+   "question": "Who is the most recent laureate of Nobel Prize in Physics now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Moungi Bawendi, Louis Brus and Alexey Ekimov",
+       "Moungi Bawendi, Louis Brus and Alexey Ekimov"
+      ],
+      [
+       "David Baker, Demis Hassabis and John Jumper",
+       "David Baker, Demis Hassabis and John Jumper"
+      ],
+      [
+       "Susumu Kitagawa, Richard Robson and Omar Yaghi",
+       "Susumu Kitagawa, Richard Robson and Omar Yaghi"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Susumu Kitagawa, Richard Robson and Omar Yaghi"
+   },
+   "graph": {
+    "args": {
+     "entity": "nobel-chemistry",
+     "predicate": "latest_laureate"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq112",
+   "question": "Who is the most recent laureate of Nobel Prize in Chemistry now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Katalin Karikó and Drew Weissman",
+       "Katalin Karikó and Drew Weissman"
+      ],
+      [
+       "Victor Ambros and Gary Ruvkun",
+       "Victor Ambros and Gary Ruvkun"
+      ],
+      [
+       "Mary Brunkow, Fred Ramsdell and Shimon Sakaguchi",
+       "Mary Brunkow, Fred Ramsdell and Shimon Sakaguchi"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Mary Brunkow, Fred Ramsdell and Shimon Sakaguchi"
+   },
+   "graph": {
+    "args": {
+     "entity": "nobel-medicine",
+     "predicate": "latest_laureate"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq113",
+   "question": "Who is the most recent laureate of Nobel Prize in Physiology or Medicine now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Claudia Goldin",
+       "Claudia Goldin"
+      ],
+      [
+       "Daron Acemoglu, Simon Johnson and James Robinson",
+       "Daron Acemoglu, Simon Johnson and James Robinson"
+      ],
+      [
+       "Joel Mokyr, Philippe Aghion and Peter Howitt",
+       "Joel Mokyr, Philippe Aghion and Peter Howitt"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Joel Mokyr, Philippe Aghion and Peter Howitt"
+   },
+   "graph": {
+    "args": {
+     "entity": "nobel-economics",
+     "predicate": "latest_laureate"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq114",
+   "question": "Who is the most recent laureate of Sveriges Riksbank Prize in Economic Sciences now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Prophet Song by Paul Lynch",
+       "Prophet Song by Paul Lynch"
+      ],
+      [
+       "Orbital by Samantha Harvey",
+       "Orbital by Samantha Harvey"
+      ],
+      [
+       "Flesh by David Szalay",
+       "Flesh by David Szalay"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Flesh by David Szalay"
+   },
+   "graph": {
+    "args": {
+     "entity": "booker",
+     "predicate": "latest_winner"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq115",
+   "question": "Which book won the most recent Booker Prize?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Brendan Fraser",
+       "Brendan Fraser"
+      ],
+      [
+       "Cillian Murphy",
+       "Cillian Murphy"
+      ],
+      [
+       "Adrien Brody",
+       "Adrien Brody"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Adrien Brody"
+   },
+   "graph": {
+    "args": {
+     "entity": "oscar-actor",
+     "predicate": "latest_winner"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq116",
+   "question": "Who is the most recent Academy Award winner for Best Actor?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Michelle Yeoh",
+       "Michelle Yeoh"
+      ],
+      [
+       "Emma Stone",
+       "Emma Stone"
+      ],
+      [
+       "Mikey Madison",
+       "Mikey Madison"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Mikey Madison"
+   },
+   "graph": {
+    "args": {
+     "entity": "oscar-actress",
+     "predicate": "latest_winner"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq117",
+   "question": "Who is the most recent Academy Award winner for Best Actress?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Anatomy of a Fall",
+       "Anatomy of a Fall"
+      ],
+      [
+       "Anora",
+       "Anora"
+      ],
+      [
+       "It Was Just an Accident",
+       "It Was Just an Accident"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "It Was Just an Accident"
+   },
+   "graph": {
+    "args": {
+     "entity": "cannes",
+     "predicate": "latest_winner"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq118",
+   "question": "Which film won the Palme d'Or at the most recent Cannes Film Festival?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Loreen (Sweden)",
+       "Loreen (Sweden)"
+      ],
+      [
+       "Nemo (Switzerland)",
+       "Nemo (Switzerland)"
+      ],
+      [
+       "JJ (Austria)",
+       "JJ (Austria)"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "JJ (Austria)"
+   },
+   "graph": {
+    "args": {
+     "entity": "eurovision",
+     "predicate": "latest_winner"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq119",
+   "question": "Who won the most recent Eurovision Song Contest?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "We Are by Jon Batiste",
+       "We Are by Jon Batiste"
+      ],
+      [
+       "Harry's House by Harry Styles",
+       "Harry's House by Harry Styles"
+      ],
+      [
+       "Midnights by Taylor Swift",
+       "Midnights by Taylor Swift"
+      ],
+      [
+       "Cowboy Carter by Beyoncé",
+       "Cowboy Carter by Beyoncé"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Cowboy Carter by Beyoncé"
+   },
+   "graph": {
+    "args": {
+     "entity": "grammy-aoty",
+     "predicate": "latest_winner"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq120",
+   "question": "Which album won the most recent Grammy Award for Album of the Year?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Elden Ring",
+       "Elden Ring"
+      ],
+      [
+       "Baldur's Gate 3",
+       "Baldur's Gate 3"
+      ],
+      [
+       "Astro Bot",
+       "Astro Bot"
+      ],
+      [
+       "Clair Obscur: Expedition 33",
+       "Clair Obscur: Expedition 33"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Clair Obscur: Expedition 33"
+   },
+   "graph": {
+    "args": {
+     "entity": "game-awards",
+     "predicate": "latest_winner"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq121",
+   "question": "Which game won Game of the Year at the most recent Game Awards?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Justin Trudeau",
+       "Justin Trudeau"
+      ],
+      [
+       "Mark Carney",
+       "Mark Carney"
+      ]
+     ]
+    }
+   },
+   "category": "as-of",
+   "expect": {
+    "value": "Justin Trudeau"
+   },
+   "graph": {
+    "args": {
+     "date": "2020-06-01",
+     "entity": "canada",
+     "predicate": "prime_minister"
+    },
+    "fn": "fact_as_of"
+   },
+   "id": "rq122",
+   "question": "Who was the Prime Minister of Canada on 1 June 2020?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Jair Bolsonaro",
+       "Jair Bolsonaro"
+      ],
+      [
+       "Luiz Inácio Lula da Silva",
+       "Luiz Inácio Lula da Silva"
+      ]
+     ]
+    }
+   },
+   "category": "as-of",
+   "expect": {
+    "value": "Jair Bolsonaro"
+   },
+   "graph": {
+    "args": {
+     "date": "2021-06-01",
+     "entity": "brazil",
+     "predicate": "president"
+    },
+    "fn": "fact_as_of"
+   },
+   "id": "rq123",
+   "question": "Who was the President of Brazil on 1 June 2021?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Yoon Suk Yeol",
+       "Yoon Suk Yeol"
+      ],
+      [
+       "Lee Jae-myung",
+       "Lee Jae-myung"
+      ]
+     ]
+    }
+   },
+   "category": "as-of",
+   "expect": {
+    "value": "Yoon Suk Yeol"
+   },
+   "graph": {
+    "args": {
+     "date": "2024-01-01",
+     "entity": "south-korea",
+     "predicate": "president"
+    },
+    "fn": "fact_as_of"
+   },
+   "id": "rq124",
+   "question": "Who was the President of South Korea on 1 January 2024?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Mark Rutte",
+       "Mark Rutte"
+      ],
+      [
+       "Dick Schoof",
+       "Dick Schoof"
+      ]
+     ]
+    }
+   },
+   "category": "as-of",
+   "expect": {
+    "value": "Mark Rutte"
+   },
+   "graph": {
+    "args": {
+     "date": "2023-01-01",
+     "entity": "netherlands",
+     "predicate": "prime_minister"
+    },
+    "fn": "fact_as_of"
+   },
+   "id": "rq125",
+   "question": "Who was the Prime Minister of Netherlands on 1 January 2023?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Jacinda Ardern",
+       "Jacinda Ardern"
+      ],
+      [
+       "Chris Hipkins",
+       "Chris Hipkins"
+      ],
+      [
+       "Christopher Luxon",
+       "Christopher Luxon"
+      ]
+     ]
+    }
+   },
+   "category": "as-of",
+   "expect": {
+    "value": "Chris Hipkins"
+   },
+   "graph": {
+    "args": {
+     "date": "2023-06-01",
+     "entity": "new-zealand",
+     "predicate": "prime_minister"
+    },
+    "fn": "fact_as_of"
+   },
+   "id": "rq126",
+   "question": "Who was the Prime Minister of New Zealand on 1 June 2023?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Naftali Bennett",
+       "Naftali Bennett"
+      ],
+      [
+       "Yair Lapid",
+       "Yair Lapid"
+      ],
+      [
+       "Benjamin Netanyahu",
+       "Benjamin Netanyahu"
+      ]
+     ]
+    }
+   },
+   "category": "as-of",
+   "expect": {
+    "value": "Naftali Bennett"
+   },
+   "graph": {
+    "args": {
+     "date": "2022-01-01",
+     "entity": "israel",
+     "predicate": "prime_minister"
+    },
+    "fn": "fact_as_of"
+   },
+   "id": "rq127",
+   "question": "Who was the Prime Minister of Israel on 1 January 2022?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Queen Margrethe II",
+       "Queen Margrethe II"
+      ],
+      [
+       "King Frederik X",
+       "King Frederik X"
+      ]
+     ]
+    }
+   },
+   "category": "as-of",
+   "expect": {
+    "value": "Queen Margrethe II"
+   },
+   "graph": {
+    "args": {
+     "date": "2023-06-01",
+     "entity": "denmark-monarchy",
+     "predicate": "monarch"
+    },
+    "fn": "fact_as_of"
+   },
+   "id": "rq128",
+   "question": "Who was the monarch of Denmark (monarchy) on 1 June 2023?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Kevin Johnson",
+       "Kevin Johnson"
+      ],
+      [
+       "Howard Schultz",
+       "Howard Schultz"
+      ],
+      [
+       "Laxman Narasimhan",
+       "Laxman Narasimhan"
+      ],
+      [
+       "Brian Niccol",
+       "Brian Niccol"
+      ]
+     ]
+    }
+   },
+   "category": "as-of",
+   "expect": {
+    "value": "Howard Schultz"
+   },
+   "graph": {
+    "args": {
+     "date": "2022-06-01",
+     "entity": "starbucks",
+     "predicate": "ceo"
+    },
+    "fn": "fact_as_of"
+   },
+   "id": "rq129",
+   "question": "Who was the CEO of Starbucks on 1 June 2022?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Sam Altman",
+       "Sam Altman"
+      ],
+      [
+       "Mira Murati",
+       "Mira Murati"
+      ],
+      [
+       "Sam Altman",
+       "Sam Altman"
+      ]
+     ]
+    }
+   },
+   "category": "as-of",
+   "expect": {
+    "value": "Mira Murati"
+   },
+   "graph": {
+    "args": {
+     "date": "2023-11-20",
+     "entity": "openai",
+     "predicate": "ceo"
+    },
+    "fn": "fact_as_of"
+   },
+   "id": "rq130",
+   "question": "Who was the CEO of OpenAI on 20 November 2023?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Jack Dorsey",
+       "Jack Dorsey"
+      ],
+      [
+       "Parag Agrawal",
+       "Parag Agrawal"
+      ],
+      [
+       "Elon Musk",
+       "Elon Musk"
+      ],
+      [
+       "Linda Yaccarino",
+       "Linda Yaccarino"
+      ],
+      [
+       "Elon Musk",
+       "Elon Musk"
+      ]
+     ]
+    }
+   },
+   "category": "as-of",
+   "expect": {
+    "value": "Parag Agrawal"
+   },
+   "graph": {
+    "args": {
+     "date": "2022-06-01",
+     "entity": "x-corp",
+     "predicate": "ceo"
+    },
+    "fn": "fact_as_of"
+   },
+   "id": "rq131",
+   "question": "Who was the CEO of X (formerly Twitter) on 1 June 2022?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Kubernetes 1.29",
+       "Kubernetes 1.29"
+      ],
+      [
+       "Kubernetes 1.30",
+       "Kubernetes 1.30"
+      ],
+      [
+       "Kubernetes 1.31",
+       "Kubernetes 1.31"
+      ],
+      [
+       "Kubernetes 1.32",
+       "Kubernetes 1.32"
+      ],
+      [
+       "Kubernetes 1.33",
+       "Kubernetes 1.33"
+      ],
+      [
+       "Kubernetes 1.34",
+       "Kubernetes 1.34"
+      ]
+     ]
+    }
+   },
+   "category": "as-of",
+   "expect": {
+    "value": "Kubernetes 1.30"
+   },
+   "graph": {
+    "args": {
+     "date": "2024-06-01",
+     "entity": "kubernetes",
+     "predicate": "latest_version"
+    },
+    "fn": "fact_as_of"
+   },
+   "id": "rq132",
+   "question": "What was the latest version of Kubernetes on 1 June 2024?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "PostgreSQL 15",
+       "PostgreSQL 15"
+      ],
+      [
+       "PostgreSQL 16",
+       "PostgreSQL 16"
+      ],
+      [
+       "PostgreSQL 17",
+       "PostgreSQL 17"
+      ],
+      [
+       "PostgreSQL 18",
+       "PostgreSQL 18"
+      ]
+     ]
+    }
+   },
+   "category": "as-of",
+   "expect": {
+    "value": "PostgreSQL 16"
+   },
+   "graph": {
+    "args": {
+     "date": "2024-01-01",
+     "entity": "postgresql",
+     "predicate": "latest_version"
+    },
+    "fn": "fact_as_of"
+   },
+   "id": "rq133",
+   "question": "What was the latest version of PostgreSQL on 1 January 2024?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "macOS Ventura",
+       "macOS Ventura"
+      ],
+      [
+       "macOS Sonoma",
+       "macOS Sonoma"
+      ],
+      [
+       "macOS Sequoia",
+       "macOS Sequoia"
+      ],
+      [
+       "macOS Tahoe 26",
+       "macOS Tahoe 26"
+      ]
+     ]
+    }
+   },
+   "category": "as-of",
+   "expect": {
+    "value": "macOS Sonoma"
+   },
+   "graph": {
+    "args": {
+     "date": "2024-01-01",
+     "entity": "macos",
+     "predicate": "latest_version"
+    },
+    "fn": "fact_as_of"
+   },
+   "id": "rq134",
+   "question": "What was the latest version of macOS on 1 January 2024?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       ".NET 7",
+       ".NET 7"
+      ],
+      [
+       ".NET 8",
+       ".NET 8"
+      ],
+      [
+       ".NET 9",
+       ".NET 9"
+      ],
+      [
+       ".NET 10",
+       ".NET 10"
+      ]
+     ]
+    }
+   },
+   "category": "as-of",
+   "expect": {
+    "value": ".NET 8"
+   },
+   "graph": {
+    "args": {
+     "date": "2024-06-01",
+     "entity": "dotnet",
+     "predicate": "latest_version"
+    },
+    "fn": "fact_as_of"
+   },
+   "id": "rq135",
+   "question": "What was the latest version of .NET on 1 June 2024?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "PHP 8.2",
+       "PHP 8.2"
+      ],
+      [
+       "PHP 8.3",
+       "PHP 8.3"
+      ],
+      [
+       "PHP 8.4",
+       "PHP 8.4"
+      ],
+      [
+       "PHP 8.5",
+       "PHP 8.5"
+      ]
+     ]
+    }
+   },
+   "category": "as-of",
+   "expect": {
+    "value": "PHP 8.3"
+   },
+   "graph": {
+    "args": {
+     "date": "2024-06-01",
+     "entity": "php",
+     "predicate": "latest_version"
+    },
+    "fn": "fact_as_of"
+   },
+   "id": "rq136",
+   "question": "What was the latest version of PHP on 1 June 2024?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Kansas City Chiefs",
+       "Kansas City Chiefs"
+      ],
+      [
+       "Kansas City Chiefs",
+       "Kansas City Chiefs"
+      ],
+      [
+       "Philadelphia Eagles",
+       "Philadelphia Eagles"
+      ]
+     ]
+    }
+   },
+   "category": "as-of",
+   "expect": {
+    "value": "Kansas City Chiefs"
+   },
+   "graph": {
+    "args": {
+     "date": "2024-06-01",
+     "entity": "nfl",
+     "predicate": "reigning_champion"
+    },
+    "fn": "fact_as_of"
+   },
+   "id": "rq137",
+   "question": "Which team was the reigning Super Bowl champion on 1 June 2024?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Caleb Williams",
+       "Caleb Williams"
+      ],
+      [
+       "Jayden Daniels",
+       "Jayden Daniels"
+      ],
+      [
+       "Travis Hunter",
+       "Travis Hunter"
+      ],
+      [
+       "Fernando Mendoza",
+       "Fernando Mendoza"
+      ]
+     ]
+    }
+   },
+   "category": "as-of",
+   "expect": {
+    "value": "Jayden Daniels"
+   },
+   "graph": {
+    "args": {
+     "date": "2024-06-01",
+     "entity": "heisman",
+     "predicate": "latest_winner"
+    },
+    "fn": "fact_as_of"
+   },
+   "id": "rq138",
+   "question": "Who was the most recent Heisman Trophy winner on 1 June 2024?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Prophet Song by Paul Lynch",
+       "Prophet Song by Paul Lynch"
+      ],
+      [
+       "Orbital by Samantha Harvey",
+       "Orbital by Samantha Harvey"
+      ],
+      [
+       "Flesh by David Szalay",
+       "Flesh by David Szalay"
+      ]
+     ]
+    }
+   },
+   "category": "as-of",
+   "expect": {
+    "value": "Prophet Song by Paul Lynch"
+   },
+   "graph": {
+    "args": {
+     "date": "2024-06-01",
+     "entity": "booker",
+     "predicate": "latest_winner"
+    },
+    "fn": "fact_as_of"
+   },
+   "id": "rq139",
+   "question": "Which book had won the most recent Booker Prize as of 1 June 2024?"
+  },
+  {
+   "baseline_candidates": {
+    "reason": {
+     "candidates": [
+      [
+       "Justin Trudeau resigned ",
+       "Justin Trudeau resigned as Liberal leader; Mark Carney won the leadership and was sworn in as Prime Minister."
+      ]
+     ]
+    },
+    "superseded_value": {
+     "candidates": [
+      [
+       "Justin Trudeau",
+       "Justin Trudeau"
+      ],
+      [
+       "Mark Carney",
+       "Mark Carney"
+      ]
+     ]
+    },
+    "value": {
+     "candidates": [
+      [
+       "Justin Trudeau",
+       "Justin Trudeau"
+      ],
+      [
+       "Mark Carney",
+       "Mark Carney"
+      ]
+     ]
+    }
+   },
+   "category": "supersession",
+   "expect": {
+    "reason_contains": "Justin Trudeau resigned as Liberal",
+    "superseded_value": "Justin Trudeau",
+    "value": "Mark Carney"
+   },
+   "graph": {
+    "args": {
+     "entity": "canada",
+     "predicate": "prime_minister"
+    },
+    "fn": "supersession"
+   },
+   "id": "rq140",
+   "question": "Who is the Prime Minister of Canada now, who or what did it succeed, and why did the change happen?"
+  },
+  {
+   "baseline_candidates": {
+    "reason": {
+     "candidates": [
+      [
+       "Labor won the 2022 feder",
+       "Labor won the 2022 federal election, and Anthony Albanese was sworn in as Prime Minister."
+      ]
+     ]
+    },
+    "superseded_value": {
+     "candidates": [
+      [
+       "Scott Morrison",
+       "Scott Morrison"
+      ],
+      [
+       "Anthony Albanese",
+       "Anthony Albanese"
+      ]
+     ]
+    },
+    "value": {
+     "candidates": [
+      [
+       "Scott Morrison",
+       "Scott Morrison"
+      ],
+      [
+       "Anthony Albanese",
+       "Anthony Albanese"
+      ]
+     ]
+    }
+   },
+   "category": "supersession",
+   "expect": {
+    "reason_contains": "Labor won the 2022 federal",
+    "superseded_value": "Scott Morrison",
+    "value": "Anthony Albanese"
+   },
+   "graph": {
+    "args": {
+     "entity": "australia",
+     "predicate": "prime_minister"
+    },
+    "fn": "supersession"
+   },
+   "id": "rq141",
+   "question": "Who is the Prime Minister of Australia now, who or what did it succeed, and why did the change happen?"
+  },
+  {
+   "baseline_candidates": {
+    "reason": {
+     "candidates": [
+      [
+       "Mark Rutte resigned to b",
+       "Mark Rutte resigned to become NATO Secretary General; the new coalition appointed Dick Schoof, a non-partisan civil servant."
+      ]
+     ]
+    },
+    "superseded_value": {
+     "candidates": [
+      [
+       "Mark Rutte",
+       "Mark Rutte"
+      ],
+      [
+       "Dick Schoof",
+       "Dick Schoof"
+      ]
+     ]
+    },
+    "value": {
+     "candidates": [
+      [
+       "Mark Rutte",
+       "Mark Rutte"
+      ],
+      [
+       "Dick Schoof",
+       "Dick Schoof"
+      ]
+     ]
+    }
+   },
+   "category": "supersession",
+   "expect": {
+    "reason_contains": "Mark Rutte resigned to become",
+    "superseded_value": "Mark Rutte",
+    "value": "Dick Schoof"
+   },
+   "graph": {
+    "args": {
+     "entity": "netherlands",
+     "predicate": "prime_minister"
+    },
+    "fn": "supersession"
+   },
+   "id": "rq142",
+   "question": "Who is the Prime Minister of Netherlands now, who or what did it succeed, and why did the change happen?"
+  },
+  {
+   "baseline_candidates": {
+    "reason": {
+     "candidates": [
+      [
+       "Jacinda Ardern resigned ",
+       "Jacinda Ardern resigned as Labour leader and Prime Minister; Chris Hipkins was elected leader and sworn in."
+      ],
+      [
+       "National won the 2023 ge",
+       "National won the 2023 general election and formed a coalition government under Christopher Luxon."
+      ]
+     ]
+    },
+    "superseded_value": {
+     "candidates": [
+      [
+       "Jacinda Ardern",
+       "Jacinda Ardern"
+      ],
+      [
+       "Chris Hipkins",
+       "Chris Hipkins"
+      ],
+      [
+       "Christopher Luxon",
+       "Christopher Luxon"
+      ]
+     ]
+    },
+    "value": {
+     "candidates": [
+      [
+       "Jacinda Ardern",
+       "Jacinda Ardern"
+      ],
+      [
+       "Chris Hipkins",
+       "Chris Hipkins"
+      ],
+      [
+       "Christopher Luxon",
+       "Christopher Luxon"
+      ]
+     ]
+    }
+   },
+   "category": "supersession",
+   "expect": {
+    "reason_contains": "National won the 2023 general",
+    "superseded_value": "Chris Hipkins",
+    "value": "Christopher Luxon"
+   },
+   "graph": {
+    "args": {
+     "entity": "new-zealand",
+     "predicate": "prime_minister"
+    },
+    "fn": "supersession"
+   },
+   "id": "rq143",
+   "question": "Who is the Prime Minister of New Zealand now, who or what did it succeed, and why did the change happen?"
+  },
+  {
+   "baseline_candidates": {
+    "reason": {
+     "candidates": [
+      [
+       "David Malpass resigned e",
+       "David Malpass resigned early; Ajay Banga was selected as the World Bank's 14th president."
+      ]
+     ]
+    },
+    "superseded_value": {
+     "candidates": [
+      [
+       "David Malpass",
+       "David Malpass"
+      ],
+      [
+       "Ajay Banga",
+       "Ajay Banga"
+      ]
+     ]
+    },
+    "value": {
+     "candidates": [
+      [
+       "David Malpass",
+       "David Malpass"
+      ],
+      [
+       "Ajay Banga",
+       "Ajay Banga"
+      ]
+     ]
+    }
+   },
+   "category": "supersession",
+   "expect": {
+    "reason_contains": "David Malpass resigned early; Ajay",
+    "superseded_value": "David Malpass",
+    "value": "Ajay Banga"
+   },
+   "graph": {
+    "args": {
+     "entity": "world-bank",
+     "predicate": "president"
+    },
+    "fn": "supersession"
+   },
+   "id": "rq144",
+   "question": "Who is the President of World Bank now, who or what did it succeed, and why did the change happen?"
+  },
+  {
+   "baseline_candidates": {
+    "reason": {
+     "candidates": [
+      [
+       "Haruhiko Kuroda's ten-ye",
+       "Haruhiko Kuroda's ten-year term ended; Kazuo Ueda became the first academic economist to lead the Bank of Japan."
+      ]
+     ]
+    },
+    "superseded_value": {
+     "candidates": [
+      [
+       "Haruhiko Kuroda",
+       "Haruhiko Kuroda"
+      ],
+      [
+       "Kazuo Ueda",
+       "Kazuo Ueda"
+      ]
+     ]
+    },
+    "value": {
+     "candidates": [
+      [
+       "Haruhiko Kuroda",
+       "Haruhiko Kuroda"
+      ],
+      [
+       "Kazuo Ueda",
+       "Kazuo Ueda"
+      ]
+     ]
+    }
+   },
+   "category": "supersession",
+   "expect": {
+    "reason_contains": "Haruhiko Kuroda's ten-year term ended;",
+    "superseded_value": "Haruhiko Kuroda",
+    "value": "Kazuo Ueda"
+   },
+   "graph": {
+    "args": {
+     "entity": "boj",
+     "predicate": "governor"
+    },
+    "fn": "supersession"
+   },
+   "id": "rq145",
+   "question": "Who is the Governor of Bank of Japan now, who or what did it succeed, and why did the change happen?"
+  },
+  {
+   "baseline_candidates": {
+    "reason": {
+     "candidates": [
+      [
+       "Ben van Beurden stepped ",
+       "Ben van Beurden stepped down at the end of 2022, and Wael Sawan, the head of gas and renewables, became CEO."
+      ]
+     ]
+    },
+    "superseded_value": {
+     "candidates": [
+      [
+       "Ben van Beurden",
+       "Ben van Beurden"
+      ],
+      [
+       "Wael Sawan",
+       "Wael Sawan"
+      ]
+     ]
+    },
+    "value": {
+     "candidates": [
+      [
+       "Ben van Beurden",
+       "Ben van Beurden"
+      ],
+      [
+       "Wael Sawan",
+       "Wael Sawan"
+      ]
+     ]
+    }
+   },
+   "category": "supersession",
+   "expect": {
+    "reason_contains": "Ben van Beurden stepped down",
+    "superseded_value": "Ben van Beurden",
+    "value": "Wael Sawan"
+   },
+   "graph": {
+    "args": {
+     "entity": "shell",
+     "predicate": "ceo"
+    },
+    "fn": "supersession"
+   },
+   "id": "rq146",
+   "question": "Who is the CEO of Shell now, who or what did it succeed, and why did the change happen?"
+  },
+  {
+   "baseline_candidates": {
+    "reason": {
+     "candidates": [
+      [
+       "Pat Gelsinger was forced",
+       "Pat Gelsinger was forced out in December 2024; after an interim period under two co-CEOs, the board appointed Lip-Bu Tan."
+      ]
+     ]
+    },
+    "superseded_value": {
+     "candidates": [
+      [
+       "Pat Gelsinger",
+       "Pat Gelsinger"
+      ],
+      [
+       "Lip-Bu Tan",
+       "Lip-Bu Tan"
+      ]
+     ]
+    },
+    "value": {
+     "candidates": [
+      [
+       "Pat Gelsinger",
+       "Pat Gelsinger"
+      ],
+      [
+       "Lip-Bu Tan",
+       "Lip-Bu Tan"
+      ]
+     ]
+    }
+   },
+   "category": "supersession",
+   "expect": {
+    "reason_contains": "Pat Gelsinger was forced out",
+    "superseded_value": "Pat Gelsinger",
+    "value": "Lip-Bu Tan"
+   },
+   "graph": {
+    "args": {
+     "entity": "intel",
+     "predicate": "ceo"
+    },
+    "fn": "supersession"
+   },
+   "id": "rq147",
+   "question": "Who is the CEO of Intel now, who or what did it succeed, and why did the change happen?"
+  },
+  {
+   "baseline_candidates": {
+    "reason": {
+     "candidates": [
+      [
+       "Kevin Johnson retired, a",
+       "Kevin Johnson retired, and Howard Schultz returned as interim CEO while the board searched for a successor."
+      ],
+      [
+       "Howard Schultz handed ov",
+       "Howard Schultz handed over early to Laxman Narasimhan, recruited from Reckitt, after a transition period."
+      ],
+      [
+       "Starbucks replaced Laxma",
+       "Starbucks replaced Laxman Narasimhan after barely a year, hiring Brian Niccol away from Chipotle."
+      ]
+     ]
+    },
+    "superseded_value": {
+     "candidates": [
+      [
+       "Kevin Johnson",
+       "Kevin Johnson"
+      ],
+      [
+       "Howard Schultz",
+       "Howard Schultz"
+      ],
+      [
+       "Laxman Narasimhan",
+       "Laxman Narasimhan"
+      ],
+      [
+       "Brian Niccol",
+       "Brian Niccol"
+      ]
+     ]
+    },
+    "value": {
+     "candidates": [
+      [
+       "Kevin Johnson",
+       "Kevin Johnson"
+      ],
+      [
+       "Howard Schultz",
+       "Howard Schultz"
+      ],
+      [
+       "Laxman Narasimhan",
+       "Laxman Narasimhan"
+      ],
+      [
+       "Brian Niccol",
+       "Brian Niccol"
+      ]
+     ]
+    }
+   },
+   "category": "supersession",
+   "expect": {
+    "reason_contains": "Starbucks replaced Laxman Narasimhan after",
+    "superseded_value": "Laxman Narasimhan",
+    "value": "Brian Niccol"
+   },
+   "graph": {
+    "args": {
+     "entity": "starbucks",
+     "predicate": "ceo"
+    },
+    "fn": "supersession"
+   },
+   "id": "rq148",
+   "question": "Who is the CEO of Starbucks now, who or what did it succeed, and why did the change happen?"
+  },
+  {
+   "baseline_candidates": {
+    "reason": {
+     "candidates": [
+      [
+       "OpenAI's board abruptly ",
+       "OpenAI's board abruptly fired Sam Altman on 17 November 2023, and CTO Mira Murati became interim CEO."
+      ],
+      [
+       "After most employees thr",
+       "After most employees threatened to quit, the board was replaced and Sam Altman was restored as CEO five days after his firing."
+      ]
+     ]
+    },
+    "superseded_value": {
+     "candidates": [
+      [
+       "Sam Altman",
+       "Sam Altman"
+      ],
+      [
+       "Mira Murati",
+       "Mira Murati"
+      ],
+      [
+       "Sam Altman",
+       "Sam Altman"
+      ]
+     ]
+    },
+    "value": {
+     "candidates": [
+      [
+       "Sam Altman",
+       "Sam Altman"
+      ],
+      [
+       "Mira Murati",
+       "Mira Murati"
+      ],
+      [
+       "Sam Altman",
+       "Sam Altman"
+      ]
+     ]
+    }
+   },
+   "category": "supersession",
+   "expect": {
+    "reason_contains": "After most employees threatened to",
+    "superseded_value": "Mira Murati",
+    "value": "Sam Altman"
+   },
+   "graph": {
+    "args": {
+     "entity": "openai",
+     "predicate": "ceo"
+    },
+    "fn": "supersession"
+   },
+   "id": "rq149",
+   "question": "Who is the CEO of OpenAI now, who or what did it succeed, and why did the change happen?"
+  },
+  {
+   "baseline_candidates": {
+    "reason": {
+     "candidates": [
+      [
+       "Kubernetes' three-releas",
+       "Kubernetes' three-releases-a-year cadence: Kubernetes 1.30 superseded 1.29."
+      ],
+      [
+       "Kubernetes' three-releas",
+       "Kubernetes' three-releases-a-year cadence: Kubernetes 1.31 superseded 1.30."
+      ],
+      [
+       "Kubernetes' three-releas",
+       "Kubernetes' three-releases-a-year cadence: Kubernetes 1.32 superseded 1.31."
+      ],
+      [
+       "Kubernetes' three-releas",
+       "Kubernetes' three-releases-a-year cadence: Kubernetes 1.33 superseded 1.32."
+      ],
+      [
+       "Kubernetes' three-releas",
+       "Kubernetes' three-releases-a-year cadence: Kubernetes 1.34 superseded 1.33."
+      ]
+     ]
+    },
+    "superseded_value": {
+     "candidates": [
+      [
+       "Kubernetes 1.29",
+       "Kubernetes 1.29"
+      ],
+      [
+       "Kubernetes 1.30",
+       "Kubernetes 1.30"
+      ],
+      [
+       "Kubernetes 1.31",
+       "Kubernetes 1.31"
+      ],
+      [
+       "Kubernetes 1.32",
+       "Kubernetes 1.32"
+      ],
+      [
+       "Kubernetes 1.33",
+       "Kubernetes 1.33"
+      ],
+      [
+       "Kubernetes 1.34",
+       "Kubernetes 1.34"
+      ]
+     ]
+    },
+    "value": {
+     "candidates": [
+      [
+       "Kubernetes 1.29",
+       "Kubernetes 1.29"
+      ],
+      [
+       "Kubernetes 1.30",
+       "Kubernetes 1.30"
+      ],
+      [
+       "Kubernetes 1.31",
+       "Kubernetes 1.31"
+      ],
+      [
+       "Kubernetes 1.32",
+       "Kubernetes 1.32"
+      ],
+      [
+       "Kubernetes 1.33",
+       "Kubernetes 1.33"
+      ],
+      [
+       "Kubernetes 1.34",
+       "Kubernetes 1.34"
+      ]
+     ]
+    }
+   },
+   "category": "supersession",
+   "expect": {
+    "reason_contains": "Kubernetes' three-releases-a-year cadence: Kubernetes 1.34",
+    "superseded_value": "Kubernetes 1.33",
+    "value": "Kubernetes 1.34"
+   },
+   "graph": {
+    "args": {
+     "entity": "kubernetes",
+     "predicate": "latest_version"
+    },
+    "fn": "supersession"
+   },
+   "id": "rq150",
+   "question": "What is the latest version of Kubernetes now, who or what did it succeed, and why did the change happen?"
+  },
+  {
+   "baseline_candidates": {
+    "reason": {
+     "candidates": [
+      [
+       "PostgreSQL's annual majo",
+       "PostgreSQL's annual major release: PostgreSQL 16 superseded PostgreSQL 15."
+      ],
+      [
+       "PostgreSQL's annual majo",
+       "PostgreSQL's annual major release: PostgreSQL 17 superseded PostgreSQL 16."
+      ],
+      [
+       "PostgreSQL's annual majo",
+       "PostgreSQL's annual major release: PostgreSQL 18 superseded PostgreSQL 17."
+      ]
+     ]
+    },
+    "superseded_value": {
+     "candidates": [
+      [
+       "PostgreSQL 15",
+       "PostgreSQL 15"
+      ],
+      [
+       "PostgreSQL 16",
+       "PostgreSQL 16"
+      ],
+      [
+       "PostgreSQL 17",
+       "PostgreSQL 17"
+      ],
+      [
+       "PostgreSQL 18",
+       "PostgreSQL 18"
+      ]
+     ]
+    },
+    "value": {
+     "candidates": [
+      [
+       "PostgreSQL 15",
+       "PostgreSQL 15"
+      ],
+      [
+       "PostgreSQL 16",
+       "PostgreSQL 16"
+      ],
+      [
+       "PostgreSQL 17",
+       "PostgreSQL 17"
+      ],
+      [
+       "PostgreSQL 18",
+       "PostgreSQL 18"
+      ]
+     ]
+    }
+   },
+   "category": "supersession",
+   "expect": {
+    "reason_contains": "PostgreSQL's annual major release: PostgreSQL",
+    "superseded_value": "PostgreSQL 17",
+    "value": "PostgreSQL 18"
+   },
+   "graph": {
+    "args": {
+     "entity": "postgresql",
+     "predicate": "latest_version"
+    },
+    "fn": "supersession"
+   },
+   "id": "rq151",
+   "question": "What is the latest version of PostgreSQL now, who or what did it succeed, and why did the change happen?"
+  },
+  {
+   "baseline_candidates": {
+    "reason": {
+     "candidates": [
+      [
+       "Debian's roughly two-yea",
+       "Debian's roughly two-year release cycle: Debian 12 (Bookworm) superseded Debian 11."
+      ],
+      [
+       "Debian's roughly two-yea",
+       "Debian's roughly two-year release cycle: Debian 13 (Trixie) superseded Debian 12."
+      ]
+     ]
+    },
+    "superseded_value": {
+     "candidates": [
+      [
+       "Debian 11 (Bullseye)",
+       "Debian 11 (Bullseye)"
+      ],
+      [
+       "Debian 12 (Bookworm)",
+       "Debian 12 (Bookworm)"
+      ],
+      [
+       "Debian 13 (Trixie)",
+       "Debian 13 (Trixie)"
+      ]
+     ]
+    },
+    "value": {
+     "candidates": [
+      [
+       "Debian 11 (Bullseye)",
+       "Debian 11 (Bullseye)"
+      ],
+      [
+       "Debian 12 (Bookworm)",
+       "Debian 12 (Bookworm)"
+      ],
+      [
+       "Debian 13 (Trixie)",
+       "Debian 13 (Trixie)"
+      ]
+     ]
+    }
+   },
+   "category": "supersession",
+   "expect": {
+    "reason_contains": "Debian's roughly two-year release cycle:",
+    "superseded_value": "Debian 12 (Bookworm)",
+    "value": "Debian 13 (Trixie)"
+   },
+   "graph": {
+    "args": {
+     "entity": "debian",
+     "predicate": "latest_version"
+    },
+    "fn": "supersession"
+   },
+   "id": "rq152",
+   "question": "What is the latest version of Debian now, who or what did it succeed, and why did the change happen?"
+  },
+  {
+   "baseline_candidates": {
+    "reason": {
+     "candidates": [
+      [
+       ".NET's annual release: .",
+       ".NET's annual release: .NET 8, an LTS release, superseded .NET 7."
+      ],
+      [
+       ".NET's annual release: .",
+       ".NET's annual release: .NET 9 superseded .NET 8."
+      ],
+      [
+       ".NET's annual release: .",
+       ".NET's annual release: .NET 10, an LTS release, superseded .NET 9."
+      ]
+     ]
+    },
+    "superseded_value": {
+     "candidates": [
+      [
+       ".NET 7",
+       ".NET 7"
+      ],
+      [
+       ".NET 8",
+       ".NET 8"
+      ],
+      [
+       ".NET 9",
+       ".NET 9"
+      ],
+      [
+       ".NET 10",
+       ".NET 10"
+      ]
+     ]
+    },
+    "value": {
+     "candidates": [
+      [
+       ".NET 7",
+       ".NET 7"
+      ],
+      [
+       ".NET 8",
+       ".NET 8"
+      ],
+      [
+       ".NET 9",
+       ".NET 9"
+      ],
+      [
+       ".NET 10",
+       ".NET 10"
+      ]
+     ]
+    }
+   },
+   "category": "supersession",
+   "expect": {
+    "reason_contains": ".NET's annual release: .NET 10,",
+    "superseded_value": ".NET 9",
+    "value": ".NET 10"
+   },
+   "graph": {
+    "args": {
+     "entity": "dotnet",
+     "predicate": "latest_version"
+    },
+    "fn": "supersession"
+   },
+   "id": "rq153",
+   "question": "What is the latest version of .NET now, who or what did it succeed, and why did the change happen?"
+  },
+  {
+   "baseline_candidates": {
+    "source": {
+     "candidates": [
+      [
+       "Python Software Foundation",
+       "Python Software Foundation (python.org)"
+      ]
+     ]
+    }
+   },
+   "category": "provenance",
+   "expect": {
+    "source": "Python Software Foundation (python.org)"
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r28"
+    },
+    "fn": "fact_source"
+   },
+   "id": "rq154",
+   "question": "According to which source can the current Python (programming language) fact be verified?"
+  },
+  {
+   "baseline_candidates": {
+    "source": {
+     "candidates": [
+      [
+       "Kubernetes project",
+       "Kubernetes project (kubernetes.io)"
+      ]
+     ]
+    }
+   },
+   "category": "provenance",
+   "expect": {
+    "source": "Kubernetes project (kubernetes.io)"
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r191"
+    },
+    "fn": "fact_source"
+   },
+   "id": "rq155",
+   "question": "According to which source can the current Kubernetes fact be verified?"
+  },
+  {
+   "baseline_candidates": {
+    "source": {
+     "candidates": [
+      [
+       "PostgreSQL Global Development Group",
+       "PostgreSQL Global Development Group (postgresql.org)"
+      ]
+     ]
+    }
+   },
+   "category": "provenance",
+   "expect": {
+    "source": "PostgreSQL Global Development Group (postgresql.org)"
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r195"
+    },
+    "fn": "fact_source"
+   },
+   "id": "rq156",
+   "question": "According to which source can the current PostgreSQL fact be verified?"
+  },
+  {
+   "baseline_candidates": {
+    "source": {
+     "candidates": [
+      [
+       "Debian Project",
+       "Debian Project (debian.org)"
+      ]
+     ]
+    }
+   },
+   "category": "provenance",
+   "expect": {
+    "source": "Debian Project (debian.org)"
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r204"
+    },
+    "fn": "fact_source"
+   },
+   "id": "rq157",
+   "question": "According to which source can the current Debian fact be verified?"
+  },
+  {
+   "baseline_candidates": {
+    "source": {
+     "candidates": [
+      [
+       "Prime Minister of Canada",
+       "Prime Minister of Canada (pm.gc.ca)"
+      ]
+     ]
+    }
+   },
+   "category": "provenance",
+   "expect": {
+    "source": "Prime Minister of Canada (pm.gc.ca)"
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r84"
+    },
+    "fn": "fact_source"
+   },
+   "id": "rq158",
+   "question": "According to which source can the current Canada fact be verified?"
+  },
+  {
+   "baseline_candidates": {
+    "source": {
+     "candidates": [
+      [
+       "The Nobel Prize",
+       "The Nobel Prize (nobelprize.org)"
+      ]
+     ]
+    }
+   },
+   "category": "provenance",
+   "expect": {
+    "source": "The Nobel Prize (nobelprize.org)"
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r286"
+    },
+    "fn": "fact_source"
+   },
+   "id": "rq159",
+   "question": "According to which source can the current Nobel Prize in Physics fact be verified?"
+  },
+  {
+   "baseline_candidates": {
+    "episode": {
+     "candidates": [
+      [
+       "session we1",
+       "we1"
+      ],
+      [
+       "session we2",
+       "we2"
+      ],
+      [
+       "session we3",
+       "we3"
+      ],
+      [
+       "session we4",
+       "we4"
+      ],
+      [
+       "session we5",
+       "we5"
+      ],
+      [
+       "session we6",
+       "we6"
+      ]
+     ]
+    }
+   },
+   "category": "provenance",
+   "expect": {
+    "episode": "we2"
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r170"
+    },
+    "fn": "fact_source"
+   },
+   "id": "rq160",
+   "question": "In which recording session was the current OpenAI fact recorded?"
+  },
+  {
+   "baseline_candidates": {
+    "episode": {
+     "candidates": [
+      [
+       "session we1",
+       "we1"
+      ],
+      [
+       "session we2",
+       "we2"
+      ],
+      [
+       "session we3",
+       "we3"
+      ],
+      [
+       "session we4",
+       "we4"
+      ],
+      [
+       "session we5",
+       "we5"
+      ],
+      [
+       "session we6",
+       "we6"
+      ]
+     ]
+    }
+   },
+   "category": "provenance",
+   "expect": {
+    "episode": "we3"
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r162"
+    },
+    "fn": "fact_source"
+   },
+   "id": "rq161",
+   "question": "In which recording session was the current Starbucks fact recorded?"
+  },
+  {
+   "baseline_candidates": {
+    "episode": {
+     "candidates": [
+      [
+       "session we1",
+       "we1"
+      ],
+      [
+       "session we2",
+       "we2"
+      ],
+      [
+       "session we3",
+       "we3"
+      ],
+      [
+       "session we4",
+       "we4"
+      ],
+      [
+       "session we5",
+       "we5"
+      ],
+      [
+       "session we6",
+       "we6"
+      ]
+     ]
+    }
+   },
+   "category": "provenance",
+   "expect": {
+    "episode": "we2"
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r150"
+    },
+    "fn": "fact_source"
+   },
+   "id": "rq162",
+   "question": "In which recording session was the current Shell fact recorded?"
+  },
+  {
+   "baseline_candidates": {
+    "episode": {
+     "candidates": [
+      [
+       "session we1",
+       "we1"
+      ],
+      [
+       "session we2",
+       "we2"
+      ],
+      [
+       "session we3",
+       "we3"
+      ],
+      [
+       "session we4",
+       "we4"
+      ],
+      [
+       "session we5",
+       "we5"
+      ],
+      [
+       "session we6",
+       "we6"
+      ]
+     ]
+    }
+   },
+   "category": "provenance",
+   "expect": {
+    "episode": "we4"
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r268"
+    },
+    "fn": "fact_source"
+   },
+   "id": "rq163",
+   "question": "In which recording session was the current Heisman Trophy fact recorded?"
+  },
+  {
+   "baseline_candidates": {
+    "episode": {
+     "candidates": [
+      [
+       "session we1",
+       "we1"
+      ],
+      [
+       "session we2",
+       "we2"
+      ],
+      [
+       "session we3",
+       "we3"
+      ],
+      [
+       "session we4",
+       "we4"
+      ],
+      [
+       "session we5",
+       "we5"
+      ],
+      [
+       "session we6",
+       "we6"
+      ]
+     ]
+    }
+   },
+   "category": "provenance",
+   "expect": {
+    "episode": "we4"
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r219"
+    },
+    "fn": "fact_source"
+   },
+   "id": "rq164",
+   "question": "In which recording session was the current .NET fact recorded?"
+  },
+  {
+   "baseline_candidates": {
+    "episode": {
+     "candidates": [
+      [
+       "session we1",
+       "we1"
+      ],
+      [
+       "session we2",
+       "we2"
+      ],
+      [
+       "session we3",
+       "we3"
+      ],
+      [
+       "session we4",
+       "we4"
+      ],
+      [
+       "session we5",
+       "we5"
+      ],
+      [
+       "session we6",
+       "we6"
+      ]
+     ]
+    }
+   },
+   "category": "provenance",
+   "expect": {
+    "episode": "we4"
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r175"
+    },
+    "fn": "fact_source"
+   },
+   "id": "rq165",
+   "question": "In which recording session was the current X (formerly Twitter) fact recorded?"
+  },
+  {
+   "baseline_candidates": {
+    "depends_on": {
+     "candidates": [
+      [
+       "Python 3.11",
+       "r25"
+      ],
+      [
+       "Python 3.12",
+       "r26"
+      ],
+      [
+       "Python 3.13",
+       "r27"
+      ],
+      [
+       "Python 3.14",
+       "r28"
+      ]
+     ],
+     "multi": true
+    }
+   },
+   "category": "dependency",
+   "expect": {
+    "depends_on": [
+     "r27"
+    ]
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r212"
+    },
+    "fn": "depends_on"
+   },
+   "id": "rq166",
+   "question": "Which recorded fact does Django 5.2 LTS depend on?"
+  },
+  {
+   "baseline_candidates": {
+    "depends_on": {
+     "candidates": [
+      [
+       "Python 3.11",
+       "r25"
+      ],
+      [
+       "Python 3.12",
+       "r26"
+      ],
+      [
+       "Python 3.13",
+       "r27"
+      ],
+      [
+       "Python 3.14",
+       "r28"
+      ]
+     ],
+     "multi": true
+    }
+   },
+   "category": "dependency",
+   "expect": {
+    "depends_on": [
+     "r25"
+    ]
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r211"
+    },
+    "fn": "depends_on"
+   },
+   "id": "rq167",
+   "question": "Which recorded fact does Django 4.2 LTS depend on?"
+  },
+  {
+   "baseline_candidates": {
+    "depends_on": {
+     "candidates": [
+      [
+       "Go 1.21",
+       "r176"
+      ],
+      [
+       "Go 1.22",
+       "r177"
+      ],
+      [
+       "Go 1.23",
+       "r178"
+      ],
+      [
+       "Go 1.24",
+       "r179"
+      ],
+      [
+       "Go 1.25",
+       "r180"
+      ]
+     ],
+     "multi": true
+    }
+   },
+   "category": "dependency",
+   "expect": {
+    "depends_on": [
+     "r179"
+    ]
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r191"
+    },
+    "fn": "depends_on"
+   },
+   "id": "rq168",
+   "question": "Which recorded fact does Kubernetes 1.34 depend on?"
+  },
+  {
+   "baseline_candidates": {
+    "depends_on": {
+     "candidates": [
+      [
+       "Go 1.21",
+       "r176"
+      ],
+      [
+       "Go 1.22",
+       "r177"
+      ],
+      [
+       "Go 1.23",
+       "r178"
+      ],
+      [
+       "Go 1.24",
+       "r179"
+      ],
+      [
+       "Go 1.25",
+       "r180"
+      ]
+     ],
+     "multi": true
+    }
+   },
+   "category": "dependency",
+   "expect": {
+    "depends_on": [
+     "r176"
+    ]
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r186"
+    },
+    "fn": "depends_on"
+   },
+   "id": "rq169",
+   "question": "Which recorded fact does Kubernetes 1.29 depend on?"
+  },
+  {
+   "baseline_candidates": {
+    "depends_on": {
+     "candidates": [
+      [
+       "iOS 16",
+       "r40"
+      ],
+      [
+       "iOS 17",
+       "r41"
+      ],
+      [
+       "iOS 18",
+       "r42"
+      ],
+      [
+       "iOS 26",
+       "r43"
+      ]
+     ],
+     "multi": true
+    }
+   },
+   "category": "dependency",
+   "expect": {
+    "depends_on": [
+     "r43"
+    ]
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r47"
+    },
+    "fn": "depends_on"
+   },
+   "id": "rq170",
+   "question": "Which recorded fact does the iPhone 17 Pro depend on?"
+  },
+  {
+   "baseline_candidates": {
+    "depends_on": {
+     "candidates": [
+      [
+       "iOS 16",
+       "r40"
+      ],
+      [
+       "iOS 17",
+       "r41"
+      ],
+      [
+       "iOS 18",
+       "r42"
+      ],
+      [
+       "iOS 26",
+       "r43"
+      ]
+     ],
+     "multi": true
+    }
+   },
+   "category": "dependency",
+   "expect": {
+    "depends_on": [
+     "r41"
+    ]
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r45"
+    },
+    "fn": "depends_on"
+   },
+   "id": "rq171",
+   "question": "Which recorded fact does the iPhone 15 Pro depend on?"
+  },
+  {
+   "baseline_candidates": {
+    "depends_on": {
+     "candidates": [
+      [
+       "Linux 5.15 (longterm)",
+       "r198"
+      ],
+      [
+       "Linux 6.1 (longterm)",
+       "r199"
+      ],
+      [
+       "Linux 6.6 (longterm)",
+       "r200"
+      ],
+      [
+       "Linux 6.12 (longterm)",
+       "r201"
+      ]
+     ],
+     "multi": true
+    }
+   },
+   "category": "dependency",
+   "expect": {
+    "depends_on": [
+     "r201"
+    ]
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r204"
+    },
+    "fn": "depends_on"
+   },
+   "id": "rq172",
+   "question": "Which recorded fact does Debian 13 (Trixie) depend on?"
+  },
+  {
+   "baseline_candidates": {
+    "depends_on": {
+     "candidates": [
+      [
+       "Linux 5.15 (longterm)",
+       "r198"
+      ],
+      [
+       "Linux 6.1 (longterm)",
+       "r199"
+      ],
+      [
+       "Linux 6.6 (longterm)",
+       "r200"
+      ],
+      [
+       "Linux 6.12 (longterm)",
+       "r201"
+      ]
+     ],
+     "multi": true
+    }
+   },
+   "category": "dependency",
+   "expect": {
+    "depends_on": [
+     "r201"
+    ]
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r39"
+    },
+    "fn": "depends_on"
+   },
+   "id": "rq173",
+   "question": "Which recorded fact does Android 16 depend on?"
+  },
+  {
+   "baseline_candidates": {
+    "impacted": {
+     "candidates": [
+      [
+       "Django 4.2 LTS",
+       "r211"
+      ],
+      [
+       "Django 5.2 LTS",
+       "r212"
+      ]
+     ],
+     "multi": true
+    }
+   },
+   "category": "impact",
+   "expect": {
+    "impacted": [
+     "r212"
+    ]
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r27"
+    },
+    "fn": "impact"
+   },
+   "id": "rq174",
+   "question": "Which recorded facts depend on Python 3.13?"
+  },
+  {
+   "baseline_candidates": {
+    "impacted": {
+     "candidates": [
+      [
+       "Debian 11 (Bullseye)",
+       "r202"
+      ],
+      [
+       "Debian 12 (Bookworm)",
+       "r203"
+      ],
+      [
+       "Debian 13 (Trixie)",
+       "r204"
+      ],
+      [
+       "Android 13",
+       "r36"
+      ],
+      [
+       "Android 14",
+       "r37"
+      ],
+      [
+       "Android 15",
+       "r38"
+      ],
+      [
+       "Android 16",
+       "r39"
+      ]
+     ],
+     "multi": true
+    }
+   },
+   "category": "impact",
+   "expect": {
+    "impacted": [
+     "r204",
+     "r39"
+    ]
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r201"
+    },
+    "fn": "impact"
+   },
+   "id": "rq175",
+   "question": "Which recorded facts depend on the Linux 6.12 longterm kernel?"
+  },
+  {
+   "baseline_candidates": {
+    "impacted": {
+     "candidates": [
+      [
+       "Kubernetes 1.29",
+       "r186"
+      ],
+      [
+       "Kubernetes 1.30",
+       "r187"
+      ],
+      [
+       "Kubernetes 1.31",
+       "r188"
+      ],
+      [
+       "Kubernetes 1.32",
+       "r189"
+      ],
+      [
+       "Kubernetes 1.33",
+       "r190"
+      ],
+      [
+       "Kubernetes 1.34",
+       "r191"
+      ]
+     ],
+     "multi": true
+    }
+   },
+   "category": "impact",
+   "expect": {
+    "impacted": [
+     "r191"
+    ]
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r179"
+    },
+    "fn": "impact"
+   },
+   "id": "rq176",
+   "question": "Which recorded facts depend on Go 1.24?"
+  },
+  {
+   "baseline_candidates": {
+    "impacted": {
+     "candidates": [
+      [
+       "iPhone 14 Pro",
+       "r44"
+      ],
+      [
+       "iPhone 15 Pro",
+       "r45"
+      ],
+      [
+       "iPhone 16 Pro",
+       "r46"
+      ],
+      [
+       "iPhone 17 Pro",
+       "r47"
+      ]
+     ],
+     "multi": true
+    }
+   },
+   "category": "impact",
+   "expect": {
+    "impacted": [
+     "r47"
+    ]
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r43"
+    },
+    "fn": "impact"
+   },
+   "id": "rq177",
+   "question": "Which recorded facts depend on iOS 26?"
   }
  ]
 }

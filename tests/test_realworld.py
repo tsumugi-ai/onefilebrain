@@ -13,8 +13,8 @@ QUESTIONS = os.path.join(ROOT, "benchmark", "real_questions.json")
 
 
 def test_real_facts_are_wellformed():
-    assert len(rw.FACTS) >= 80
-    assert len(rw.CHAINS) >= 25
+    assert len(rw.FACTS) >= 300
+    assert len(rw.CHAINS) >= 130
     by_id = {f["id"]: f for f in rw.FACTS}
     for f in rw.FACTS:
         # every fact is verifiable: it carries a source note, and the
@@ -49,9 +49,10 @@ def real_questions():
 
 
 def test_real_question_set_is_wellformed(real_questions):
-    assert len(real_questions) >= 40
+    assert len(real_questions) >= 150
     cats = {q["category"] for q in real_questions}
-    assert cats == {"current", "as-of", "supersession", "provenance"}
+    assert cats == {"current", "as-of", "supersession", "provenance",
+                    "dependency", "impact"}
     for q in real_questions:
         assert q["graph"]["fn"] in bench.GRAPH_FNS
         assert q["expect"]
@@ -61,9 +62,25 @@ def test_real_benchmark_graph_beats_flat(real_store, real_questions):
     results = bench.run(real_store, real_questions, rw.FACTS,
                         {p["id"]: p["name"] for p in rw.PEOPLE})
     total, _ = bench.summarize(results)
-    assert total["correct"] >= 44, "graph recall must be near-perfect on real facts"
+    assert total["correct"] >= int(0.98 * total["n"]), \
+        "graph recall must be near-perfect on real facts"
     assert total["flat_correct"] < total["correct"]
     assert total["graph_tokens"] < total["flat_tokens"]
+
+
+def test_real_dependencies_survive_ingest(real_store):
+    """DEPENDS_ON edges include forward references (a fact depending on
+    a fact that sorts later in the fact list) — regression test for the
+    two-pass linking in ingest.build."""
+    from onefilebrain.recall import Memory
+    mem = Memory(real_store)
+    android = rw.chain("android", "latest_version")[-1]
+    ans = mem.depends_on(android["id"])
+    kernel = rw.chain("linux-kernel", "current_longterm")[-1]
+    assert ans.fields["depends_on"] == [kernel["id"]]
+    imp = mem.impact(kernel["id"])
+    assert android["id"] in imp.fields["impacted"]
+    mem.close()
 
 
 def test_real_sealed_hash_matches_committed_file():

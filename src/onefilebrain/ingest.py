@@ -51,9 +51,6 @@ def _insert_fact(cur, f, valid_to):
     if f["decided_by"]:
         rows(cur, "MATCH (f:Fact {id:$fid}), (p:Person {id:$pid}) CREATE (f)-[:DECIDED_BY]->(p)",
              {"fid": f["id"], "pid": f["decided_by"]})
-    for dep in f["depends_on"]:
-        rows(cur, "MATCH (f:Fact {id:$fid}), (d:Fact {id:$did}) CREATE (f)-[:DEPENDS_ON]->(d)",
-             {"fid": f["id"], "did": dep})
     if f["supersedes"]:
         rows(cur,
              "MATCH (n:Fact {id:$nid}), (o:Fact {id:$oid}) CREATE (n)-[:SUPERSEDES {reason:$reason}]->(o)",
@@ -61,6 +58,17 @@ def _insert_fact(cur, f, valid_to):
         # close the predecessor's validity window in case it already exists
         rows(cur, "MATCH (o:Fact {id:$oid}) SET o.valid_to = date($d)",
              {"oid": f["supersedes"], "d": f["date"]})
+
+
+def _link_dependencies(cur, facts):
+    """Create DEPENDS_ON edges in a separate pass, after every fact
+    exists — a fact may depend on a fact that sorts later in the fact
+    list (e.g. Android 16 -> the Linux 6.12 longterm kernel), and a
+    MATCH against a not-yet-created node would silently drop the edge."""
+    for f in facts:
+        for dep in f["depends_on"]:
+            rows(cur, "MATCH (f:Fact {id:$fid}), (d:Fact {id:$did}) CREATE (f)-[:DEPENDS_ON]->(d)",
+                 {"fid": f["id"], "did": dep})
 
 
 def _vt_for(facts):
@@ -104,6 +112,7 @@ def build(path, episode_ids=None, wm=None):
 
     for f in facts:
         _insert_fact(cur, f, vt.get(f["id"]))
+    _link_dependencies(cur, facts)
 
     if episode_ids is None:
         for a in getattr(wm, "ARTIFACTS", []):
@@ -140,6 +149,7 @@ def append_episodes(path, episode_ids):
                  {"eid": ep["id"], "pid": pid})
     for f in facts:
         _insert_fact(cur, f, None)
+    _link_dependencies(cur, facts)
     # contradictions are derived against the full world for determinism
     n_contra = derive_contradictions(cur, world.FACTS, _vt_for(world.FACTS))
     conn.close()
@@ -212,6 +222,9 @@ def export_cypher(path_out, wm=None):
         lines.append(f"MATCH (e:Episode {{id:{_q(ep['id'])}}}), (a:Agent {{id:{_q(ep['agent'])}}}) CREATE (e)-[:BY_AGENT]->(a);")
         for pid in wm.EPISODE_PEOPLE.get(ep["id"], []):
             lines.append(f"MATCH (e:Episode {{id:{_q(ep['id'])}}}), (p:Person {{id:{_q(pid)}}}) CREATE (e)-[:INVOLVES]->(p);")
+    # Two passes: every Fact node first, then every relationship — a
+    # DEPENDS_ON edge may point at a fact created later in the list.
+    rel_lines = []
     for f in wm.FACTS:
         props = [f"id:{_q(f['id'])}", f"kind:{_q(f['kind'])}", f"predicate:{_q(f['predicate'])}",
                  f"value:{_q(f['value'])}", f"statement:{_q(f['statement'])}",
@@ -225,14 +238,15 @@ def export_cypher(path_out, wm=None):
         if f.get("source"):
             props.append(f"source:{_q(f['source'])}")
         lines.append("CREATE (n:Fact {" + ", ".join(props) + "});")
-        lines.append(f"MATCH (f:Fact {{id:{_q(f['id'])}}}), (e:Entity {{id:{_q(f['entity'])}}}) CREATE (f)-[:ABOUT]->(e);")
-        lines.append(f"MATCH (f:Fact {{id:{_q(f['id'])}}}), (e:Episode {{id:{_q(f['episode'])}}}) CREATE (f)-[:RECORDED_IN]->(e);")
+        rel_lines.append(f"MATCH (f:Fact {{id:{_q(f['id'])}}}), (e:Entity {{id:{_q(f['entity'])}}}) CREATE (f)-[:ABOUT]->(e);")
+        rel_lines.append(f"MATCH (f:Fact {{id:{_q(f['id'])}}}), (e:Episode {{id:{_q(f['episode'])}}}) CREATE (f)-[:RECORDED_IN]->(e);")
         if f["decided_by"]:
-            lines.append(f"MATCH (f:Fact {{id:{_q(f['id'])}}}), (p:Person {{id:{_q(f['decided_by'])}}}) CREATE (f)-[:DECIDED_BY]->(p);")
+            rel_lines.append(f"MATCH (f:Fact {{id:{_q(f['id'])}}}), (p:Person {{id:{_q(f['decided_by'])}}}) CREATE (f)-[:DECIDED_BY]->(p);")
         for dep in f["depends_on"]:
-            lines.append(f"MATCH (f:Fact {{id:{_q(f['id'])}}}), (d:Fact {{id:{_q(dep)}}}) CREATE (f)-[:DEPENDS_ON]->(d);")
+            rel_lines.append(f"MATCH (f:Fact {{id:{_q(f['id'])}}}), (d:Fact {{id:{_q(dep)}}}) CREATE (f)-[:DEPENDS_ON]->(d);")
         if f["supersedes"]:
-            lines.append(f"MATCH (n:Fact {{id:{_q(f['id'])}}}), (o:Fact {{id:{_q(f['supersedes'])}}}) CREATE (n)-[:SUPERSEDES {{reason:{_q(f['reason'] or '')}}}]->(o);")
+            rel_lines.append(f"MATCH (n:Fact {{id:{_q(f['id'])}}}), (o:Fact {{id:{_q(f['supersedes'])}}}) CREATE (n)-[:SUPERSEDES {{reason:{_q(f['reason'] or '')}}}]->(o);")
+    lines += rel_lines
     for a in getattr(wm, "ARTIFACTS", []):
         lines.append(f"CREATE (n:Artifact {{id:{_q(a['id'])}, name:{_q(a['name'])}, kind:{_q(a['kind'])}}});")
         lines.append(f"MATCH (a:Artifact {{id:{_q(a['id'])}}}), (e:Episode {{id:{_q(a['episode'])}}}) CREATE (a)-[:PRODUCED_IN]->(e);")
