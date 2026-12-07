@@ -18,10 +18,13 @@ An AI agent's entire long-term memory — facts, decisions, rationale,
 provenance, corrections — as a single portable Relate file. Hand the
 file to a different agent and it answers what was decided, why, what it
 depended on, and what replaced it, with graph paths as proof. Measured,
-not asserted: on a sealed 25-question multi-hop recall benchmark, the
-graph memory scores 25/25 with 48.7 context tokens per question; a BM25
-flat-text memory over the same facts scores 8/25 with 127.0 — and
-returns a poisoned hallucinated fact as truth.
+not asserted, in three sealed (SHA-256 pre-registered) evaluations: a
+25-question multi-hop recall benchmark (graph 25/25 vs BM25 flat-text
+8/25), a 46-question benchmark over 81 real, source-cited changing-world
+facts (46/46 vs 13/46), and a 7-task agent-level evaluation where the
+graph memory completes 7/7 tasks with zero stale-fact errors while the
+flat memory completes 1/7 and returns a poisoned hallucinated fact as
+truth.
 
 ## Full description (Devpost story)
 
@@ -64,17 +67,25 @@ Three moments define the demo:
    discount) contradicting f11 (15% cap) with its overlap window, and
    the correction f32 that retracted it. Recall for "what discount was
    approved for Nordwind?" returns the *retraction*, not the poison.
-3. **The benchmark.** A sealed (SHA-256 pre-registered) 25-question
-   suite — current state, provenance, 2–4-hop dependency chains,
-   supersession, as-of queries, impact analysis, contradiction
-   handling — run head-to-head against a from-scratch BM25 flat-text
-   baseline over the identical facts: **graph 25/25, flat 8/25; graph
-   context 1,217 tokens total vs flat 3,175.** The flat baseline
-   answers the stale database, returns the poisoned discount as fact,
-   denies a contradiction that was open on the asked date, and goes
-   0/4 on dependency chains. Every number reproduces with
-   `make benchmark`; the runner refuses to run if the sealed question
-   file has been altered.
+3. **The benchmarks.** Three sealed (SHA-256 pre-registered)
+   evaluations, all head-to-head against a from-scratch BM25 flat-text
+   baseline over the identical facts:
+   - **Lantern recall** (25 questions — current state, provenance,
+     2–4-hop dependency chains, supersession, as-of, impact,
+     contradiction): **graph 25/25, flat 8/25**; context 1,217 tokens
+     total vs 3,175. The flat baseline answers the stale database,
+     returns the poisoned discount as fact, denies a contradiction
+     that was open on the asked date, and goes 0/4 on dependency chains.
+   - **Real-world recall** (46 questions over 81 *real* changing-world
+     facts — prime ministers, popes, CEOs, software versions, reigning
+     champions — each with a source note a judge can verify):
+     **graph 46/46, flat 13/46**; flat goes 0/10 on supersession.
+   - **Agent-level tasks** (7 multi-step deliverables assembled by a
+     deterministic tool-using harness — no LLM in the loop, stated
+     plainly): **graph 7/7 tasks with 0 stale-fact errors; flat 1/7
+     with 3 stale-fact errors.**
+   Every number reproduces with `make benchmark`; the runners refuse
+   to run if a sealed set has been altered.
 
 ### Why Relate is necessary, not decorative
 
@@ -141,14 +152,18 @@ outlives the agent."
 
 **[1:12–1:38] Benchmark numbers + poison catch.**
 VISUAL: integrity check button; f31–f11 conflict highlights; totals
-table 25/25 vs 8/25, 48.7 vs 127.0 tokens.
+tables: 25/25 vs 8/25, real-world 46/46 vs 13/46, tasks 7/7 vs 1/7.
 NARRATION: "The graph memory scores twenty-five out of twenty-five —
 with less than half the context tokens, because it returns the
-smallest relevant subgraph instead of the five nearest chunks. And the
-poisoned discount? The graph caught it: overlapping validity windows,
-conflicting values — flagged, then retracted, with the full trail
-preserved. The question set was sealed by SHA-256 before the run; the
-harness refuses to score a tampered file."
+smallest relevant subgraph instead of the five nearest chunks. On
+real-world facts — prime ministers, popes, software versions — it
+scores forty-six out of forty-six; the text memory, thirteen. And on
+full agent tasks, the text memory completes one of seven and serves a
+retracted hallucination as truth. The poisoned discount? The graph
+caught it: overlapping validity windows, conflicting values —
+flagged, then retracted, with the full trail preserved. Every set was
+sealed by SHA-256 before its run; the harness refuses to score a
+tampered file."
 
 **[1:38–2:00] Why Relate / close.**
 VISUAL: four surfaces on screen — Python, CLI, MCP, browser — all
@@ -164,7 +179,8 @@ can pick it up."
 - [ ] Create the public GitHub repo; push this directory as-is
       (commit history starts 2026-12-08, inside the contest period).
 - [ ] Add GitHub topics: `relate` (required) and `relate-neo4j-hackathon`.
-- [ ] Confirm `data/memory.rl` and `benchmark/results.md` are in the repo.
+- [ ] Confirm `data/memory.rl`, `data/real_memory.rl` and
+      `benchmark/results.md` are in the repo.
 - [ ] Record the demo video from the script above (≤ 2 minutes);
       upload to YouTube/Vimeo as public/unlisted-with-link.
 - [ ] Optionally publish the browser demo (GitHub Pages from `demo/`)
