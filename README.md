@@ -22,6 +22,19 @@ and in git history *before* its official run; the runners refuse to
 score a tampered set. Full detail: [`benchmark/results.md`](benchmark/results.md).
 Mock-judging against the field: [`MOCK-JUDGING.md`](MOCK-JUDGING.md).
 
+## Adopt it in one command
+
+- **Python:** `pip install .` from this repo — verified from a clean
+  virtualenv: the installed package opens `data/memory.rl` and answers
+  recall queries from any working directory.
+- **Any MCP-capable agent:** paste the config in
+  [`mcp/README.md`](mcp/README.md) into your host, point it at a
+  `.rl` memory file, restart — verified end-to-end against Relate
+  v1.5.0 (`initialize` → `tools/list` → `read_cypher` → `get_schema`).
+- **Browser:** the demo in [`demo/`](demo/) is a static site —
+  `./demo/make_deploy.sh` assembles the exact publishable directory
+  (real Relate WASM engine, no CDN, no keys).
+
 ## Use case
 
 Agent memory today is usually a pile of text chunks (notes files, vector

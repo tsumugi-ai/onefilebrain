@@ -1,28 +1,11 @@
 # OneFileBrain over MCP
 
-The same `data/memory.rl` file can be served read-only to any MCP-capable
-coding agent with Relate's built-in MCP server. No OneFileBrain code is
-involved: this is Relate's own `serve` surface pointed at the memory file.
-
-## Run it
-
-```sh
-relate serve --database data/memory.rl --mcp stdio --read-only
-```
-
-Verified against Relate v1.5.0: the server (`relate-mcp`) exposes two
-tools in read-only mode:
-
-- `read_cypher` — execute one read-only Cypher statement (argument name: `statement`)
-- `get_schema` — inferred schema of the memory graph
-
-## Claude Code
-
-```sh
-claude mcp add onefilebrain -- relate serve --database /ABS/PATH/data/memory.rl --mcp stdio --read-only
-```
-
-## Claude Desktop / Cursor / generic MCP host (JSON config)
+**Adopt this memory in under a minute.** The same `data/memory.rl`
+file can be served read-only to any MCP-capable coding agent with
+Relate's built-in MCP server. No OneFileBrain code is involved: this
+is Relate's own `serve` surface pointed at the memory file. Paste this
+into your MCP host's config, replace the path, restart the host —
+your agent now answers from the project's memory, with provenance:
 
 ```json
 {
@@ -33,6 +16,29 @@ claude mcp add onefilebrain -- relate serve --database /ABS/PATH/data/memory.rl 
     }
   }
 }
+```
+
+(Requires the Relate CLI from https://relatedb.ai on your PATH.)
+
+Verified end-to-end against Relate v1.5.0 (2026-12-08): a raw MCP
+client completed `initialize` (server: `relate-mcp` 1.5.0),
+`tools/list`, a `read_cypher` call returning the current database
+fact, and `get_schema`. In read-only mode the server exposes two
+tools:
+
+- `read_cypher` — execute one read-only Cypher statement (argument name: `statement`)
+- `get_schema` — inferred schema of the memory graph
+
+## Run it by hand
+
+```sh
+relate serve --database data/memory.rl --mcp stdio --read-only
+```
+
+## Claude Code
+
+```sh
+claude mcp add onefilebrain -- relate serve --database /ABS/PATH/data/memory.rl --mcp stdio --read-only
 ```
 
 ## Example questions an agent can answer through MCP
