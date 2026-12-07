@@ -185,6 +185,23 @@ class Memory:
         ans.paths = [[p["a"], p["b"]] for p in pairs]
         return ans
 
+    def fact_source(self, fact_id):
+        """Provenance of one fact: its source note (where a judge can
+        verify it), the episode that recorded it, and the agent that ran
+        that episode. Facts without a source note return source=None."""
+        r = rows(self.cur,
+                 "MATCH (f:Fact {id:$fid})-[:RECORDED_IN]->(e:Episode)-[:BY_AGENT]->(a:Agent)"
+                 " RETURN f.source AS source, e.id AS episode, a.id AS agent",
+                 {"fid": fact_id})
+        ans = Answer()
+        if r:
+            ans.fields = {"fact_id": fact_id, "source": r[0]["source"],
+                          "episode": r[0]["episode"], "agent": r[0]["agent"]}
+            ans.context_text = (f"Fact {fact_id} recorded in Episode {r[0]['episode']} "
+                                f"by agent {r[0]['agent']}; source: {r[0]['source']}")
+            ans.paths = [[fact_id, r[0]["episode"]]]
+        return ans
+
     def fact_status(self, fact_id):
         """Is this fact current, superseded, or retracted — and by what?"""
         r = rows(self.cur,

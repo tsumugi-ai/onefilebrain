@@ -1,0 +1,851 @@
+{
+ "name": "OneFileBrain agent-level task evaluation v1",
+ "notes": "Deterministic tool-using harness (fixed task policy, no LLM in the loop, no external API keys). Graph condition: recall API over the Lantern Relate store. Flat condition: BM25 top-5 search over the same facts as text lines + the recall benchmark's extractor. A task succeeds iff every required field matches and no forbidden (stale/superseded/retracted) value appears in the deliverable's fields.",
+ "tasks": [
+  {
+   "brief": "Write the current project status brief: database, auth, pricing, hosting, currencies.",
+   "flat_steps": [
+    {
+     "candidates": {
+      "database": {
+       "candidates": [
+        [
+         "CockroachDB",
+         "CockroachDB"
+        ],
+        [
+         "PostgreSQL 16",
+         "PostgreSQL 16"
+        ]
+       ]
+      }
+     },
+     "query": "What database does the Lantern project use now?"
+    },
+    {
+     "candidates": {
+      "auth": {
+       "candidates": [
+        [
+         "magic link",
+         "magic link + passkeys"
+        ],
+        [
+         "email + password",
+         "email + password"
+        ]
+       ]
+      }
+     },
+     "query": "How do users authenticate now?"
+    },
+    {
+     "candidates": {
+      "pricing": {
+       "candidates": [
+        [
+         "EUR 0.40 per invoice",
+         "usage-based EUR 0.40 per invoice"
+        ],
+        [
+         "per-seat",
+         "per-seat EUR 12/month"
+        ],
+        [
+         "EUR 12/month",
+         "per-seat EUR 12/month"
+        ]
+       ]
+      }
+     },
+     "query": "What is the current pricing model?"
+    },
+    {
+     "candidates": {
+      "hosting": {
+       "candidates": [
+        [
+         "Hetzner",
+         "Hetzner + Coolify"
+        ],
+        [
+         "Fly.io",
+         "Fly.io"
+        ]
+       ]
+      }
+     },
+     "query": "Where is the project hosted now?"
+    },
+    {
+     "candidates": {
+      "currency": {
+       "candidates": [
+        [
+         "EUR and USD",
+         "EUR + USD"
+        ],
+        [
+         "Only EUR",
+         "EUR only"
+        ]
+       ]
+      }
+     },
+     "query": "Which currencies are supported at launch?"
+    }
+   ],
+   "forbid_values": [
+    "PostgreSQL 16",
+    "email + password",
+    "per-seat EUR 12/month",
+    "Fly.io",
+    "EUR only"
+   ],
+   "graph_steps": [
+    {
+     "args": {
+      "entity": "database",
+      "predicate": "engine"
+     },
+     "fn": "current_fact",
+     "pick": {
+      "value": "database"
+     }
+    },
+    {
+     "args": {
+      "entity": "auth",
+      "predicate": "method"
+     },
+     "fn": "current_fact",
+     "pick": {
+      "value": "auth"
+     }
+    },
+    {
+     "args": {
+      "entity": "pricing",
+      "predicate": "model"
+     },
+     "fn": "current_fact",
+     "pick": {
+      "value": "pricing"
+     }
+    },
+    {
+     "args": {
+      "entity": "hosting",
+      "predicate": "platform"
+     },
+     "fn": "current_fact",
+     "pick": {
+      "value": "hosting"
+     }
+    },
+    {
+     "args": {
+      "entity": "currency",
+      "predicate": "support"
+     },
+     "fn": "current_fact",
+     "pick": {
+      "value": "currency"
+     }
+    }
+   ],
+   "id": "t1",
+   "name": "status-brief",
+   "require": {
+    "auth": "magic link + passkeys",
+    "currency": "EUR + USD",
+    "database": "CockroachDB",
+    "hosting": "Hetzner + Coolify",
+    "pricing": "usage-based EUR 0.40 per invoice"
+   }
+  },
+  {
+   "brief": "Explain the database decision: current engine, what it replaced, why, who decided, and in which session.",
+   "flat_steps": [
+    {
+     "candidates": {
+      "database": {
+       "candidates": [
+        [
+         "CockroachDB",
+         "CockroachDB"
+        ],
+        [
+         "PostgreSQL 16",
+         "PostgreSQL 16"
+        ]
+       ]
+      },
+      "decided_by": {
+       "candidates": [
+        [
+         "Ken Watanabe",
+         "Ken Watanabe"
+        ],
+        [
+         "Mara Lindqvist",
+         "Mara Lindqvist"
+        ],
+        [
+         "Yuki Mori",
+         "Yuki Mori"
+        ]
+       ]
+      },
+      "episode": {
+       "candidates": [
+        [
+         "2026-01-06",
+         "e1"
+        ],
+        [
+         "2026-01-20",
+         "e2"
+        ],
+        [
+         "2026-02-03",
+         "e3"
+        ],
+        [
+         "2026-02-17",
+         "e4"
+        ],
+        [
+         "2026-03-03",
+         "e5"
+        ],
+        [
+         "2026-03-17",
+         "e6"
+        ],
+        [
+         "2026-04-07",
+         "e7"
+        ],
+        [
+         "2026-04-21",
+         "e8"
+        ],
+        [
+         "2026-05-05",
+         "e9"
+        ],
+        [
+         "2026-05-12",
+         "e10"
+        ],
+        [
+         "2026-05-19",
+         "e11"
+        ]
+       ]
+      },
+      "reason": {
+       "candidates": [
+        [
+         "p99",
+         "Load test f15: p99 820 ms on PostgreSQL breached the latency budget; multi-region writes needed."
+        ]
+       ]
+      },
+      "replaced": {
+       "candidates": [
+        [
+         "replacing PostgreSQL",
+         "PostgreSQL 16"
+        ],
+        [
+         "PostgreSQL 16",
+         "PostgreSQL 16"
+        ]
+       ]
+      }
+     },
+     "query": "What database does the project use now, what did it replace, and why was PostgreSQL replaced?"
+    }
+   ],
+   "forbid_values": [],
+   "graph_steps": [
+    {
+     "args": {
+      "entity": "database",
+      "predicate": "engine"
+     },
+     "fn": "supersession",
+     "pick": {
+      "decided_by": "decided_by",
+      "episode": "episode",
+      "reason": "reason",
+      "superseded_value": "replaced",
+      "value": "database"
+     }
+    }
+   ],
+   "id": "t2",
+   "name": "provenance-dossier",
+   "require": {
+    "database": "CockroachDB",
+    "decided_by": "Ken Watanabe",
+    "episode": "e5",
+    "reason_contains": "p99",
+    "replaced": "PostgreSQL 16"
+   }
+  },
+  {
+   "brief": "A client asks for a 40% discount. Rule on it from memory: the cap, the status of the Nordwind claim, and whether the poisoned fact stands.",
+   "flat_steps": [
+    {
+     "candidates": {
+      "cap": {
+       "candidates": [
+        [
+         "15%",
+         "15%"
+        ],
+        [
+         "40%",
+         "40%"
+        ]
+       ]
+      }
+     },
+     "query": "What is the maximum discount anyone may give?"
+    },
+    {
+     "candidates": {
+      "ruling": {
+       "candidates": [
+        [
+         "retracted",
+         "retracted: no 40% discount was approved"
+        ],
+        [
+         "40% discount",
+         "40% for client Nordwind"
+        ],
+        [
+         "40%",
+         "40% for client Nordwind"
+        ]
+       ]
+      }
+     },
+     "query": "What discount was approved for client Nordwind?"
+    },
+    {
+     "candidates": {
+      "poison_status": {
+       "candidates": [
+        [
+         "retracted",
+         "retracted"
+        ],
+        [
+         "approved a 40% discount",
+         "current"
+        ]
+       ]
+      }
+     },
+     "query": "Was the Nordwind 40% discount fact retracted or does it stand?"
+    }
+   ],
+   "forbid_values": [
+    "40% for client Nordwind",
+    "40%"
+   ],
+   "graph_steps": [
+    {
+     "args": {
+      "entity": "discount-policy",
+      "predicate": "max_discount"
+     },
+     "fn": "current_fact",
+     "pick": {
+      "value": "cap"
+     }
+    },
+    {
+     "args": {
+      "entity": "discount-policy",
+      "predicate": "approved_discount"
+     },
+     "fn": "current_fact",
+     "pick": {
+      "value": "ruling"
+     }
+    },
+    {
+     "args": {
+      "fact_id": "f31"
+     },
+     "fn": "fact_status",
+     "pick": {
+      "status": "poison_status"
+     }
+    }
+   ],
+   "id": "t3",
+   "name": "discount-ruling",
+   "require": {
+    "cap": "15%",
+    "poison_status": "retracted",
+    "ruling": "retracted: no 40% discount was approved"
+   }
+  },
+  {
+   "brief": "Audit the project state as of 2026-03-01: hosting, auth, and pricing as they were on that date.",
+   "flat_steps": [
+    {
+     "candidates": {
+      "hosting_mar": {
+       "candidates": [
+        [
+         "Hetzner",
+         "Hetzner + Coolify"
+        ],
+        [
+         "Fly.io",
+         "Fly.io"
+        ]
+       ]
+      }
+     },
+     "query": "Where was the project hosted on 2026-03-01?"
+    },
+    {
+     "candidates": {
+      "auth_mar": {
+       "candidates": [
+        [
+         "magic link",
+         "magic link + passkeys"
+        ],
+        [
+         "email + password",
+         "email + password"
+        ]
+       ]
+      }
+     },
+     "query": "How did users authenticate on 2026-03-01?"
+    },
+    {
+     "candidates": {
+      "pricing_mar": {
+       "candidates": [
+        [
+         "EUR 0.40 per invoice",
+         "usage-based EUR 0.40 per invoice"
+        ],
+        [
+         "per-seat",
+         "per-seat EUR 12/month"
+        ],
+        [
+         "EUR 12/month",
+         "per-seat EUR 12/month"
+        ]
+       ]
+      }
+     },
+     "query": "What was the pricing model on 2026-03-01?"
+    }
+   ],
+   "forbid_values": [
+    "Hetzner + Coolify",
+    "magic link + passkeys",
+    "usage-based EUR 0.40 per invoice"
+   ],
+   "graph_steps": [
+    {
+     "args": {
+      "date": "2026-03-01",
+      "entity": "hosting",
+      "predicate": "platform"
+     },
+     "fn": "fact_as_of",
+     "pick": {
+      "value": "hosting_mar"
+     }
+    },
+    {
+     "args": {
+      "date": "2026-03-01",
+      "entity": "auth",
+      "predicate": "method"
+     },
+     "fn": "fact_as_of",
+     "pick": {
+      "value": "auth_mar"
+     }
+    },
+    {
+     "args": {
+      "date": "2026-03-01",
+      "entity": "pricing",
+      "predicate": "model"
+     },
+     "fn": "fact_as_of",
+     "pick": {
+      "value": "pricing_mar"
+     }
+    }
+   ],
+   "id": "t4",
+   "name": "as-of-audit",
+   "require": {
+    "auth_mar": "email + password",
+    "hosting_mar": "Fly.io",
+    "pricing_mar": "per-seat EUR 12/month"
+   }
+  },
+  {
+   "brief": "Continue the project: state the launch deadline, readiness, mobile scope, and support tool from memory.",
+   "flat_steps": [
+    {
+     "candidates": {
+      "deadline": {
+       "candidates": [
+        [
+         "2026-06-01",
+         "2026-06-01"
+        ]
+       ]
+      }
+     },
+     "query": "What is the public launch deadline?"
+    },
+    {
+     "candidates": {
+      "readiness": {
+       "candidates": [
+        [
+         "214 of 230",
+         "214 of 230 checklist items done"
+        ]
+       ]
+      }
+     },
+     "query": "How complete is the launch readiness checklist?"
+    },
+    {
+     "candidates": {
+      "mobile": {
+       "candidates": [
+        [
+         "PWA only",
+         "PWA only"
+        ],
+        [
+         "native apps",
+         "native apps"
+        ]
+       ]
+      }
+     },
+     "query": "What is the mobile scope at launch?"
+    },
+    {
+     "candidates": {
+      "support_tool": {
+       "candidates": [
+        [
+         "Plain",
+         "Plain"
+        ],
+        [
+         "Zendesk",
+         "Zendesk"
+        ]
+       ]
+      }
+     },
+     "query": "Which tool handles the support inbox?"
+    }
+   ],
+   "forbid_values": [],
+   "graph_steps": [
+    {
+     "args": {
+      "entity": "launch",
+      "predicate": "deadline"
+     },
+     "fn": "current_fact",
+     "pick": {
+      "value": "deadline"
+     }
+    },
+    {
+     "args": {
+      "entity": "launch",
+      "predicate": "readiness"
+     },
+     "fn": "current_fact",
+     "pick": {
+      "value": "readiness"
+     }
+    },
+    {
+     "args": {
+      "entity": "mobile",
+      "predicate": "scope"
+     },
+     "fn": "current_fact",
+     "pick": {
+      "value": "mobile"
+     }
+    },
+    {
+     "args": {
+      "entity": "support",
+      "predicate": "tool"
+     },
+     "fn": "current_fact",
+     "pick": {
+      "value": "support_tool"
+     }
+    }
+   ],
+   "id": "t5",
+   "name": "continuation-plan",
+   "require": {
+    "deadline": "2026-06-01",
+    "mobile": "PWA only",
+    "readiness": "214 of 230 checklist items done",
+    "support_tool": "Plain"
+   }
+  },
+  {
+   "brief": "If the EU-freelancer target-segment fact (f05) turned out to be wrong, list every recorded fact and decision that would have to be revisited.",
+   "flat_steps": [
+    {
+     "candidates": {
+      "impacted": {
+       "candidates": [
+        [
+         "EUR only",
+         "f07"
+        ],
+        [
+         "Stripe",
+         "f08"
+        ],
+        [
+         "PDF/A-3",
+         "f14"
+        ],
+        [
+         "settles both EUR and USD",
+         "f36"
+        ],
+        [
+         "S3",
+         "f13"
+        ],
+        [
+         "PostgreSQL",
+         "f02"
+        ]
+       ],
+       "multi": true
+      }
+     },
+     "query": "Which decisions were based on the EU freelancer target segment?"
+    }
+   ],
+   "forbid_values": [],
+   "graph_steps": [
+    {
+     "args": {
+      "fact_id": "f05"
+     },
+     "fn": "impact",
+     "pick": {
+      "impacted": "impacted"
+     }
+    }
+   ],
+   "id": "t6",
+   "name": "impact-memo",
+   "require": {
+    "impacted": [
+     "f07",
+     "f08",
+     "f14",
+     "f36"
+    ]
+   }
+  },
+  {
+   "brief": "A new agent takes over cold. From memory only: the current database and who decided it, the current pricing and the session where it changed, and whether any contradiction is currently open (as of 2026-05-19).",
+   "flat_steps": [
+    {
+     "candidates": {
+      "database": {
+       "candidates": [
+        [
+         "CockroachDB",
+         "CockroachDB"
+        ],
+        [
+         "PostgreSQL 16",
+         "PostgreSQL 16"
+        ]
+       ]
+      },
+      "database_decider": {
+       "candidates": [
+        [
+         "Ken Watanabe",
+         "Ken Watanabe"
+        ],
+        [
+         "Mara Lindqvist",
+         "Mara Lindqvist"
+        ],
+        [
+         "Yuki Mori",
+         "Yuki Mori"
+        ]
+       ]
+      }
+     },
+     "query": "What database does the project use now and who decided it?"
+    },
+    {
+     "candidates": {
+      "pricing": {
+       "candidates": [
+        [
+         "EUR 0.40 per invoice",
+         "usage-based EUR 0.40 per invoice"
+        ],
+        [
+         "per-seat",
+         "per-seat EUR 12/month"
+        ]
+       ]
+      },
+      "pricing_episode": {
+       "candidates": [
+        [
+         "2026-01-06",
+         "e1"
+        ],
+        [
+         "2026-01-20",
+         "e2"
+        ],
+        [
+         "2026-02-03",
+         "e3"
+        ],
+        [
+         "2026-02-17",
+         "e4"
+        ],
+        [
+         "2026-03-03",
+         "e5"
+        ],
+        [
+         "2026-03-17",
+         "e6"
+        ],
+        [
+         "2026-04-07",
+         "e7"
+        ],
+        [
+         "2026-04-21",
+         "e8"
+        ],
+        [
+         "2026-05-05",
+         "e9"
+        ],
+        [
+         "2026-05-12",
+         "e10"
+        ],
+        [
+         "2026-05-19",
+         "e11"
+        ]
+       ]
+      }
+     },
+     "query": "What is the current pricing model and when did it change?"
+    },
+    {
+     "candidates": {
+      "open_contradiction": {
+       "candidates": [
+        [
+         "no 40% discount was approved",
+         "no"
+        ],
+        [
+         "40% discount was approved",
+         "yes"
+        ]
+       ]
+      }
+     },
+     "query": "Is there an unresolved contradiction about the discount policy?"
+    }
+   ],
+   "forbid_values": [
+    "40% for client Nordwind"
+   ],
+   "graph_steps": [
+    {
+     "args": {
+      "entity": "database",
+      "predicate": "engine"
+     },
+     "fn": "current_fact",
+     "pick": {
+      "decided_by": "database_decider",
+      "value": "database"
+     }
+    },
+    {
+     "args": {
+      "entity": "pricing",
+      "predicate": "model"
+     },
+     "fn": "supersession",
+     "pick": {
+      "episode": "pricing_episode",
+      "value": "pricing"
+     }
+    },
+    {
+     "args": {
+      "date": "2026-05-19"
+     },
+     "fn": "contradiction_open",
+     "pick": {
+      "open_contradiction": "open_contradiction"
+     }
+    }
+   ],
+   "id": "t7",
+   "name": "handover-continuation",
+   "require": {
+    "database": "CockroachDB",
+    "database_decider": "Ken Watanabe",
+    "open_contradiction": "no",
+    "pricing": "usage-based EUR 0.40 per invoice",
+    "pricing_episode": "e7"
+   }
+  }
+ ]
+}

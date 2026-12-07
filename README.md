@@ -114,6 +114,59 @@ produce official results if the file's hash differs
 make setup && make build && make benchmark
 ```
 
+## Two more sealed evaluations
+
+### Suite 2 — real-world facts (46 questions)
+
+The Lantern world is fictional, so suite 2 asks the same kinds of
+questions over **real, verifiable changing-world facts**: 81 facts in
+29 chains (office holders, software versions, reigning champions) in
+`src/onefilebrain/realworld.py`. Every fact carries a **source note**
+naming where a judge can verify it (gov.uk, python.org, fifa.com, …),
+and its supersession history is the real one. Categories: current,
+as-of, supersession, provenance. The flat condition sees the same
+facts as text lines — statement, source note, and recording session —
+so the only difference is, again, structure. Sealed SHA-256 of
+`benchmark/real_questions.json`, recorded here before its official run:
+
+```
+4cc9e4394562713de4f3251db6177081b1af5671aa60db3e993d3d1165a3ef34
+```
+
+### Agent-level task evaluation (7 tasks)
+
+Single questions are not tasks. This harness measures **task
+completion**: a tool-using agent assembles a deliverable (status
+brief, provenance dossier, discount ruling, as-of audit, continuation
+plan, impact memo, cold handover) from multiple memory lookups, and
+the deliverable is scored field-by-field, including a count of
+**stale-fact errors** (superseded or retracted values used as if
+current). The agent is a **deterministic tool-using harness** — a
+fixed task policy calling the same recall tools the MCP server
+exposes (graph condition) or BM25 search + extraction (flat
+condition). No LLM is in the loop and no external API key is used:
+this isolates the memory layer, which is the variable under test.
+LLM-agent runs are future work, and we say so rather than dress the
+harness up as one. Sealed SHA-256 of `benchmark/agent_tasks.json`,
+recorded here before its official run:
+
+```
+10ed20f930dba7edc354a3890099781519d7952ad04a301a60254e2ec388f470
+```
+
+All three evaluations are in [`benchmark/results.md`](benchmark/results.md)
+(`make benchmark` regenerates them and refuses tampered sets).
+
+## For judges: verify everything in five minutes
+
+```sh
+make setup && make build     # both stores, from source
+make test                    # the full test suite
+make benchmark               # all three sealed evaluations -> benchmark/results.md
+make switch                  # the 3-process handover proof
+make demo                    # browser demo (real Relate WASM engine)
+```
+
 ## Setup and run
 
 Prerequisites: Python 3.10+, and the Relate CLI (for the CLI/MCP
@@ -121,9 +174,9 @@ surfaces) from https://relatedb.ai. Everything else is in the repo.
 
 ```sh
 pip install -r requirements.txt          # relate-db + pytest
-make build                               # rebuild data/memory.rl + data/world.cypher
-make test                                # 21 tests: ingest, recall, supersession, benchmark, handover
-make benchmark                           # the sealed benchmark -> benchmark/results.md
+make build                               # rebuild both stores + Cypher exports
+make test                                # test suite: ingest, recall, supersession, benchmarks, agent tasks, handover
+make benchmark                           # all three sealed evaluations -> benchmark/results.md
 make switch                              # the handover proof (see below)
 make demo                                # browser demo on http://localhost:8765
 ```
@@ -172,22 +225,31 @@ Configs for Claude Code / Claude Desktop / Cursor:
   used by the browser demo, and by CLI users to rebuild the store:
   `relate query --database copy.rl < data/world.cypher` (verified: it
   reproduces the same 74 nodes / 166 relationships).
-- `benchmark/questions.json` — the sealed question set;
-  `benchmark/results.md` — its official results.
+- **`data/real_memory.rl`** — the real-world suite's store (81 real
+  facts, 29 chains), built from `src/onefilebrain/realworld.py`;
+  `data/real_world.cypher` is its Cypher export.
+- `benchmark/questions.json` — the sealed Lantern question set;
+  `benchmark/real_questions.json` — the sealed real-world question set;
+  `benchmark/agent_tasks.json` — the sealed agent task set;
+  `benchmark/results.md` — the combined official results of all three
+  evaluations (per-suite files: `results_lantern.md`, `results_real.md`,
+  `agent_results.md`).
 - `agents/handover.rl` — scratch store created by the switch demo
   (git-ignored).
 
 ## Project layout
 
 ```
-src/onefilebrain/  model.py (schema) · world.py (demo world, source of truth)
+src/onefilebrain/  model.py (schema) · world.py (Lantern world, source of truth)
+                   realworld.py (81 real source-cited facts, 29 chains)
                    ingest.py (.rl builder + Cypher export + contradiction derivation)
                    recall.py (graph recall API) · baseline.py (BM25 flat memory)
-                   benchmark.py (sealed runner) · tokens.py
+                   benchmark.py (sealed recall runner) · agentbench.py (sealed task runner)
+                   report.py (combines the three result files) · tokens.py
 agents/            switch_demo.py — 3-process handover proof
 demo/              browser demo (Relate WASM, vendored, no CDN)
 mcp/               MCP serving guide + agent configs
-tests/             pytest suite (21 tests)
+tests/             pytest suite
 ```
 
 ## AI use and reused code (disclosure)

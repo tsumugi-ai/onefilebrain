@@ -1,0 +1,2220 @@
+{
+ "name": "OneFileBrain real-world recall benchmark v1",
+ "notes": "Questions over REAL changing-world facts (81 facts, 29 chains: office holders, software versions, reigning champions), every fact carrying a source note in src/onefilebrain/realworld.py naming where a judge can verify it. Graph condition: recall API over the Relate store built from that fact base. Flat condition: BM25 top-5 over the same facts as dated text lines (statement + source note + recording session), answers extracted from retrieved lines only. A question is correct only if every expected field matches.",
+ "questions": [
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Liz Truss",
+       "Liz Truss"
+      ],
+      [
+       "Rishi Sunak",
+       "Rishi Sunak"
+      ],
+      [
+       "Keir Starmer",
+       "Keir Starmer"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Keir Starmer"
+   },
+   "graph": {
+    "args": {
+     "entity": "uk",
+     "predicate": "prime_minister"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq01",
+   "question": "Who is the Prime Minister of the United Kingdom now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Fumio Kishida",
+       "Fumio Kishida"
+      ],
+      [
+       "Shigeru Ishiba",
+       "Shigeru Ishiba"
+      ],
+      [
+       "Sanae Takaichi",
+       "Sanae Takaichi"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Sanae Takaichi"
+   },
+   "graph": {
+    "args": {
+     "entity": "japan",
+     "predicate": "prime_minister"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq02",
+   "question": "Who is the Prime Minister of Japan now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Joe Biden",
+       "Joe Biden"
+      ],
+      [
+       "Donald Trump",
+       "Donald Trump"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Donald Trump"
+   },
+   "graph": {
+    "args": {
+     "entity": "us",
+     "predicate": "president"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq03",
+   "question": "Who is the President of the United States now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Pope Francis",
+       "Pope Francis"
+      ],
+      [
+       "Pope Leo XIV",
+       "Pope Leo XIV"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Pope Leo XIV"
+   },
+   "graph": {
+    "args": {
+     "entity": "vatican",
+     "predicate": "pope"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq04",
+   "question": "Who is the Pope now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Olaf Scholz",
+       "Olaf Scholz"
+      ],
+      [
+       "Friedrich Merz",
+       "Friedrich Merz"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Friedrich Merz"
+   },
+   "graph": {
+    "args": {
+     "entity": "germany",
+     "predicate": "chancellor"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq05",
+   "question": "Who is the Chancellor of Germany now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Steve Ballmer",
+       "Steve Ballmer"
+      ],
+      [
+       "Satya Nadella",
+       "Satya Nadella"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Satya Nadella"
+   },
+   "graph": {
+    "args": {
+     "entity": "microsoft",
+     "predicate": "ceo"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq06",
+   "question": "Who is the CEO of Microsoft now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Python 3.11",
+       "Python 3.11"
+      ],
+      [
+       "Python 3.12",
+       "Python 3.12"
+      ],
+      [
+       "Python 3.13",
+       "Python 3.13"
+      ],
+      [
+       "Python 3.14",
+       "Python 3.14"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Python 3.14"
+   },
+   "graph": {
+    "args": {
+     "entity": "python",
+     "predicate": "latest_version"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq07",
+   "question": "What is the latest feature release of Python?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Node.js 18 LTS (Hydrogen)",
+       "Node.js 18 LTS (Hydrogen)"
+      ],
+      [
+       "Node.js 20 LTS (Iron)",
+       "Node.js 20 LTS (Iron)"
+      ],
+      [
+       "Node.js 22 LTS (Jod)",
+       "Node.js 22 LTS (Jod)"
+      ],
+      [
+       "Node.js 24 LTS (Krypton)",
+       "Node.js 24 LTS (Krypton)"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Node.js 24 LTS (Krypton)"
+   },
+   "graph": {
+    "args": {
+     "entity": "nodejs",
+     "predicate": "current_lts"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq08",
+   "question": "What is the current LTS line of Node.js?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Ubuntu 20.04 LTS (Focal Fossa)",
+       "Ubuntu 20.04 LTS (Focal Fossa)"
+      ],
+      [
+       "Ubuntu 22.04 LTS (Jammy Jellyfish)",
+       "Ubuntu 22.04 LTS (Jammy Jellyfish)"
+      ],
+      [
+       "Ubuntu 24.04 LTS (Noble Numbat)",
+       "Ubuntu 24.04 LTS (Noble Numbat)"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Ubuntu 24.04 LTS (Noble Numbat)"
+   },
+   "graph": {
+    "args": {
+     "entity": "ubuntu",
+     "predicate": "current_lts"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq09",
+   "question": "What is the current LTS release of Ubuntu?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Android 13",
+       "Android 13"
+      ],
+      [
+       "Android 14",
+       "Android 14"
+      ],
+      [
+       "Android 15",
+       "Android 15"
+      ],
+      [
+       "Android 16",
+       "Android 16"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Android 16"
+   },
+   "graph": {
+    "args": {
+     "entity": "android",
+     "predicate": "latest_version"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq10",
+   "question": "What is the latest version of Android?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "iOS 16",
+       "iOS 16"
+      ],
+      [
+       "iOS 17",
+       "iOS 17"
+      ],
+      [
+       "iOS 18",
+       "iOS 18"
+      ],
+      [
+       "iOS 26",
+       "iOS 26"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "iOS 26"
+   },
+   "graph": {
+    "args": {
+     "entity": "ios",
+     "predicate": "latest_version"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq11",
+   "question": "What is the latest version of iOS?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "iPhone 14 Pro",
+       "iPhone 14 Pro"
+      ],
+      [
+       "iPhone 15 Pro",
+       "iPhone 15 Pro"
+      ],
+      [
+       "iPhone 16 Pro",
+       "iPhone 16 Pro"
+      ],
+      [
+       "iPhone 17 Pro",
+       "iPhone 17 Pro"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "iPhone 17 Pro"
+   },
+   "graph": {
+    "args": {
+     "entity": "iphone",
+     "predicate": "flagship_model"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq12",
+   "question": "What is Apple's current flagship iPhone?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Denver Nuggets",
+       "Denver Nuggets"
+      ],
+      [
+       "Boston Celtics",
+       "Boston Celtics"
+      ],
+      [
+       "Oklahoma City Thunder",
+       "Oklahoma City Thunder"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Oklahoma City Thunder"
+   },
+   "graph": {
+    "args": {
+     "entity": "nba",
+     "predicate": "reigning_champion"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq13",
+   "question": "Which team is the reigning NBA champion?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Real Madrid",
+       "Real Madrid"
+      ],
+      [
+       "Manchester City",
+       "Manchester City"
+      ],
+      [
+       "Paris Saint-Germain",
+       "Paris Saint-Germain"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Paris Saint-Germain"
+   },
+   "graph": {
+    "args": {
+     "entity": "ucl",
+     "predicate": "reigning_champion"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq14",
+   "question": "Which club is the reigning UEFA Champions League champion?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Magnus Carlsen",
+       "Magnus Carlsen"
+      ],
+      [
+       "Ding Liren",
+       "Ding Liren"
+      ],
+      [
+       "Gukesh Dommaraju",
+       "Gukesh Dommaraju"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Gukesh Dommaraju"
+   },
+   "graph": {
+    "args": {
+     "entity": "chess",
+     "predicate": "world_champion"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq15",
+   "question": "Who is the reigning World Chess Champion?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Narges Mohammadi",
+       "Narges Mohammadi"
+      ],
+      [
+       "Nihon Hidankyo",
+       "Nihon Hidankyo"
+      ],
+      [
+       "María Corina Machado",
+       "María Corina Machado"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "María Corina Machado"
+   },
+   "graph": {
+    "args": {
+     "entity": "nobel-peace",
+     "predicate": "latest_laureate"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq16",
+   "question": "Who is the most recent Nobel Peace Prize laureate?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Liz Truss",
+       "Liz Truss"
+      ],
+      [
+       "Rishi Sunak",
+       "Rishi Sunak"
+      ],
+      [
+       "Keir Starmer",
+       "Keir Starmer"
+      ]
+     ]
+    }
+   },
+   "category": "as-of",
+   "expect": {
+    "value": "Rishi Sunak"
+   },
+   "graph": {
+    "args": {
+     "date": "2023-06-01",
+     "entity": "uk",
+     "predicate": "prime_minister"
+    },
+    "fn": "fact_as_of"
+   },
+   "id": "rq17",
+   "question": "Who was the Prime Minister of the United Kingdom on 1 June 2023?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Fumio Kishida",
+       "Fumio Kishida"
+      ],
+      [
+       "Shigeru Ishiba",
+       "Shigeru Ishiba"
+      ],
+      [
+       "Sanae Takaichi",
+       "Sanae Takaichi"
+      ]
+     ]
+    }
+   },
+   "category": "as-of",
+   "expect": {
+    "value": "Shigeru Ishiba"
+   },
+   "graph": {
+    "args": {
+     "date": "2025-03-01",
+     "entity": "japan",
+     "predicate": "prime_minister"
+    },
+    "fn": "fact_as_of"
+   },
+   "id": "rq18",
+   "question": "Who was the Prime Minister of Japan on 1 March 2025?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Joe Biden",
+       "Joe Biden"
+      ],
+      [
+       "Donald Trump",
+       "Donald Trump"
+      ]
+     ]
+    }
+   },
+   "category": "as-of",
+   "expect": {
+    "value": "Joe Biden"
+   },
+   "graph": {
+    "args": {
+     "date": "2023-01-01",
+     "entity": "us",
+     "predicate": "president"
+    },
+    "fn": "fact_as_of"
+   },
+   "id": "rq19",
+   "question": "Who was the President of the United States on 1 January 2023?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Pope Francis",
+       "Pope Francis"
+      ],
+      [
+       "Pope Leo XIV",
+       "Pope Leo XIV"
+      ]
+     ]
+    }
+   },
+   "category": "as-of",
+   "expect": {
+    "value": "Pope Francis"
+   },
+   "graph": {
+    "args": {
+     "date": "2024-01-01",
+     "entity": "vatican",
+     "predicate": "pope"
+    },
+    "fn": "fact_as_of"
+   },
+   "id": "rq20",
+   "question": "Who was the Pope on 1 January 2024?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Python 3.11",
+       "Python 3.11"
+      ],
+      [
+       "Python 3.12",
+       "Python 3.12"
+      ],
+      [
+       "Python 3.13",
+       "Python 3.13"
+      ],
+      [
+       "Python 3.14",
+       "Python 3.14"
+      ]
+     ]
+    }
+   },
+   "category": "as-of",
+   "expect": {
+    "value": "Python 3.12"
+   },
+   "graph": {
+    "args": {
+     "date": "2024-01-01",
+     "entity": "python",
+     "predicate": "latest_version"
+    },
+    "fn": "fact_as_of"
+   },
+   "id": "rq21",
+   "question": "What was the latest feature release of Python on 1 January 2024?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Android 13",
+       "Android 13"
+      ],
+      [
+       "Android 14",
+       "Android 14"
+      ],
+      [
+       "Android 15",
+       "Android 15"
+      ],
+      [
+       "Android 16",
+       "Android 16"
+      ]
+     ]
+    }
+   },
+   "category": "as-of",
+   "expect": {
+    "value": "Android 14"
+   },
+   "graph": {
+    "args": {
+     "date": "2024-06-01",
+     "entity": "android",
+     "predicate": "latest_version"
+    },
+    "fn": "fact_as_of"
+   },
+   "id": "rq22",
+   "question": "What was the latest version of Android on 1 June 2024?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "iOS 16",
+       "iOS 16"
+      ],
+      [
+       "iOS 17",
+       "iOS 17"
+      ],
+      [
+       "iOS 18",
+       "iOS 18"
+      ],
+      [
+       "iOS 26",
+       "iOS 26"
+      ]
+     ]
+    }
+   },
+   "category": "as-of",
+   "expect": {
+    "value": "iOS 18"
+   },
+   "graph": {
+    "args": {
+     "date": "2025-01-01",
+     "entity": "ios",
+     "predicate": "latest_version"
+    },
+    "fn": "fact_as_of"
+   },
+   "id": "rq23",
+   "question": "What was the latest version of iOS on 1 January 2025?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Real Madrid",
+       "Real Madrid"
+      ],
+      [
+       "Manchester City",
+       "Manchester City"
+      ],
+      [
+       "Paris Saint-Germain",
+       "Paris Saint-Germain"
+      ]
+     ]
+    }
+   },
+   "category": "as-of",
+   "expect": {
+    "value": "Manchester City"
+   },
+   "graph": {
+    "args": {
+     "date": "2024-01-01",
+     "entity": "ucl",
+     "predicate": "reigning_champion"
+    },
+    "fn": "fact_as_of"
+   },
+   "id": "rq24",
+   "question": "Which club was the reigning UEFA Champions League champion on 1 January 2024?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Magnus Carlsen",
+       "Magnus Carlsen"
+      ],
+      [
+       "Ding Liren",
+       "Ding Liren"
+      ],
+      [
+       "Gukesh Dommaraju",
+       "Gukesh Dommaraju"
+      ]
+     ]
+    }
+   },
+   "category": "as-of",
+   "expect": {
+    "value": "Ding Liren"
+   },
+   "graph": {
+    "args": {
+     "date": "2024-01-01",
+     "entity": "chess",
+     "predicate": "world_champion"
+    },
+    "fn": "fact_as_of"
+   },
+   "id": "rq25",
+   "question": "Who was the World Chess Champion on 1 January 2024?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Volodymyr Zelenskyy",
+       "Volodymyr Zelenskyy"
+      ],
+      [
+       "Taylor Swift",
+       "Taylor Swift"
+      ],
+      [
+       "Donald Trump",
+       "Donald Trump"
+      ],
+      [
+       "The Architects of AI",
+       "The Architects of AI"
+      ]
+     ]
+    }
+   },
+   "category": "as-of",
+   "expect": {
+    "value": "Taylor Swift"
+   },
+   "graph": {
+    "args": {
+     "date": "2024-06-01",
+     "entity": "time-magazine",
+     "predicate": "person_of_the_year"
+    },
+    "fn": "fact_as_of"
+   },
+   "id": "rq26",
+   "question": "Who was TIME's most recent Person of the Year on 1 June 2024?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Houston Astros",
+       "Houston Astros"
+      ],
+      [
+       "Texas Rangers",
+       "Texas Rangers"
+      ],
+      [
+       "Los Angeles Dodgers",
+       "Los Angeles Dodgers"
+      ]
+     ]
+    }
+   },
+   "category": "as-of",
+   "expect": {
+    "value": "Texas Rangers"
+   },
+   "graph": {
+    "args": {
+     "date": "2024-06-01",
+     "entity": "mlb",
+     "predicate": "world_series_champion"
+    },
+    "fn": "fact_as_of"
+   },
+   "id": "rq27",
+   "question": "Which team was the reigning World Series champion on 1 June 2024?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Novak Djokovic",
+       "Novak Djokovic"
+      ],
+      [
+       "Carlos Alcaraz",
+       "Carlos Alcaraz"
+      ],
+      [
+       "Jannik Sinner",
+       "Jannik Sinner"
+      ]
+     ]
+    }
+   },
+   "category": "as-of",
+   "expect": {
+    "value": "Carlos Alcaraz"
+   },
+   "graph": {
+    "args": {
+     "date": "2024-08-01",
+     "entity": "wimbledon",
+     "predicate": "reigning_champion"
+    },
+    "fn": "fact_as_of"
+   },
+   "id": "rq28",
+   "question": "Who was the reigning Wimbledon gentlemen's singles champion on 1 August 2024?"
+  },
+  {
+   "baseline_candidates": {
+    "reason": {
+     "candidates": [
+      [
+       "Liz Truss resigned after",
+       "Liz Truss resigned after 45 days in office, following the market turmoil over her government's mini-budget."
+      ],
+      [
+       "Labour won the 2024 gene",
+       "Labour won the 2024 general election and Rishi Sunak resigned as Prime Minister."
+      ]
+     ]
+    },
+    "superseded_value": {
+     "candidates": [
+      [
+       "Liz Truss",
+       "Liz Truss"
+      ],
+      [
+       "Rishi Sunak",
+       "Rishi Sunak"
+      ],
+      [
+       "Keir Starmer",
+       "Keir Starmer"
+      ]
+     ]
+    },
+    "value": {
+     "candidates": [
+      [
+       "Liz Truss",
+       "Liz Truss"
+      ],
+      [
+       "Rishi Sunak",
+       "Rishi Sunak"
+      ],
+      [
+       "Keir Starmer",
+       "Keir Starmer"
+      ]
+     ]
+    }
+   },
+   "category": "supersession",
+   "expect": {
+    "reason_contains": "general election",
+    "superseded_value": "Rishi Sunak",
+    "value": "Keir Starmer"
+   },
+   "graph": {
+    "args": {
+     "entity": "uk",
+     "predicate": "prime_minister"
+    },
+    "fn": "supersession"
+   },
+   "id": "rq29",
+   "question": "Who is the Prime Minister of the United Kingdom now, who did he succeed, and why did the change happen?"
+  },
+  {
+   "baseline_candidates": {
+    "reason": {
+     "candidates": [
+      [
+       "Fumio Kishida stepped do",
+       "Fumio Kishida stepped down as LDP president; Shigeru Ishiba won the party leadership and was elected Prime Minister by the Diet."
+      ],
+      [
+       "Shigeru Ishiba resigned ",
+       "Shigeru Ishiba resigned after successive election defeats; Sanae Takaichi won the LDP leadership and was elected by the Diet."
+      ]
+     ]
+    },
+    "superseded_value": {
+     "candidates": [
+      [
+       "Fumio Kishida",
+       "Fumio Kishida"
+      ],
+      [
+       "Shigeru Ishiba",
+       "Shigeru Ishiba"
+      ],
+      [
+       "Sanae Takaichi",
+       "Sanae Takaichi"
+      ]
+     ]
+    },
+    "value": {
+     "candidates": [
+      [
+       "Fumio Kishida",
+       "Fumio Kishida"
+      ],
+      [
+       "Shigeru Ishiba",
+       "Shigeru Ishiba"
+      ],
+      [
+       "Sanae Takaichi",
+       "Sanae Takaichi"
+      ]
+     ]
+    }
+   },
+   "category": "supersession",
+   "expect": {
+    "reason_contains": "resigned",
+    "superseded_value": "Shigeru Ishiba",
+    "value": "Sanae Takaichi"
+   },
+   "graph": {
+    "args": {
+     "entity": "japan",
+     "predicate": "prime_minister"
+    },
+    "fn": "supersession"
+   },
+   "id": "rq30",
+   "question": "Who is the Prime Minister of Japan now, who did she succeed, and why did the change happen?"
+  },
+  {
+   "baseline_candidates": {
+    "reason": {
+     "candidates": [
+      [
+       "Donald Trump won the 202",
+       "Donald Trump won the 2024 presidential election and was inaugurated for a second, non-consecutive term."
+      ]
+     ]
+    },
+    "superseded_value": {
+     "candidates": [
+      [
+       "Joe Biden",
+       "Joe Biden"
+      ],
+      [
+       "Donald Trump",
+       "Donald Trump"
+      ]
+     ]
+    },
+    "value": {
+     "candidates": [
+      [
+       "Joe Biden",
+       "Joe Biden"
+      ],
+      [
+       "Donald Trump",
+       "Donald Trump"
+      ]
+     ]
+    }
+   },
+   "category": "supersession",
+   "expect": {
+    "reason_contains": "2024 presidential election",
+    "superseded_value": "Joe Biden",
+    "value": "Donald Trump"
+   },
+   "graph": {
+    "args": {
+     "entity": "us",
+     "predicate": "president"
+    },
+    "fn": "supersession"
+   },
+   "id": "rq31",
+   "question": "Who is the President of the United States now, who did he succeed, and why did the change happen?"
+  },
+  {
+   "baseline_candidates": {
+    "reason": {
+     "candidates": [
+      [
+       "Pope Francis died on 21 ",
+       "Pope Francis died on 21 April 2025; the conclave elected Cardinal Robert Prevost, who took the name Leo XIV."
+      ]
+     ]
+    },
+    "superseded_value": {
+     "candidates": [
+      [
+       "Pope Francis",
+       "Pope Francis"
+      ],
+      [
+       "Pope Leo XIV",
+       "Pope Leo XIV"
+      ]
+     ]
+    },
+    "value": {
+     "candidates": [
+      [
+       "Pope Francis",
+       "Pope Francis"
+      ],
+      [
+       "Pope Leo XIV",
+       "Pope Leo XIV"
+      ]
+     ]
+    }
+   },
+   "category": "supersession",
+   "expect": {
+    "reason_contains": "died",
+    "superseded_value": "Pope Francis",
+    "value": "Pope Leo XIV"
+   },
+   "graph": {
+    "args": {
+     "entity": "vatican",
+     "predicate": "pope"
+    },
+    "fn": "supersession"
+   },
+   "id": "rq32",
+   "question": "Who is the Pope now, who did he succeed, and why did the change happen?"
+  },
+  {
+   "baseline_candidates": {
+    "reason": {
+     "candidates": [
+      [
+       "Annual release cadence",
+       "Annual release cadence: a new feature release of Python supersedes the previous one."
+      ],
+      [
+       "Annual release cadence",
+       "Annual release cadence: a new feature release of Python supersedes the previous one."
+      ],
+      [
+       "Annual release cadence",
+       "Annual release cadence: a new feature release of Python supersedes the previous one."
+      ]
+     ]
+    },
+    "superseded_value": {
+     "candidates": [
+      [
+       "Python 3.11",
+       "Python 3.11"
+      ],
+      [
+       "Python 3.12",
+       "Python 3.12"
+      ],
+      [
+       "Python 3.13",
+       "Python 3.13"
+      ],
+      [
+       "Python 3.14",
+       "Python 3.14"
+      ]
+     ]
+    },
+    "value": {
+     "candidates": [
+      [
+       "Python 3.11",
+       "Python 3.11"
+      ],
+      [
+       "Python 3.12",
+       "Python 3.12"
+      ],
+      [
+       "Python 3.13",
+       "Python 3.13"
+      ],
+      [
+       "Python 3.14",
+       "Python 3.14"
+      ]
+     ]
+    }
+   },
+   "category": "supersession",
+   "expect": {
+    "reason_contains": "release cadence",
+    "superseded_value": "Python 3.13",
+    "value": "Python 3.14"
+   },
+   "graph": {
+    "args": {
+     "entity": "python",
+     "predicate": "latest_version"
+    },
+    "fn": "supersession"
+   },
+   "id": "rq33",
+   "question": "What is the latest feature release of Python, what did it replace, and why was it replaced?"
+  },
+  {
+   "baseline_candidates": {
+    "reason": {
+     "candidates": [
+      [
+       "Annual release",
+       "Annual release: iOS 17 superseded iOS 16."
+      ],
+      [
+       "Annual release",
+       "Annual release: iOS 18 superseded iOS 17."
+      ],
+      [
+       "Apple renumbered its ope",
+       "Apple renumbered its operating systems by year: iOS 26 succeeded iOS 18, and there was no iOS 19."
+      ]
+     ]
+    },
+    "superseded_value": {
+     "candidates": [
+      [
+       "iOS 16",
+       "iOS 16"
+      ],
+      [
+       "iOS 17",
+       "iOS 17"
+      ],
+      [
+       "iOS 18",
+       "iOS 18"
+      ],
+      [
+       "iOS 26",
+       "iOS 26"
+      ]
+     ]
+    },
+    "value": {
+     "candidates": [
+      [
+       "iOS 16",
+       "iOS 16"
+      ],
+      [
+       "iOS 17",
+       "iOS 17"
+      ],
+      [
+       "iOS 18",
+       "iOS 18"
+      ],
+      [
+       "iOS 26",
+       "iOS 26"
+      ]
+     ]
+    }
+   },
+   "category": "supersession",
+   "expect": {
+    "reason_contains": "renumbered",
+    "superseded_value": "iOS 18",
+    "value": "iOS 26"
+   },
+   "graph": {
+    "args": {
+     "entity": "ios",
+     "predicate": "latest_version"
+    },
+    "fn": "supersession"
+   },
+   "id": "rq34",
+   "question": "What is the latest version of iOS, what did it succeed, and why is the numbering unusual?"
+  },
+  {
+   "baseline_candidates": {
+    "reason": {
+     "candidates": [
+      [
+       "Manchester City beat Int",
+       "Manchester City beat Inter in the 2023 Champions League final to win their first European Cup."
+      ],
+      [
+       "Real Madrid beat Borussi",
+       "Real Madrid beat Borussia Dortmund in the 2024 Champions League final."
+      ],
+      [
+       "Paris Saint-Germain beat",
+       "Paris Saint-Germain beat Inter 5-0 in the 2025 Champions League final to win their first European Cup."
+      ]
+     ]
+    },
+    "superseded_value": {
+     "candidates": [
+      [
+       "Real Madrid",
+       "Real Madrid"
+      ],
+      [
+       "Manchester City",
+       "Manchester City"
+      ],
+      [
+       "Paris Saint-Germain",
+       "Paris Saint-Germain"
+      ]
+     ]
+    },
+    "value": {
+     "candidates": [
+      [
+       "Real Madrid",
+       "Real Madrid"
+      ],
+      [
+       "Manchester City",
+       "Manchester City"
+      ],
+      [
+       "Paris Saint-Germain",
+       "Paris Saint-Germain"
+      ]
+     ]
+    }
+   },
+   "category": "supersession",
+   "expect": {
+    "reason_contains": "first European Cup",
+    "superseded_value": "Real Madrid",
+    "value": "Paris Saint-Germain"
+   },
+   "graph": {
+    "args": {
+     "entity": "ucl",
+     "predicate": "reigning_champion"
+    },
+    "fn": "supersession"
+   },
+   "id": "rq35",
+   "question": "Which club is the reigning Champions League champion, who did it succeed, and why was the win notable?"
+  },
+  {
+   "baseline_candidates": {
+    "reason": {
+     "candidates": [
+      [
+       "Magnus Carlsen declined ",
+       "Magnus Carlsen declined to defend his title; Ding Liren beat Ian Nepomniachtchi in the 2023 championship match."
+      ],
+      [
+       "Gukesh Dommaraju beat Di",
+       "Gukesh Dommaraju beat Ding Liren in the 2024 World Championship match, becoming the youngest undisputed world champion."
+      ]
+     ]
+    },
+    "superseded_value": {
+     "candidates": [
+      [
+       "Magnus Carlsen",
+       "Magnus Carlsen"
+      ],
+      [
+       "Ding Liren",
+       "Ding Liren"
+      ],
+      [
+       "Gukesh Dommaraju",
+       "Gukesh Dommaraju"
+      ]
+     ]
+    },
+    "value": {
+     "candidates": [
+      [
+       "Magnus Carlsen",
+       "Magnus Carlsen"
+      ],
+      [
+       "Ding Liren",
+       "Ding Liren"
+      ],
+      [
+       "Gukesh Dommaraju",
+       "Gukesh Dommaraju"
+      ]
+     ]
+    }
+   },
+   "category": "supersession",
+   "expect": {
+    "reason_contains": "youngest",
+    "superseded_value": "Ding Liren",
+    "value": "Gukesh Dommaraju"
+   },
+   "graph": {
+    "args": {
+     "entity": "chess",
+     "predicate": "world_champion"
+    },
+    "fn": "supersession"
+   },
+   "id": "rq36",
+   "question": "Who is the World Chess Champion now, who did he succeed, and what was historic about the change?"
+  },
+  {
+   "baseline_candidates": {
+    "reason": {
+     "candidates": [
+      [
+       "Disney's board replaced ",
+       "Disney's board replaced Bob Chapek and brought Bob Iger back as CEO."
+      ]
+     ]
+    },
+    "superseded_value": {
+     "candidates": [
+      [
+       "Bob Chapek",
+       "Bob Chapek"
+      ],
+      [
+       "Bob Iger",
+       "Bob Iger"
+      ]
+     ]
+    },
+    "value": {
+     "candidates": [
+      [
+       "Bob Chapek",
+       "Bob Chapek"
+      ],
+      [
+       "Bob Iger",
+       "Bob Iger"
+      ]
+     ]
+    }
+   },
+   "category": "supersession",
+   "expect": {
+    "reason_contains": "board",
+    "superseded_value": "Bob Chapek",
+    "value": "Bob Iger"
+   },
+   "graph": {
+    "args": {
+     "entity": "disney",
+     "predicate": "ceo"
+    },
+    "fn": "supersession"
+   },
+   "id": "rq37",
+   "question": "Who is the CEO of Disney now, who did he succeed, and why did the change happen?"
+  },
+  {
+   "baseline_candidates": {
+    "reason": {
+     "candidates": [
+      [
+       "Lando Norris clinched th",
+       "Lando Norris clinched the 2025 title at the season finale in Abu Dhabi, ending Verstappen's run of four consecutive championships."
+      ]
+     ]
+    },
+    "superseded_value": {
+     "candidates": [
+      [
+       "Max Verstappen",
+       "Max Verstappen"
+      ],
+      [
+       "Lando Norris",
+       "Lando Norris"
+      ]
+     ]
+    },
+    "value": {
+     "candidates": [
+      [
+       "Max Verstappen",
+       "Max Verstappen"
+      ],
+      [
+       "Lando Norris",
+       "Lando Norris"
+      ]
+     ]
+    }
+   },
+   "category": "supersession",
+   "expect": {
+    "reason_contains": "four consecutive",
+    "superseded_value": "Max Verstappen",
+    "value": "Lando Norris"
+   },
+   "graph": {
+    "args": {
+     "entity": "f1",
+     "predicate": "world_champion"
+    },
+    "fn": "supersession"
+   },
+   "id": "rq38",
+   "question": "Who is the Formula One World Champion now, who did he succeed, and what run did he end?"
+  },
+  {
+   "baseline_candidates": {
+    "episode": {
+     "candidates": [
+      [
+       "session we1",
+       "we1"
+      ],
+      [
+       "session we2",
+       "we2"
+      ],
+      [
+       "session we3",
+       "we3"
+      ],
+      [
+       "session we4",
+       "we4"
+      ]
+     ]
+    }
+   },
+   "category": "provenance",
+   "expect": {
+    "episode": "we3"
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r03"
+    },
+    "fn": "fact_source"
+   },
+   "id": "rq39",
+   "question": "In which recording session was the current UK prime minister fact recorded?"
+  },
+  {
+   "baseline_candidates": {
+    "episode": {
+     "candidates": [
+      [
+       "session we1",
+       "we1"
+      ],
+      [
+       "session we2",
+       "we2"
+      ],
+      [
+       "session we3",
+       "we3"
+      ],
+      [
+       "session we4",
+       "we4"
+      ]
+     ]
+    }
+   },
+   "category": "provenance",
+   "expect": {
+    "episode": "we4"
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r06"
+    },
+    "fn": "fact_source"
+   },
+   "id": "rq40",
+   "question": "In which recording session was the current Japan prime minister fact recorded?"
+  },
+  {
+   "baseline_candidates": {
+    "episode": {
+     "candidates": [
+      [
+       "session we1",
+       "we1"
+      ],
+      [
+       "session we2",
+       "we2"
+      ],
+      [
+       "session we3",
+       "we3"
+      ],
+      [
+       "session we4",
+       "we4"
+      ]
+     ]
+    }
+   },
+   "category": "provenance",
+   "expect": {
+    "episode": "we4"
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r58"
+    },
+    "fn": "fact_source"
+   },
+   "id": "rq41",
+   "question": "In which recording session was the current Formula One champion fact recorded?"
+  },
+  {
+   "baseline_candidates": {
+    "episode": {
+     "candidates": [
+      [
+       "session we1",
+       "we1"
+      ],
+      [
+       "session we2",
+       "we2"
+      ],
+      [
+       "session we3",
+       "we3"
+      ],
+      [
+       "session we4",
+       "we4"
+      ]
+     ]
+    }
+   },
+   "category": "provenance",
+   "expect": {
+    "episode": "we1"
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r49"
+    },
+    "fn": "fact_source"
+   },
+   "id": "rq42",
+   "question": "In which recording session was the current World Cup champion fact recorded?"
+  },
+  {
+   "baseline_candidates": {
+    "source": {
+     "candidates": [
+      [
+       "gov.uk",
+       "UK Government (gov.uk)"
+      ],
+      [
+       "kantei.go.jp",
+       "Prime Minister's Office of Japan (kantei.go.jp)"
+      ],
+      [
+       "archives.gov",
+       "National Archives (archives.gov)"
+      ],
+      [
+       "vatican.va",
+       "Holy See (vatican.va)"
+      ],
+      [
+       "royal.uk",
+       "The Royal Family (royal.uk)"
+      ],
+      [
+       "bundesregierung.de",
+       "German Federal Government (bundesregierung.de)"
+      ],
+      [
+       "microsoft.com",
+       "Microsoft (microsoft.com)"
+      ],
+      [
+       "amazon.com",
+       "Amazon (amazon.com)"
+      ],
+      [
+       "blog.google",
+       "Google (blog.google)"
+      ],
+      [
+       "thewaltdisneycompany.com",
+       "The Walt Disney Company (thewaltdisneycompany.com)"
+      ],
+      [
+       "apple.com",
+       "Apple (apple.com)"
+      ],
+      [
+       "python.org",
+       "Python Software Foundation (python.org)"
+      ],
+      [
+       "nodejs.org",
+       "Node.js project (nodejs.org)"
+      ],
+      [
+       "ubuntu.com",
+       "Canonical (ubuntu.com)"
+      ],
+      [
+       "developer.android.com",
+       "Android Developers (developer.android.com)"
+      ],
+      [
+       "fifa.com",
+       "FIFA (fifa.com)"
+      ],
+      [
+       "nba.com",
+       "NBA (nba.com)"
+      ],
+      [
+       "uefa.com",
+       "UEFA (uefa.com)"
+      ],
+      [
+       "fia.com",
+       "FIA (fia.com)"
+      ],
+      [
+       "fide.com",
+       "FIDE (fide.com)"
+      ],
+      [
+       "oscars.org",
+       "Academy of Motion Picture Arts and Sciences (oscars.org)"
+      ],
+      [
+       "nobelprize.org",
+       "The Nobel Prize (nobelprize.org)"
+      ],
+      [
+       "time.com",
+       "TIME (time.com)"
+      ],
+      [
+       "letour.fr",
+       "Tour de France (letour.fr)"
+      ],
+      [
+       "wimbledon.com",
+       "The Championships, Wimbledon (wimbledon.com)"
+      ],
+      [
+       "mlb.com",
+       "Major League Baseball (mlb.com)"
+      ],
+      [
+       "premierleague.com",
+       "Premier League (premierleague.com)"
+      ]
+     ]
+    }
+   },
+   "category": "provenance",
+   "expect": {
+    "source_contains": "python.org"
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r27"
+    },
+    "fn": "fact_source"
+   },
+   "id": "rq43",
+   "question": "Which source is cited for the Python 3.13 fact?"
+  },
+  {
+   "baseline_candidates": {
+    "source": {
+     "candidates": [
+      [
+       "gov.uk",
+       "UK Government (gov.uk)"
+      ],
+      [
+       "kantei.go.jp",
+       "Prime Minister's Office of Japan (kantei.go.jp)"
+      ],
+      [
+       "archives.gov",
+       "National Archives (archives.gov)"
+      ],
+      [
+       "vatican.va",
+       "Holy See (vatican.va)"
+      ],
+      [
+       "royal.uk",
+       "The Royal Family (royal.uk)"
+      ],
+      [
+       "bundesregierung.de",
+       "German Federal Government (bundesregierung.de)"
+      ],
+      [
+       "microsoft.com",
+       "Microsoft (microsoft.com)"
+      ],
+      [
+       "amazon.com",
+       "Amazon (amazon.com)"
+      ],
+      [
+       "blog.google",
+       "Google (blog.google)"
+      ],
+      [
+       "thewaltdisneycompany.com",
+       "The Walt Disney Company (thewaltdisneycompany.com)"
+      ],
+      [
+       "apple.com",
+       "Apple (apple.com)"
+      ],
+      [
+       "python.org",
+       "Python Software Foundation (python.org)"
+      ],
+      [
+       "nodejs.org",
+       "Node.js project (nodejs.org)"
+      ],
+      [
+       "ubuntu.com",
+       "Canonical (ubuntu.com)"
+      ],
+      [
+       "developer.android.com",
+       "Android Developers (developer.android.com)"
+      ],
+      [
+       "fifa.com",
+       "FIFA (fifa.com)"
+      ],
+      [
+       "nba.com",
+       "NBA (nba.com)"
+      ],
+      [
+       "uefa.com",
+       "UEFA (uefa.com)"
+      ],
+      [
+       "fia.com",
+       "FIA (fia.com)"
+      ],
+      [
+       "fide.com",
+       "FIDE (fide.com)"
+      ],
+      [
+       "oscars.org",
+       "Academy of Motion Picture Arts and Sciences (oscars.org)"
+      ],
+      [
+       "nobelprize.org",
+       "The Nobel Prize (nobelprize.org)"
+      ],
+      [
+       "time.com",
+       "TIME (time.com)"
+      ],
+      [
+       "letour.fr",
+       "Tour de France (letour.fr)"
+      ],
+      [
+       "wimbledon.com",
+       "The Championships, Wimbledon (wimbledon.com)"
+      ],
+      [
+       "mlb.com",
+       "Major League Baseball (mlb.com)"
+      ],
+      [
+       "premierleague.com",
+       "Premier League (premierleague.com)"
+      ]
+     ]
+    }
+   },
+   "category": "provenance",
+   "expect": {
+    "source_contains": "nobelprize.org"
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r67"
+    },
+    "fn": "fact_source"
+   },
+   "id": "rq44",
+   "question": "Which source is cited for the most recent Nobel Peace Prize fact?"
+  },
+  {
+   "baseline_candidates": {
+    "source": {
+     "candidates": [
+      [
+       "gov.uk",
+       "UK Government (gov.uk)"
+      ],
+      [
+       "kantei.go.jp",
+       "Prime Minister's Office of Japan (kantei.go.jp)"
+      ],
+      [
+       "archives.gov",
+       "National Archives (archives.gov)"
+      ],
+      [
+       "vatican.va",
+       "Holy See (vatican.va)"
+      ],
+      [
+       "royal.uk",
+       "The Royal Family (royal.uk)"
+      ],
+      [
+       "bundesregierung.de",
+       "German Federal Government (bundesregierung.de)"
+      ],
+      [
+       "microsoft.com",
+       "Microsoft (microsoft.com)"
+      ],
+      [
+       "amazon.com",
+       "Amazon (amazon.com)"
+      ],
+      [
+       "blog.google",
+       "Google (blog.google)"
+      ],
+      [
+       "thewaltdisneycompany.com",
+       "The Walt Disney Company (thewaltdisneycompany.com)"
+      ],
+      [
+       "apple.com",
+       "Apple (apple.com)"
+      ],
+      [
+       "python.org",
+       "Python Software Foundation (python.org)"
+      ],
+      [
+       "nodejs.org",
+       "Node.js project (nodejs.org)"
+      ],
+      [
+       "ubuntu.com",
+       "Canonical (ubuntu.com)"
+      ],
+      [
+       "developer.android.com",
+       "Android Developers (developer.android.com)"
+      ],
+      [
+       "fifa.com",
+       "FIFA (fifa.com)"
+      ],
+      [
+       "nba.com",
+       "NBA (nba.com)"
+      ],
+      [
+       "uefa.com",
+       "UEFA (uefa.com)"
+      ],
+      [
+       "fia.com",
+       "FIA (fia.com)"
+      ],
+      [
+       "fide.com",
+       "FIDE (fide.com)"
+      ],
+      [
+       "oscars.org",
+       "Academy of Motion Picture Arts and Sciences (oscars.org)"
+      ],
+      [
+       "nobelprize.org",
+       "The Nobel Prize (nobelprize.org)"
+      ],
+      [
+       "time.com",
+       "TIME (time.com)"
+      ],
+      [
+       "letour.fr",
+       "Tour de France (letour.fr)"
+      ],
+      [
+       "wimbledon.com",
+       "The Championships, Wimbledon (wimbledon.com)"
+      ],
+      [
+       "mlb.com",
+       "Major League Baseball (mlb.com)"
+      ],
+      [
+       "premierleague.com",
+       "Premier League (premierleague.com)"
+      ]
+     ]
+    }
+   },
+   "category": "provenance",
+   "expect": {
+    "source_contains": "wimbledon.com"
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r76"
+    },
+    "fn": "fact_source"
+   },
+   "id": "rq45",
+   "question": "Which source is cited for the current Wimbledon champion fact?"
+  },
+  {
+   "baseline_candidates": {
+    "source": {
+     "candidates": [
+      [
+       "gov.uk",
+       "UK Government (gov.uk)"
+      ],
+      [
+       "kantei.go.jp",
+       "Prime Minister's Office of Japan (kantei.go.jp)"
+      ],
+      [
+       "archives.gov",
+       "National Archives (archives.gov)"
+      ],
+      [
+       "vatican.va",
+       "Holy See (vatican.va)"
+      ],
+      [
+       "royal.uk",
+       "The Royal Family (royal.uk)"
+      ],
+      [
+       "bundesregierung.de",
+       "German Federal Government (bundesregierung.de)"
+      ],
+      [
+       "microsoft.com",
+       "Microsoft (microsoft.com)"
+      ],
+      [
+       "amazon.com",
+       "Amazon (amazon.com)"
+      ],
+      [
+       "blog.google",
+       "Google (blog.google)"
+      ],
+      [
+       "thewaltdisneycompany.com",
+       "The Walt Disney Company (thewaltdisneycompany.com)"
+      ],
+      [
+       "apple.com",
+       "Apple (apple.com)"
+      ],
+      [
+       "python.org",
+       "Python Software Foundation (python.org)"
+      ],
+      [
+       "nodejs.org",
+       "Node.js project (nodejs.org)"
+      ],
+      [
+       "ubuntu.com",
+       "Canonical (ubuntu.com)"
+      ],
+      [
+       "developer.android.com",
+       "Android Developers (developer.android.com)"
+      ],
+      [
+       "fifa.com",
+       "FIFA (fifa.com)"
+      ],
+      [
+       "nba.com",
+       "NBA (nba.com)"
+      ],
+      [
+       "uefa.com",
+       "UEFA (uefa.com)"
+      ],
+      [
+       "fia.com",
+       "FIA (fia.com)"
+      ],
+      [
+       "fide.com",
+       "FIDE (fide.com)"
+      ],
+      [
+       "oscars.org",
+       "Academy of Motion Picture Arts and Sciences (oscars.org)"
+      ],
+      [
+       "nobelprize.org",
+       "The Nobel Prize (nobelprize.org)"
+      ],
+      [
+       "time.com",
+       "TIME (time.com)"
+      ],
+      [
+       "letour.fr",
+       "Tour de France (letour.fr)"
+      ],
+      [
+       "wimbledon.com",
+       "The Championships, Wimbledon (wimbledon.com)"
+      ],
+      [
+       "mlb.com",
+       "Major League Baseball (mlb.com)"
+      ],
+      [
+       "premierleague.com",
+       "Premier League (premierleague.com)"
+      ]
+     ]
+    }
+   },
+   "category": "provenance",
+   "expect": {
+    "source_contains": "apple.com"
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r24"
+    },
+    "fn": "fact_source"
+   },
+   "id": "rq46",
+   "question": "Which source is cited for the current Apple CEO fact?"
+  }
+ ]
+}

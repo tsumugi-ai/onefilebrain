@@ -45,6 +45,7 @@ GRAPH_FNS = {
     "impact": lambda mem, a: mem.impact(a["fact_id"]),
     "contradiction_open": _contradiction_open,
     "fact_status": lambda mem, a: mem.fact_status(a["fact_id"]),
+    "fact_source": lambda mem, a: mem.fact_source(a["fact_id"]),
 }
 
 
@@ -66,9 +67,9 @@ def check(expect, fields):
     return True
 
 
-def run(store_path, questions):
+def run(store_path, questions, flat_facts=None, flat_people=None):
     mem = Memory(store_path)
-    flat = FlatMemory()
+    flat = FlatMemory(flat_facts, flat_people)
     results = []
     for q in questions:
         g_ans = GRAPH_FNS[q["graph"]["fn"]](mem, q["graph"]["args"])
@@ -104,17 +105,17 @@ def summarize(results):
     return total, {c: agg(rs) for c, rs in by_cat.items()}
 
 
-def render_md(results, qhash):
+def render_md(results, qhash, title=None, note=None):
     total, by_cat = summarize(results)
     lines = [
-        "# Benchmark results — graph memory vs flat-text memory",
+        title or "# Benchmark results — graph memory vs flat-text memory",
         "",
         f"Question set SHA-256: `{qhash}`",
         "",
-        "Conditions: **graph** = OneFileBrain recall over the Relate store; "
-        "**flat** = BM25 top-5 over the same facts as text lines. "
-        "A question is correct only if every expected field matches. "
-        "Context tokens are estimated as ceil(chars/4) for both conditions.",
+        note or ("Conditions: **graph** = OneFileBrain recall over the Relate store; "
+                 "**flat** = BM25 top-5 over the same facts as text lines. "
+                 "A question is correct only if every expected field matches. "
+                 "Context tokens are estimated as ceil(chars/4) for both conditions."),
         "",
         "## Totals",
         "",
@@ -156,6 +157,10 @@ def main():
     ap.add_argument("--questions", default="benchmark/questions.json")
     ap.add_argument("--out", default="benchmark/results.md")
     ap.add_argument("--sealed-hash", default=None)
+    ap.add_argument("--world", choices=["lantern", "real"], default="lantern",
+                    help="which fact set the flat baseline sees")
+    ap.add_argument("--title", default=None)
+    ap.add_argument("--note", default=None)
     args = ap.parse_args()
 
     raw = open(args.questions, "rb").read()
@@ -165,9 +170,14 @@ def main():
               file=sys.stderr)
         return 2
     questions = json.loads(raw)["questions"]
-    results = run(args.store, questions)
+    if args.world == "real":
+        from . import realworld
+        results = run(args.store, questions, realworld.FACTS,
+                      {p["id"]: p["name"] for p in realworld.PEOPLE})
+    else:
+        results = run(args.store, questions)
     total, _ = summarize(results)
-    md = render_md(results, qhash)
+    md = render_md(results, qhash, title=args.title, note=args.note)
     with open(args.out, "w") as fh:
         fh.write(md)
     print(f"questions: {len(results)}  hash: {qhash}")

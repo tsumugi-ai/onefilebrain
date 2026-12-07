@@ -1,18 +1,32 @@
 PY ?= python3
 export PYTHONPATH := src
 
+SEALED_HASH := 00965608eab5baa0899e71eca29ee7d3db7da2cd1d724baf1ae900cdf6863037
+SEALED_HASH_REAL := 4cc9e4394562713de4f3251db6177081b1af5671aa60db3e993d3d1165a3ef34
+SEALED_HASH_TASKS := 10ed20f930dba7edc354a3890099781519d7952ad04a301a60254e2ec388f470
+
 .PHONY: setup build benchmark demo test switch clean
 
 setup:  ## install dependencies (relate-db, pytest)
 	$(PY) -m pip install -r requirements.txt
 
-build:  ## (re)build the persistent memory store + Cypher export
+build:  ## (re)build the persistent memory stores + Cypher exports
 	$(PY) -m onefilebrain.ingest --out data/memory.rl --cypher data/world.cypher
+	$(PY) -m onefilebrain.ingest --world real --out data/real_memory.rl --cypher data/real_world.cypher
 
-benchmark:  ## run the sealed benchmark (refuses if questions.json changed)
+benchmark:  ## run all three sealed evaluations and combine the report
 	$(PY) -m onefilebrain.benchmark --store data/memory.rl \
-		--questions benchmark/questions.json --out benchmark/results.md \
-		--sealed-hash 00965608eab5baa0899e71eca29ee7d3db7da2cd1d724baf1ae900cdf6863037
+		--questions benchmark/questions.json --out benchmark/results_lantern.md \
+		--sealed-hash $(SEALED_HASH)
+	$(PY) -m onefilebrain.benchmark --world real --store data/real_memory.rl \
+		--questions benchmark/real_questions.json --out benchmark/results_real.md \
+		--sealed-hash $(SEALED_HASH_REAL) \
+		--title "# Benchmark results — real-world suite (public-record facts)" \
+		--note "Conditions: **graph** = OneFileBrain recall over the Relate store built from src/onefilebrain/realworld.py (81 real facts, 29 chains; every fact carries a source note naming where a judge can verify it); **flat** = BM25 top-5 over the same facts as text lines (statement + source note + recording session). A question is correct only if every expected field matches. Context tokens are estimated as ceil(chars/4) for both conditions."
+	$(PY) -m onefilebrain.agentbench --store data/memory.rl \
+		--tasks benchmark/agent_tasks.json --out benchmark/agent_results.md \
+		--sealed-hash $(SEALED_HASH_TASKS)
+	$(PY) -m onefilebrain.report
 
 switch:  ## cross-process, cross-agent handover proof
 	$(PY) agents/switch_demo.py

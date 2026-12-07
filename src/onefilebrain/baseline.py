@@ -25,14 +25,21 @@ def tokenize(text):
 
 
 class FlatMemory:
-    def __init__(self, facts=None):
+    def __init__(self, facts=None, people=None):
         facts = facts if facts is not None else world.FACTS
-        people = {p["id"]: p["name"] for p in world.PEOPLE}
+        if people is None:
+            people = {p["id"]: p["name"] for p in world.PEOPLE}
         self.docs = []  # (fact_id, line_text)
         for f in facts:
             line = f"[{f['date']}] {f['statement']}"
             if f.get("decided_by"):
                 line += f" (Decided by {people[f['decided_by']]}.)"
+            if f.get("source"):
+                # Facts that carry a source note (the real-world suite)
+                # expose it to the baseline too — same information,
+                # different structure. Lantern facts have no "source"
+                # key, so suite-1 lines are byte-identical to before.
+                line += f" (Source: {f['source']}. Recorded in session {f['episode']}.)"
             self.docs.append((f["id"], line))
         self._index()
 
