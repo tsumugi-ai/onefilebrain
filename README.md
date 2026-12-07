@@ -14,7 +14,7 @@ traversable graph path as proof, not a plausible paragraph.
 | evaluation | graph (Relate) | flat (BM25 text memory) |
 |---|---|---|
 | Recall benchmark — Project Lantern (25 questions) | **25/25**, 48.7 ctx tokens/q | 8/25, 127.0 ctx tokens/q |
-| Recall benchmark — real-world facts (46 questions) | **46/46**, 58.0 ctx tokens/q | 13/46, 216.9 ctx tokens/q |
+| Recall benchmark — real-world facts (177 questions) | **177/177**, 53.9 ctx tokens/q | 44/177, 216.0 ctx tokens/q |
 | Agent-level tasks (7 multi-step tasks) | **7/7 tasks, 0 stale-fact errors** | 1/7 tasks, 3 stale-fact errors |
 
 Every question/task set was frozen and SHA-256-sealed in this README

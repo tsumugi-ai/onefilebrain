@@ -20,8 +20,9 @@ file to a different agent and it answers what was decided, why, what it
 depended on, and what replaced it, with graph paths as proof. Measured,
 not asserted, in three sealed (SHA-256 pre-registered) evaluations: a
 25-question multi-hop recall benchmark (graph 25/25 vs BM25 flat-text
-8/25), a 46-question benchmark over 81 real, source-cited changing-world
-facts (46/46 vs 13/46), and a 7-task agent-level evaluation where the
+8/25), a 177-question benchmark over 318 real, source-cited
+changing-world facts in 135 chains (177/177 vs 44/177), and a 7-task
+agent-level evaluation where the
 graph memory completes 7/7 tasks with zero stale-fact errors while the
 flat memory completes 1/7 and returns a poisoned hallucinated fact as
 truth.
@@ -76,10 +77,13 @@ Three moments define the demo:
      total vs 3,175. The flat baseline answers the stale database,
      returns the poisoned discount as fact, denies a contradiction
      that was open on the asked date, and goes 0/4 on dependency chains.
-   - **Real-world recall** (46 questions over 81 *real* changing-world
-     facts — prime ministers, popes, CEOs, software versions, reigning
-     champions — each with a source note a judge can verify):
-     **graph 46/46, flat 13/46**; flat goes 0/10 on supersession.
+   - **Real-world recall** (177 questions over 318 *real*
+     changing-world facts in 135 chains — prime ministers, popes,
+     CEOs, software versions, reigning champions, award winners —
+     each with a source note a judge can verify, plus documented
+     DEPENDS_ON relations between real facts):
+     **graph 177/177, flat 44/177**; flat goes 0/24 on supersession
+     and 0/12 on dependency + impact questions.
    - **Agent-level tasks** (7 multi-step deliverables assembled by a
      deterministic tool-using harness — no LLM in the loop, stated
      plainly): **graph 7/7 tasks with 0 stale-fact errors; flat 1/7
@@ -119,60 +123,18 @@ Three moments define the demo:
 - BM25 baseline implemented from scratch (no libraries) for the benchmark
 - Vanilla HTML/CSS/JS for the demo UI (no frameworks, no CDN)
 
-## Demo video script (≤ 2:00, ~290 words of narration)
+## Demo video script
 
-**[0:00–0:18] Problem.**
-VISUAL: a notes file full of text chunks; one chunk highlighted: "We use PostgreSQL."
-NARRATION: "Your agent's memory is a pile of text. This chunk says the
-project uses PostgreSQL. The decision changed two months ago — but the
-chunk never died. Text memory goes stale, loses the reasons, and can't
-tell you who wrote what. OneFileBrain is the alternative: the whole
-memory, as a graph, in one file."
+The frame-by-frame shooting script (exact clicks, on-screen text,
+narration timed to ≤ 2:00) lives in [`VIDEO-SCRIPT.md`](VIDEO-SCRIPT.md).
+Record from that file; the numbers it cites are the final verified
+results above.
 
-**[0:18–0:42] Baseline fails.**
-VISUAL: browser demo, benchmark panel; flat column lighting up red on
-q01, q07, q24.
-NARRATION: "We measured it. Twenty-five questions over a real project
-history — what was decided, why, what it depended on, what replaced
-it. A BM25 text memory over the same facts gets eight right. It
-answers with the stale database. It returns a hallucinated forty
-percent discount as fact. It even denies a contradiction that was open
-on the day you ask about."
+## Cover image
 
-**[0:42–1:12] The switch-agent moment.**
-VISUAL: click "Hand the file to a NEW agent". Log lines roll; the fresh
-engine answers the episode-5 question; proof path highlights in the
-graph.
-NARRATION: "Now the moment text can't do. Agent Atlas worked seven
-sessions and exited. This is Beacon — a different agent, a brand-new
-engine instance, zero prior state. It opens the same single file… and
-answers questions about sessions it never attended, showing the exact
-graph path as proof. One file. Eighty-six kilobytes. The memory
-outlives the agent."
-
-**[1:12–1:38] Benchmark numbers + poison catch.**
-VISUAL: integrity check button; f31–f11 conflict highlights; totals
-tables: 25/25 vs 8/25, real-world 46/46 vs 13/46, tasks 7/7 vs 1/7.
-NARRATION: "The graph memory scores twenty-five out of twenty-five —
-with less than half the context tokens, because it returns the
-smallest relevant subgraph instead of the five nearest chunks. On
-real-world facts — prime ministers, popes, software versions — it
-scores forty-six out of forty-six; the text memory, thirteen. And on
-full agent tasks, the text memory completes one of seven and serves a
-retracted hallucination as truth. The poisoned discount? The graph
-caught it: overlapping validity windows, conflicting values —
-flagged, then retracted, with the full trail preserved. Every set was
-sealed by SHA-256 before its run; the harness refuses to score a
-tampered file."
-
-**[1:38–2:00] Why Relate / close.**
-VISUAL: four surfaces on screen — Python, CLI, MCP, browser — all
-opening memory.rl.
-NARRATION: "This only works because Relate is an embedded graph in a
-single file: the same memory opens in Python, in the CLI, over MCP,
-and in this browser tab. Facts, reasons, provenance, corrections — one
-file, any agent. OneFileBrain: one agent's memory, one file, any agent
-can pick it up."
+`assets/cover.png` (1200×630) — product name, tagline, and the three
+headline results over a graph motif in the demo's colours. No logos,
+no third-party marks. Regenerate with `assets/make_cover.py`.
 
 ## Publishing checklist (human)
 
@@ -181,11 +143,13 @@ can pick it up."
 - [ ] Add GitHub topics: `relate` (required) and `relate-neo4j-hackathon`.
 - [ ] Confirm `data/memory.rl`, `data/real_memory.rl` and
       `benchmark/results.md` are in the repo.
-- [ ] Record the demo video from the script above (≤ 2 minutes);
+- [ ] Record the demo video from `VIDEO-SCRIPT.md` (≤ 2 minutes);
       upload to YouTube/Vimeo as public/unlisted-with-link.
-- [ ] Optionally publish the browser demo (GitHub Pages from `demo/`)
-      and add the live link.
+- [ ] Publish the browser demo: from `demo/`, run
+      `./make_deploy.sh` then `npx gh-pages -d deploy` (or upload
+      `demo/deploy/` to any static host); add the live link on Devpost.
 - [ ] On Devpost: create the project, paste Title / Tagline / Full
-      description from this file, link the repo and the video, list
-      Built-with, and include the AI-use disclosure from the README.
+      description from this file, upload `assets/cover.png` as the
+      project image, link the repo and the video, list Built-with,
+      and include the AI-use disclosure from the README.
 - [ ] Submit before **2026-12-12 11:00 JST** (2026-12-11 18:00 PST).
