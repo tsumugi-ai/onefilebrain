@@ -1,0 +1,207 @@
+# OneFileBrain
+
+**One agent's memory. One file. Any agent can pick it up and keep working.**
+
+OneFileBrain stores an AI agent's entire long-term memory — every fact,
+decision, rationale, and correction from a whole project — as a **single
+Relate file**. Hand that one file to a *different* agent, on a different
+harness, in a different process, and it can immediately answer what was
+decided, why, what it depended on, and what later replaced it — with the
+traversable graph path as proof, not a plausible paragraph.
+
+## Use case
+
+Agent memory today is usually a pile of text chunks (notes files, vector
+stores). That fails in predictable ways, and this project measures them:
+
+- **Stale answers.** The chunk "we use PostgreSQL" never dies when the
+  decision changes, so the agent keeps citing it.
+- **No rationale.** Text chunks rarely preserve *what a decision depended
+  on*, so impact analysis ("if this is wrong, what else breaks?") is
+  guesswork.
+- **No provenance.** Which session wrote this? Which agent? Who decided?
+  Flat memory cannot say.
+- **Poison spreads silently.** One hallucinated "fact" (here: a misread
+  email claiming a 40% discount was approved, against a standing 15% cap)
+  sits in the chunk pile forever and gets retrieved as truth.
+- **No handover.** When a project moves to a different agent or harness,
+  the memory does not move with it — it is locked in one tool's format.
+
+OneFileBrain is for any team running long-lived agents (coding agents,
+research agents, ops agents) whose work spans weeks, tools, and model
+generations: the memory must outlive the agent that wrote it.
+
+The demo world is **Project Lantern**, a fictional invoicing-SaaS
+project: 11 work sessions, 2 different agent harnesses (Atlas, then
+Beacon), 36 facts/decisions, 5 supersessions, and 1 poisoned fact that
+is caught and retracted. All data ships in the repo and every number
+below is reproduced by the included benchmark.
+
+## How it uses Relate
+
+- **Mode: single file** (`data/memory.rl`, 86,016 bytes for the whole
+  project history). Why: the file *is* the product. Portability is the
+  claim being tested, so the memory had to be one artifact you can copy,
+  email, commit to git, or hand to another agent — no server, no export
+  step, no conversion. A directory store or a server would weaken the
+  one claim this project exists to prove.
+- **What the graph models:**
+  - `Fact` nodes carry a statement, a `(entity, predicate, value)` triple,
+    and a **bi-temporal validity window** (`valid_from` / `valid_to`).
+    Supersession closes the predecessor's window instead of deleting it,
+    so "what is true now", "what was true on 2026-03-15", and "what did
+    this replace, and why" are all the same kind of traversal.
+  - Provenance is structure, not metadata strings:
+    `(Fact)-[:RECORDED_IN]->(Episode)-[:BY_AGENT]->(Agent)` and
+    `(Fact)-[:DECIDED_BY]->(Person)`.
+  - Rationale is structure: `(Fact)-[:DEPENDS_ON]->(Fact)` makes impact
+    analysis a reverse traversal.
+  - Integrity is derived, not asserted: two facts in one
+    `conflict_group` whose validity windows **overlap** with different
+    values get a `CONTRADICTS` edge. Sequential (superseded) facts never
+    overlap, so history is never misread as conflict — and the poisoned
+    40%-discount fact is caught by exactly this rule.
+  - `(new)-[:SUPERSEDES {reason}]->(old)` keeps the replacement chain
+    and its reasons queryable forever.
+- **Surfaces, all reading the same graph:** the Python API
+  (`relate-db`), the Relate CLI, Relate's own MCP server
+  (`relate serve --mcp stdio --read-only`), and the browser demo, which
+  runs the **real Relate engine compiled to WASM**
+  (`@relate/relate-wasm`) and rebuilds the identical graph in-tab from
+  `data/world.cypher`, the same script that builds the `.rl` file.
+
+## The benchmark (the genre's first, and it is sealed)
+
+25 questions over the Lantern memory in 7 categories — current state,
+provenance, dependency chains (2–4 hops), supersession, bi-temporal
+as-of, impact analysis, contradiction handling. Two conditions over the
+*same* facts:
+
+- **Graph:** the OneFileBrain recall API (Cypher traversals).
+- **Flat:** BM25 top-5 retrieval over the facts as dated text lines
+  (implemented from scratch in `src/onefilebrain/baseline.py`), answers
+  extracted from the retrieved lines only.
+
+A question is correct only if *every* expected field matches. Context
+size = estimated tokens (ceil(chars/4), same estimator for both) of the
+context each condition must hand to a model.
+
+| condition | correct | avg context tokens / question |
+|---|---|---|
+| **Graph (Relate)** | **25 / 25** | **48.7** |
+| Flat (BM25 top-5) | 8 / 25 | 127.0 |
+
+The flat baseline's failures are the interesting part: it answers
+"PostgreSQL 16" for the current database, returns the **poisoned 40%
+discount as fact**, denies that a contradiction was open on 2026-05-06
+(the retraction chunk outranks the timeline), and scores 0/4 on
+dependency-chain questions. Full per-question results, including the
+retrieval traces: [`benchmark/results.md`](benchmark/results.md).
+
+**Sealed evaluation.** The question set was frozen before the official
+run. SHA-256 of `benchmark/questions.json`:
+
+```
+00965608eab5baa0899e71eca29ee7d3db7da2cd1d724baf1ae900cdf6863037
+```
+
+This hash is recorded here and in git history *before* the run that
+produced `benchmark/results.md`, and the benchmark runner refuses to
+produce official results if the file's hash differs
+(`make benchmark` passes `--sealed-hash`). Reproduce it yourself:
+
+```sh
+make setup && make build && make benchmark
+```
+
+## Setup and run
+
+Prerequisites: Python 3.10+, and the Relate CLI (for the CLI/MCP
+surfaces) from https://relatedb.ai. Everything else is in the repo.
+
+```sh
+pip install -r requirements.txt          # relate-db + pytest
+make build                               # rebuild data/memory.rl + data/world.cypher
+make test                                # 21 tests: ingest, recall, supersession, benchmark, handover
+make benchmark                           # the sealed benchmark -> benchmark/results.md
+make switch                              # the handover proof (see below)
+make demo                                # browser demo on http://localhost:8765
+```
+
+### The switch-agent moment
+
+```sh
+python agents/switch_demo.py
+```
+
+Three **separate processes**, one file: Atlas writes episodes 1–7 and
+exits → Beacon (a different harness) opens the same file cold, answers
+questions about sessions it never ran, and appends its own episode 8 →
+Atlas reopens the file and correctly answers questions about Beacon's
+episode. Zero conversion at every step.
+
+### Browser demo
+
+```sh
+make demo    # then open http://localhost:8765
+```
+
+Runs the real Relate WASM engine in your tab: explore the graph, ask
+the scripted questions (each answer shows its Cypher, its proof path
+highlighted in the graph, and its context size), press **"Hand the file
+to a NEW agent"** to watch a fresh engine instance pick the memory up,
+and run the integrity check that catches the poisoned fact. Details:
+[`demo/README.md`](demo/README.md).
+
+### MCP
+
+```sh
+relate serve --database data/memory.rl --mcp stdio --read-only
+```
+
+Verified end-to-end (initialize → tools/list → `read_cypher`).
+Configs for Claude Code / Claude Desktop / Cursor:
+[`mcp/README.md`](mcp/README.md).
+
+## Where the data lives
+
+- **`data/memory.rl`** — the persistent Relate store (single file,
+  74 nodes / 166 relationships). This is the memory.
+- `data/world.cypher` — the identical graph as a Cypher script
+  (generated from the same source of truth, `src/onefilebrain/world.py`);
+  used by the browser demo, and by CLI users to rebuild the store:
+  `relate query --database copy.rl < data/world.cypher` (verified: it
+  reproduces the same 74 nodes / 166 relationships).
+- `benchmark/questions.json` — the sealed question set;
+  `benchmark/results.md` — its official results.
+- `agents/handover.rl` — scratch store created by the switch demo
+  (git-ignored).
+
+## Project layout
+
+```
+src/onefilebrain/  model.py (schema) · world.py (demo world, source of truth)
+                   ingest.py (.rl builder + Cypher export + contradiction derivation)
+                   recall.py (graph recall API) · baseline.py (BM25 flat memory)
+                   benchmark.py (sealed runner) · tokens.py
+agents/            switch_demo.py — 3-process handover proof
+demo/              browser demo (Relate WASM, vendored, no CDN)
+mcp/               MCP serving guide + agent configs
+tests/             pytest suite (21 tests)
+```
+
+## AI use and reused code (disclosure)
+
+This project was built with substantial AI assistance (an AI coding
+agent wrote most of the code and text under human direction), as the
+contest rules require us to state. All benchmark numbers were produced
+by actually running the included harness; the question set was sealed
+by hash before the official run. No third-party code is vendored except
+the official `@relate/relate-wasm` package in `demo/vendor/`
+(Apache-2.0, © Neo4j / the Relate project). The BM25 baseline, the demo
+world, and all project code are original to this entry and were created
+during the contest period. Relate itself is Apache-2.0.
+
+## License
+
+MIT (see `LICENSE`). Relate and `@relate/relate-wasm` are Apache-2.0.
