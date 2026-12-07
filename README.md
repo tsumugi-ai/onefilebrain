@@ -202,8 +202,9 @@ All three evaluations are in [`benchmark/results.md`](benchmark/results.md)
 make setup && make build     # both stores, from source
 make test                    # the full test suite
 make benchmark               # all three sealed evaluations -> benchmark/results.md
+git diff --exit-code benchmark/   # no output = regenerated results are byte-identical to the committed ones
 make switch                  # the 3-process handover proof
-make demo                    # browser demo (real Relate WASM engine)
+make demo                    # optional: serves the browser demo at http://localhost:8765 until Ctrl-C
 ```
 
 ## Setup and run

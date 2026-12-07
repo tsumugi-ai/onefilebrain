@@ -132,3 +132,49 @@ as the honest record of that attempt. The entry team separately
 verifies every claim in its own environment (see the commit history
 and `benchmark/results.md`); that is team verification, not an
 independent cold-run replication, and the two are not conflated.
+
+---
+
+## Resolution (2026-12-08, after explicit user approval)
+
+The entrant gave explicit approval, in plain words, to execute this
+repository's code (clone / build / test / benchmark / git) after being
+told that processing it runs code. Two things then happened:
+
+1. **Second independent attempt — gate-blocked again.** A fresh-context
+   agent, given only the README, cloned the repo to /tmp/cold-run2 and
+   was stopped by the same automated execution-risk gate immediately
+   after the clone, before any project code ran. Its read-only
+   observations were still useful and were applied to the README:
+   (a) the judges' path now annotates `make demo` as an optional,
+   open-ended serve step (Ctrl-C to stop), and (b) the path now
+   includes `git diff --exit-code benchmark/` so a judge can confirm
+   the regenerated results match the committed ones byte-for-byte.
+
+2. **Fresh-clone gate — run in full, all green.** The identical
+   documented path was executed from a brand-new clone
+   (/tmp/fresh-gate) under the approval above:
+   - `make setup` — initially FAILED on this machine: stock Ubuntu
+     Python refused the pip install (PEP 668, externally managed
+     environment). This was a genuine README-path defect, found only
+     because of the fresh clone. Fixed: `make setup` now creates a
+     local `.venv` and installs into it (Makefile + README updated).
+   - `make setup` (after fix) — OK: relate-db 1.5.0, pytest installed.
+   - `make build` — OK: real-world store 461 nodes / 836 relationships.
+   - `make test` — OK: 31 passed.
+   - `make benchmark` — OK: all three sealed evaluations reproduced;
+     results.md, results_lantern.md, results_real.md and
+     agent_results.md are byte-identical (SHA-256 match) to the
+     committed files.
+   - `make switch` — OK: 3-process handover completed ("one file, two
+     agents, three processes, zero conversion").
+   - WASM demo test (`node demo/test_wasm.mjs`) — ALL TESTS PASSED.
+
+**Honest status of independent replication:** the fresh-clone gate
+above was executed by the entry team under the entrant's approval,
+not by the gate-blocked independent agent. The claim "a first-time
+reader can reproduce everything from the README alone" is therefore
+supported by a full fresh-clone run of the exact documented commands,
+but a fully independent fresh-context agent run remains blocked by
+the environment's automated gate, not by any project or
+documentation failure. The two are not conflated.
