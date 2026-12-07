@@ -21,6 +21,12 @@ Every question/task set was frozen and SHA-256-sealed in this README
 and in git history *before* its official run; the runners refuse to
 score a tampered set. Full detail: [`benchmark/results.md`](benchmark/results.md).
 Mock-judging against the field: [`MOCK-JUDGING.md`](MOCK-JUDGING.md).
+Usage evidence, honestly labelled: a 3-session dogfooding log from
+real work on this entry ([`docs/dogfooding-log.md`](docs/dogfooding-log.md))
+and a cold-run replication attempt by a fresh-context agent, which
+was blocked by an environment execution-risk gate before any code
+ran ([`docs/cold-run-log.md`](docs/cold-run-log.md)). Neither is
+presented as external adoption; no unaffiliated users are claimed.
 
 ## Adopt it in one command
 
@@ -202,11 +208,16 @@ make demo                    # browser demo (real Relate WASM engine)
 
 ## Setup and run
 
-Prerequisites: Python 3.10+, and the Relate CLI (for the CLI/MCP
-surfaces) from https://relatedb.ai. Everything else is in the repo.
+Prerequisites: Python 3.10+. The Relate CLI (from
+https://relatedb.ai) is needed **only** for the CLI and MCP surfaces —
+`make build`, `make test`, `make benchmark`, `make switch` and
+`make demo` run on Python + the vendored WASM package alone.
+Everything else is in the repo. (`make setup` in the judges' path
+above is exactly the `pip install` below; the Makefile's `PY`
+variable selects the interpreter, default `python3`.)
 
 ```sh
-pip install -r requirements.txt          # relate-db + pytest
+pip install -r requirements.txt          # relate-db + pytest (= make setup)
 make build                               # rebuild both stores + Cypher exports
 make test                                # test suite: ingest, recall, supersession, benchmarks, agent tasks, handover
 make benchmark                           # all three sealed evaluations -> benchmark/results.md
@@ -217,7 +228,7 @@ make demo                                # browser demo on http://localhost:8765
 ### The switch-agent moment
 
 ```sh
-python agents/switch_demo.py
+python3 agents/switch_demo.py    # or: make switch
 ```
 
 Three **separate processes**, one file: Atlas writes episodes 1–7 and
@@ -281,8 +292,11 @@ src/onefilebrain/  model.py (schema) · world.py (Lantern world, source of truth
                    benchmark.py (sealed recall runner) · agentbench.py (sealed task runner)
                    report.py (combines the three result files) · tokens.py
 agents/            switch_demo.py — 3-process handover proof
-demo/              browser demo (Relate WASM, vendored, no CDN)
+demo/              browser demo (Relate WASM, vendored, no CDN) + deploy/ (publishable site)
 mcp/               MCP serving guide + agent configs
+assets/            cover.png (Devpost image) + its generator
+docs/              dogfooding-log.md · cold-run-log.md · dogfood/project-memory.rl
+VIDEO-SCRIPT.md    frame-by-frame demo-video shooting script (≤ 2:00)
 tests/             pytest suite
 ```
 
