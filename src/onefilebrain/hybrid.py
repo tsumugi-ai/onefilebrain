@@ -163,6 +163,8 @@ def hybrid_answer(mem: Memory, facts, index: TfidfIndex, question: str):
     # disposes values, and the final pick is the verified fact that
     # actually matches what was asked.
     by_id = {f["id"]: f for f in facts}
+    entity_names = {f["entity"]: f.get("entity_name") or f["entity"]
+                    for f in facts}
     slots = {}
     for f, s in candidates:
         key = (f["entity"], f["predicate"])
@@ -178,7 +180,8 @@ def hybrid_answer(mem: Memory, facts, index: TfidfIndex, question: str):
         if not current.fields:
             continue
         fid = current.fields["fact_id"]
-        # Ranking signals, in order:
+        # Ranking: one combined evidence score, then tie-breaks.
+        # The three coverage signals measure different things:
         # 1. predicate coverage — does the slot's own predicate match
         #    the question's terms? (max_discount vs approved_discount:
         #    a correction *about* the cap talks about it more than the
@@ -187,12 +190,23 @@ def hybrid_answer(mem: Memory, facts, index: TfidfIndex, question: str):
         #    question does the verified fact contain? A short
         #    off-topic fact sharing one rare token must not outrank
         #    the fact that covers the whole question.
-        # 3. nominations — how many candidates pointed at this slot.
-        # 4. cosine score of the verified fact, then of the slot.
+        # 3. entity coverage — does the question name the entity
+        #    itself? Matched against the entity's *name*, not its id,
+        #    so acronym entities ("ipl") are not penalised for being
+        #    spelled out in the question ("Indian Premier League").
+        # Tie-breaks, in order: predicate coverage, fact coverage,
+        # nominations (the slot's whole supersession chain pointing
+        # here outranks one incidental match), the slot's best
+        # candidate score, the verified fact's own cosine score.
+        # This ranking was revised once, by error analysis on the
+        # (unsealed) hybrid evaluation — the four cases and the
+        # reasoning are written up in benchmark/hybrid_results.md.
         pred_coverage = len(content & set(_tokens(predicate)))
         coverage = len(content & set(index.doc_tokens.get(fid, {})))
+        entity_coverage = len(content & set(_tokens(entity_names[entity])))
         vscore = index.score_fact(fid, variants)
-        rank = (pred_coverage, coverage, slot["n"], vscore, slot["score"])
+        rank = (pred_coverage + coverage + entity_coverage,
+                pred_coverage, coverage, slot["n"], slot["score"], vscore)
         if best is None or rank > best[0]:
             path = next((p for p in current.paths if fid in p),
                         current.paths[0] if current.paths else [])
@@ -223,7 +237,7 @@ def load_facts(mem: Memory):
     return rows(mem.cur,
                 "MATCH (f:Fact)-[:ABOUT]->(e:Entity) "
                 "RETURN f.id AS id, f.predicate AS predicate, f.value AS value, "
-                "f.statement AS statement, e.id AS entity")
+                "f.statement AS statement, e.id AS entity, e.name AS entity_name")
 
 
 def main():

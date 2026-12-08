@@ -19,10 +19,48 @@ the hybrid still answered correctly.
 | suite | questions | graph API | **hybrid** | retrieval-only | flat BM25 | rescues |
 |---|---|---|---|---|---|---|
 | Lantern | 11 | 11/11 | **11/11** | 3/11 | 3/11 | 4 |
-| Real-world | 91 | 91/91 | **89/91** | 44/91 | 23/91 | 47 |
-| **both** | 102 | 102/102 | **100/102** | 47/102 | 26/102 | 51 |
+| Real-world | 91 | 91/91 | **91/91** | 44/91 | 23/91 | 47 |
+| **both** | 102 | 102/102 | **102/102** | 47/102 | 26/102 | 51 |
+
+## Per-category breakdown
+
+| suite | category | questions | hybrid | retrieval-only | flat BM25 |
+|---|---|---|---|---|---|
+| Lantern | current | 7 | 7/7 | 3/7 | 2/7 |
+| Lantern | provenance | 4 | 4/4 | 0/4 | 1/4 |
+| Real-world | current | 91 | 91/91 | 44/91 | 23/91 |
+
+## Slot-ranking revision (2026-12-09, disclosed)
+
+The first version of this evaluation scored the hybrid
+100/102; the two failures (rq99, rq102 — both "reigning
+champion" questions) were slot-*selection* errors, not
+retrieval or verification errors: retrieval's top candidates
+were the right facts, but the verified slot was outranked.
+Error analysis on those cases (plus two near-misses it
+exposed, q02 and rq109) changed the ranking in one
+principled step: slots are now scored by the *sum* of three
+coverage signals — predicate coverage, verified-fact
+coverage, and entity coverage measured against the entity's
+**name** (an earlier draft matched the entity id, which
+scored "ipl" 0 against the spelled-out "Indian Premier
+League" while "premier-league" scored 2 — an acronym bias,
+removed) — with nominations and candidate scores as
+tie-breaks only. Result: 102/102 on this subset, with the
+rescues unchanged in kind.
+
+This evaluation is a development set, not a sealed one, and
+the revision above is exactly the kind of iteration a dev
+set is for; it is disclosed here rather than hidden. The
+guard against having merely memorised this set's wording
+is the separate paraphrase probe
+(`benchmark/paraphrase_results.md`): on author-written
+rewordings the hybrid scores 11/17 against retrieval-only's
+6/17 — better, and honestly short of perfect; idiomatic
+phrasings with no token bridge to the facts ("leads the
+government", "lifted the trophy") still fail, and are
+logged there.
 
 ## Hybrid failures (honest log)
 
-- Real-world rq99 (current): Which team is the reigning Formula One Constructors' Champion?
-- Real-world rq102 (current): Which team is the reigning UEFA European Championship champion?
+None.

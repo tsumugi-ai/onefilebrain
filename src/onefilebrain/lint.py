@@ -88,9 +88,28 @@ def lint_store(path):
         conn.close()
 
 
+def verdict(r):
+    """One-line, judge-readable verdict. Rules, applied in order:
+    any open contradiction is a live lie -> FAIL; missing provenance
+    -> WARN; otherwise PASS. Staleness load is context, never a
+    failure: history is the point of the store."""
+    if r["open_contradictions"]:
+        head = (f"FAIL — {r['open_contradictions']} open contradiction pair(s): "
+                "this memory currently asserts both sides of a conflict")
+    elif r["no_provenance"]:
+        head = (f"WARN — no open contradictions, but {r['no_provenance']} fact(s) "
+                "have no recording episode and cannot be traced")
+    else:
+        head = ("PASS — no open contradictions; every fact carries provenance")
+    return (f"{head}. {r['staleness_rate']:.1%} of the store is closed history "
+            "a flat memory would still quote as current truth.")
+
+
 def format_report(r):
     return "\n".join([
         f"## {r['path']}",
+        "",
+        f"**Verdict: {verdict(r)}**",
         "",
         f"- Facts: **{r['facts']}** ({r['current']} current, {r['closed']} closed by supersession)",
         f"- Staleness load: **{r['staleness_rate']:.1%}** of facts are closed history "
@@ -113,11 +132,20 @@ def main(argv=None):
     ap.add_argument("--out", default=None, help="also write the report to this Markdown file")
     args = ap.parse_args(argv)
 
+    reports = [lint_store(path) for path in args.stores]
     parts = ["# Memory lint — integrity report", "",
              "One command: `python -m onefilebrain.lint data/memory.rl data/real_memory.rl`.",
-             "Metrics are defined in `src/onefilebrain/lint.py`; the score formula is printed in full.", ""]
-    for path in args.stores:
-        parts.append(format_report(lint_store(path)))
+             "Metrics are defined in `src/onefilebrain/lint.py`; the score formula is printed in full.", "",
+             "| store | facts | current | staleness load | open contradictions | no provenance | isolated | **score** |",
+             "|---|---|---|---|---|---|---|---|"]
+    for r in reports:
+        parts.append(
+            f"| {r['path']} | {r['facts']} | {r['current']} | {r['staleness_rate']:.1%} | "
+            f"{r['open_contradictions']} | {r['no_provenance']} | {r['isolated']} | "
+            f"**{r['score']:.1f} / 100** |")
+    parts.append("")
+    for r in reports:
+        parts.append(format_report(r))
     text = "\n".join(parts)
     print(text)
     if args.out:
