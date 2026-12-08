@@ -2,7 +2,7 @@
 
 Task set SHA-256: `10ed20f930dba7edc354a3890099781519d7952ad04a301a60254e2ec388f470`
 
-Methodology: a **deterministic tool-using harness** (fixed task policy, no LLM in the loop, no external API keys) assembles a deliverable from multiple memory lookups. Graph tools are the OneFileBrain recall API — the same operations exposed over MCP. Flat tools are BM25 search over the same facts as text lines plus the recall benchmark's extractor. A task succeeds iff every required field matches and no forbidden (stale / superseded / retracted) value appears in the deliverable. This measures the memory layer's effect on task completion; LLM-agent runs are future work.
+Methodology: a **deterministic tool-using harness** (fixed task policy, no LLM in the loop, no external API keys) assembles a deliverable from multiple memory lookups. Graph tools are the OneFileBrain recall API — the same operations exposed over MCP. Flat tools are BM25 search over the same facts as text lines plus the recall benchmark's extractor. A task succeeds iff every required field matches and no forbidden (stale / superseded / retracted) value appears in the deliverable. This measures the memory layer's effect on task completion. The same tasks have also been run by real LLM agents (via MCP for the graph condition): see `benchmark/llm_agent_results.md`.
 
 ## Totals
 

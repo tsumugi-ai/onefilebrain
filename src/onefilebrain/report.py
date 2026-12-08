@@ -21,8 +21,8 @@ Three sealed evaluations, all reproduced by `make benchmark`:
 
 1. **Suite 1 — Project Lantern recall benchmark** (25 questions over a
    fictional project memory).
-2. **Suite 2 — real-world recall benchmark** (177 questions over 318
-   real, source-cited changing-world facts in 135 chains, including
+2. **Suite 2 — real-world recall benchmark** (177 questions over 397
+   real, source-cited changing-world facts in 158 chains, including
    dependency and impact questions over documented DEPENDS_ON relations
    between real facts).
 3. **Agent-level task evaluation** (7 multi-step tasks assembled by a

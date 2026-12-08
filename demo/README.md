@@ -97,6 +97,7 @@ instance answers the episode-5 query. Expected tail: `ALL TESTS PASSED`.
 |---|---|
 | `index.html` / `app.js` / `style.css` | The demo page (dark theme, no external resources) |
 | `world.cypher` | The memory as a Cypher script (copy of `../data/world.cypher`) |
+| `real_world.cypher` | The real-world store as a Cypher script (copy of `../data/real_world.cypher`); the store switch above the graph loads it into the same engine (563 nodes, 397 facts) |
 | `vendor/` | `@relate/relate-wasm` v1.5.0: `relate.js`, `relate_bg.wasm`, `trap.js`, `opfs.js`, `snippets/…/opfs.js` (+ type defs) |
 | `serve.sh` | `python3 -m http.server 8765` in this directory |
 | `test_wasm.mjs` | Node verification test (not loaded by the page) |

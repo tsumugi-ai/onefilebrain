@@ -20,8 +20,8 @@ file to a different agent and it answers what was decided, why, what it
 depended on, and what replaced it, with graph paths as proof. Measured,
 not asserted, in three sealed (SHA-256 pre-registered) evaluations: a
 25-question multi-hop recall benchmark (graph 25/25 vs BM25 flat-text
-8/25), a 177-question benchmark over 318 real, source-cited
-changing-world facts in 135 chains (177/177 vs 44/177), and a 7-task
+8/25), a 177-question benchmark over 397 real, source-cited
+changing-world facts in 158 chains (177/177 vs 45/177), and a 7-task
 agent-level evaluation where the
 graph memory completes 7/7 tasks with zero stale-fact errors while the
 flat memory completes 1/7 and returns a poisoned hallucinated fact as
@@ -77,12 +77,12 @@ Three moments define the demo:
      total vs 3,175. The flat baseline answers the stale database,
      returns the poisoned discount as fact, denies a contradiction
      that was open on the asked date, and goes 0/4 on dependency chains.
-   - **Real-world recall** (177 questions over 318 *real*
-     changing-world facts in 135 chains — prime ministers, popes,
+   - **Real-world recall** (177 questions over 397 *real*
+     changing-world facts in 158 chains — prime ministers, popes,
      CEOs, software versions, reigning champions, award winners —
      each with a source note a judge can verify, plus documented
      DEPENDS_ON relations between real facts):
-     **graph 177/177, flat 44/177**; flat goes 0/24 on supersession
+     **graph 177/177, flat 45/177**; flat goes 0/24 on supersession
      and 0/12 on dependency + impact questions.
    - **Agent-level tasks** (7 multi-step deliverables assembled by a
      deterministic tool-using harness — no LLM in the loop, stated
@@ -90,6 +90,15 @@ Three moments define the demo:
      with 3 stale-fact errors.**
    Every number reproduces with `make benchmark`; the runners refuse
    to run if a sealed set has been altered.
+   Beyond the sealed three: the same tasks run by **real LLM agents**
+   (graph via MCP: strict 4/7 vs flat 0/7, zero stale errors in both,
+   transcripts committed — `benchmark/llm_agent_results.md`); a
+   **hybrid entry point** (natural language → vector candidates →
+   graph verification) scoring 100/102 on the sealed
+   current/provenance questions where retrieval alone scores 47; a
+   **memory lint** that audits the memory's own integrity
+   (96.7/100 and 97.5/100); and a case study on a real overturned
+   decision record (PEP 632, the removal of Python's distutils).
 
 ### Why Relate is necessary, not decorative
 
@@ -108,9 +117,12 @@ Three moments define the demo:
 ### Try it
 
 - Browser demo (real Relate WASM engine, no install, no keys):
-  `make demo` → http://localhost:8765
+  `make demo` → http://localhost:8765 — switch between the 74-node
+  project store and the 563-node real-world store in the same engine
 - Benchmark: `make setup && make build && make benchmark`
 - Handover: `make switch`
+- Memory self-audit: `make lint`
+- Natural language: `python -m onefilebrain.hybrid "What database does the project use now?"`
 - MCP: `relate serve --database data/memory.rl --mcp stdio --read-only`
 
 ## Built with
@@ -123,12 +135,18 @@ Three moments define the demo:
 - BM25 baseline implemented from scratch (no libraries) for the benchmark
 - Vanilla HTML/CSS/JS for the demo UI (no frameworks, no CDN)
 
-## Demo video script
+## Demo video
 
-The frame-by-frame shooting script (exact clicks, on-screen text,
-narration timed to ≤ 2:00) lives in [`VIDEO-SCRIPT.md`](VIDEO-SCRIPT.md).
-Record from that file; the numbers it cites are the final verified
-results above.
+**Recorded:** [`assets/demo-video.mp4`](assets/demo-video.mp4) —
+1:47, 1280×720. It is a programmatic capture of the *real* shipped
+demo (headless Chrome driven over CDP against the local demo server;
+every click is the demo's real button and every answer is the live
+WASM engine's), with locally synthesized narration (Piper TTS) and
+the script's on-screen text burned in. No screen acting, no mocked
+answers. The frame-by-frame script it follows lives in
+[`VIDEO-SCRIPT.md`](VIDEO-SCRIPT.md); the numbers it cites are the
+final verified results above. Remaining human step: upload to
+YouTube/Vimeo at submission time and link it here.
 
 ## Cover image
 
@@ -143,11 +161,13 @@ no third-party marks. Regenerate with `assets/make_cover.py`.
 - [ ] Add GitHub topics: `relate` (required) and `relate-neo4j-hackathon`.
 - [ ] Confirm `data/memory.rl`, `data/real_memory.rl` and
       `benchmark/results.md` are in the repo.
-- [ ] Record the demo video from `VIDEO-SCRIPT.md` (≤ 2 minutes);
-      upload to YouTube/Vimeo as public/unlisted-with-link.
-- [ ] Publish the browser demo: from `demo/`, run
-      `./make_deploy.sh` then `npx gh-pages -d deploy` (or upload
-      `demo/deploy/` to any static host); add the live link on Devpost.
+- [x] Record the demo video from `VIDEO-SCRIPT.md` (≤ 2 minutes) —
+      done: `assets/demo-video.mp4` (1:47).
+- [ ] Upload the video to YouTube/Vimeo as public/unlisted-with-link.
+- [ ] Publish the browser demo — prepared and verified locally
+      (subpath-safe); follow the runbook in `demo/HOSTING.md`
+      (GitHub Pages workflow is in `.github/workflows/pages.yml`;
+      one Settings toggle remains). Add the live link on Devpost.
 - [ ] On Devpost: create the project, paste Title / Tagline / Full
       description from this file, upload `assets/cover.png` as the
       project image, link the repo and the video, list Built-with,

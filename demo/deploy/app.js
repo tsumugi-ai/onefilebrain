@@ -371,21 +371,52 @@ async function buildDb() {
   if (bad.length) throw new Error("world.cypher failed: " + JSON.stringify(bad[0].error));
   return envs.length;
 }
-async function boot() {
-  $("#engineBadge").textContent = "loading world.cypher…";
-  const res = await fetch("./world.cypher");
-  worldText = await res.text();
+const STORES = {
+  lantern: { file: "./world.cypher", title: "The memory graph — Project Lantern",
+             stat: "86 KB", label: "memory.rl · one file" },
+  real: { file: "./real_world.cypher", title: "The memory graph — Real-world store (397 facts)",
+          stat: "548 KB", label: "real_memory.rl · one file" },
+};
+let storeName = "lantern";
+const storeCache = {};
+
+async function loadStore(name) {
+  const meta = STORES[name];
+  storeName = name;
+  $("#engineBadge").textContent = "loading " + meta.file + "…";
+  if (!storeCache[name]) {
+    const res = await fetch(meta.file);
+    storeCache[name] = await res.text();
+  }
+  worldText = storeCache[name];
   worldBytes = new Blob([worldText]).size;
-  await init();
   const stmts = await buildDb();
   loadGraph();
   const st = refreshStats();
   seedLayout(); buildSvg(); runSim();
+  $("#graphTitle").textContent = meta.title;
+  $("#statFile").textContent = meta.stat;
+  $("#statFileLabel").textContent = meta.label;
   $("#engineBadge").textContent = "live · Relate WASM in-memory DB · " + stmts + " statements ingested";
+  const lanternOnly = name !== "lantern";
+  document.querySelectorAll("button[data-q]").forEach((b) => { b.disabled = lanternOnly; });
+  $("#handoverBtn").disabled = lanternOnly;
+  $("#integrityBtn").disabled = lanternOnly;
+  $("#storeNote").style.display = lanternOnly ? "" : "none";
+  $("#storeLanternBtn").style.fontWeight = name === "lantern" ? "700" : "400";
+  $("#storeRealBtn").style.fontWeight = name === "real" ? "700" : "400";
+  return st;
+}
+
+async function boot() {
+  $("#engineBadge").textContent = "loading world.cypher…";
+  await init();
+  const st = await loadStore("lantern");
   $("#log").innerHTML = "";
   log("Atlas session loaded: <span class='hl'>" + st.n + " nodes / " + st.r + " relationships</span> rebuilt from world.cypher (" +
     (worldBytes / 1024).toFixed(1) + " KB of Cypher, identical content to memory.rl).", "ok");
   log("Ask a question on the right — every answer is a live Cypher execution against this database.");
+  log("Tip: the <span class='hl'>Real-world store</span> (563 nodes, 397 facts) can be loaded from the switch above the graph.");
 }
 
 /* ---------------- switch agent (handover) ---------------- */
@@ -418,6 +449,23 @@ document.querySelectorAll("button[data-q]").forEach((b) => {
     try { runQuestion(b.dataset.q); }
     catch (e) { $("#result").innerHTML = "<div class='answer warnbox'><span class='err'>Query failed: " + esc(e.message) + "</span></div>"; }
   });
+});
+$("#storeLanternBtn").addEventListener("click", async (e) => {
+  if (storeName === "lantern") return;
+  e.currentTarget.disabled = true;
+  try { await loadStore("lantern"); log("Store switched back to <span class='hl'>Project Lantern</span> — scripted questions are live again.", "ok"); }
+  catch (err) { log("Store switch failed: " + esc(err.message), "err"); }
+  finally { e.currentTarget.disabled = false; }
+});
+$("#storeRealBtn").addEventListener("click", async (e) => {
+  if (storeName === "real") return;
+  e.currentTarget.disabled = true;
+  try {
+    const st = await loadStore("real");
+    log("Real-world store loaded: <span class='hl'>" + st.n + " nodes / " + st.r + " relationships</span> — 397 source-cited facts, " +
+      st.f + " current. Same engine, the other shipped file (real_memory.rl, 548 KB). Explore freely; scripted questions live in the Lantern store.", "ok");
+  } catch (err) { log("Store switch failed: " + esc(err.message), "err"); }
+  finally { e.currentTarget.disabled = false; }
 });
 $("#handoverBtn").addEventListener("click", (e) => switchAgent(e.currentTarget));
 $("#integrityBtn").addEventListener("click", () => {

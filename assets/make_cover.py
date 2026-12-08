@@ -61,7 +61,7 @@ d.text((58, 168), "One agent's memory. One file.", font=SUB, fill=TEXT)
 d.text((58, 208), "Any agent can pick it up and keep working.", font=SUB, fill=MUTED)
 
 stats = [
-    ("177/177", "vs 44/177", "real-world recall - graph vs flat text memory"),
+    ("177/177", "vs 45/177", "real-world recall - graph vs flat text memory"),
     ("25/25", "vs 8/25", "project-memory recall - multi-hop, provenance, as-of"),
     ("7/7 tasks", "vs 1/7 - 0 stale-fact errors", "agent-level task completion"),
 ]

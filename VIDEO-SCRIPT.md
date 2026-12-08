@@ -1,5 +1,15 @@
 # Demo video — frame-by-frame shooting script (≤ 2:00)
 
+> **Status: RECORDED (2026-12-09)** — `assets/demo-video.mp4`,
+> 1:47. The recording was made programmatically: headless Chrome
+> driven over CDP against the local demo server, executing this
+> script's exact clicks on the real demo; narration synthesized
+> locally (Piper TTS, en_US-ryan-medium); on-screen text burned in.
+> Segment timings follow the narration as recorded and differ by a
+> few seconds from the plan below; no segment was cut, and Segment 4
+> (the handover) is intact. This file remains the authoritative
+> script if a human re-recording is ever wanted.
+
 Total narration: ~270 words ≈ 1:55 at a calm 140 words/minute. Every
 click below is a real button in the shipped demo; nothing is mocked.
 Record in one take per segment and stitch, or straight through.
@@ -84,14 +94,14 @@ Record in one take per segment and stitch, or straight through.
 ## Segment 6 — The numbers (1:28–1:46)
 
 - **SCREEN:** `benchmark/results.md` totals tables, in order:
-  Lantern 25/25 vs 8/25 → real-world 177/177 vs 44/177 → agent tasks
+  Lantern 25/25 vs 8/25 → real-world 177/177 vs 45/177 → agent tasks
   7/7 vs 1/7. (Or the README scoreboard, same order.)
 - **CLICKS:** slow scroll; pause on each total row.
-- **ON-SCREEN TEXT:** "177/177 vs 44/177 on real-world facts"
+- **ON-SCREEN TEXT:** "177/177 vs 45/177 on real-world facts"
 - **NARRATION (43 words):** "On real-world facts — prime ministers,
   popes, CEOs, software versions, champions — the graph scores one
   hundred seventy-seven out of one hundred seventy-seven. The text
-  memory: forty-four, including zero out of twenty-four on 'what
+  memory: forty-five, including zero out of twenty-four on 'what
   replaced what'. Every question set was sealed by SHA-256 before its
   run."
 

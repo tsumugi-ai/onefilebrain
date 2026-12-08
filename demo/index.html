@@ -14,7 +14,7 @@
     <div class="stat"><b id="statNodes">–</b><span>Nodes</span></div>
     <div class="stat"><b id="statRels">–</b><span>Relationships</span></div>
     <div class="stat"><b id="statFacts">–</b><span>Current facts</span></div>
-    <div class="stat"><b id="statFile">86 KB</b><span>memory.rl · one file</span></div>
+    <div class="stat"><b id="statFile">86 KB</b><span id="statFileLabel">memory.rl · one file</span></div>
     <div class="stat"><b id="statEngine">…</b><span>Engine</span></div>
   </div>
   <p class="sub" style="margin-top:10px">
@@ -26,8 +26,14 @@
 
 <main>
   <section class="card" id="graphWrap">
-    <h2>The memory graph — Project Lantern</h2>
+    <h2 id="graphTitle">The memory graph — Project Lantern</h2>
     <p class="sub">Every node and edge below was queried live from the in-browser Relate database. Drag nodes to rearrange; hover or click a node to inspect it. Yellow highlights are the proof path of the last answer.</p>
+    <p class="sub" style="margin-top:2px">
+      <b>Store:</b>
+      <button id="storeLanternBtn" class="storebtn" style="font-weight:700">Project Lantern · 74 nodes</button>
+      <button id="storeRealBtn" class="storebtn">Real-world store · 563 nodes</button>
+      <span style="color:var(--muted)">— the same engine, the other shipped file. The real-world store holds 397 source-cited facts (prime ministers, CEOs, versions, champions) in 158 supersession chains.</span>
+    </p>
     <svg id="graph" viewBox="0 0 960 560" preserveAspectRatio="xMidYMid meet" aria-label="Memory graph visualization"></svg>
     <div class="legend">
       <span><i class="dot" style="background:#f472b6"></i>Agent</span>
@@ -44,6 +50,7 @@
   <section class="card">
     <h2>Ask the memory</h2>
     <p class="sub">Each button runs real Cypher against the WASM database at click time. Nothing is pre-baked: the Cypher, the raw rows, the answer and the proof path all come from that execution.</p>
+    <p class="sub" id="storeNote" style="display:none;color:var(--amber,#ffc44d)">You are exploring the <b>real-world store</b>. The scripted questions, handover and integrity check below are written for Project Lantern — switch the store back (above the graph) to run them. The real-world graph is fully explorable here: drag, hover and click any node.</p>
     <div class="qbtns">
       <button data-q="q1"><span class="q">Q1 · What database does the project use now, and what did it replace?</span><span class="d">Current fact + SUPERSEDES predecessor + reason</span></button>
       <button data-q="q2"><span class="q">Q2 · Why was PostgreSQL replaced?</span><span class="d">DEPENDS_ON from the CockroachDB decision (f16) to the load-test evidence (f15)</span></button>

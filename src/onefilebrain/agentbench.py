@@ -133,8 +133,9 @@ def render_md(results, thash):
         "the same facts as text lines plus the recall benchmark's extractor. "
         "A task succeeds iff every required field matches and no forbidden "
         "(stale / superseded / retracted) value appears in the deliverable. "
-        "This measures the memory layer's effect on task completion; "
-        "LLM-agent runs are future work.",
+        "This measures the memory layer's effect on task completion. "
+        "The same tasks have also been run by real LLM agents (via MCP "
+        "for the graph condition): see `benchmark/llm_agent_results.md`.",
         "",
         "## Totals",
         "",

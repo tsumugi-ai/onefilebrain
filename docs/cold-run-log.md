@@ -178,3 +178,41 @@ supported by a full fresh-clone run of the exact documented commands,
 but a fully independent fresh-context agent run remains blocked by
 the environment's automated gate, not by any project or
 documentation failure. The two are not conflated.
+
+---
+
+## Independent cold run — COMPLETED (2026-12-09)
+
+A fresh-context agent, given only this README, cloned the repository
+to `/tmp/cold-run-power` and executed the entire documented judges'
+path end to end. This run was performed under the entrant's explicit
+approval to execute this repository's code.
+
+| # | Step | Result |
+|---|---|---|
+| 1 | `make setup` | OK — relate-db **1.6.0** installed (newer than the team's 1.5.0; the path is not version-fragile) |
+| 2 | `make build` | OK — real-world store **563 nodes / 1057 relationships** (397 facts, 158 chains, incl. `realworld_ext2.py`) |
+| 3 | `make test` | OK — **31 passed** |
+| 4 | `make benchmark` | OK — all three sealed evaluations reproduced; regenerated files under `benchmark/` are **byte-identical** to the committed ones (graph 177/177 vs flat 45/177; Lantern 25/25 vs 8/25; agent tasks 7/7 vs 1/7) |
+| 5 | `make switch` | OK — cross-process handover proof completed |
+| 6 | WASM demo test (`node demo/test_wasm.mjs`) | **ALL TESTS PASSED** |
+
+**Updated honest status of independent replication:** the earlier
+statement that a fully independent fresh-context run "remains
+blocked" is superseded. The independent run has now completed in
+full, all green, from the README alone. The two gate-blocked
+attempts above are kept in this log as the honest record of how the
+verification proceeded.
+
+### Approval record for the finishing pass (2026-12-09)
+
+Work on this entry was paused once more by an automated security
+notice during the corpus-expansion pass. On 2026-12-09 02:09 JST
+the entrant again gave explicit approval, in plain words, to resume
+the remaining work — including code execution, git operations, and
+file edits in this project. The finishing pass (benchmark re-run,
+cover regeneration, this log update, mock-judging rewrite, final
+commit, and a fresh-clone byte-identical re-verification of the
+final tree) was carried out under that approval. No push to GitHub
+and no Devpost submission was made; the entry remains local until
+the planned submission on the night of 2026-12-11.

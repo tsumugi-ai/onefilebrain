@@ -14,9 +14,10 @@ recorded the baseline and the 2023/2024 changes; Herald recorded the
 2025 changes; two later backfill sessions (we5, we6) filled in older
 history. Episode dates are the recording dates; fact dates are the
 effective dates. The v2 expansion (realworld_ext.py) grows the suite
-to 318 facts in 135 chains and adds documented DEPENDS_ON relations
-between real facts (framework -> runtime, product -> bundled OS,
-distribution -> kernel).
+to 397 facts in 158 chains (v3 expansion in realworld_ext2.py) and
+adds documented DEPENDS_ON relations between real facts (framework
+-> runtime, product -> bundled OS, distribution -> kernel,
+framework -> bundled browser engine).
 
 No fact here is invented. Dates are effective dates as reported by the
 cited source (inauguration / election / release / final dates).
@@ -337,8 +338,10 @@ CHAINS = [
 # appended after the original 29 chains so the original fact ids
 # (r01..r81) are unchanged; new facts continue from r82.
 from .realworld_ext import EXT_CHAINS, DEPENDENCIES
+from .realworld_ext2 import EXT2_CHAINS, DEPENDENCIES2
 
-CHAINS = CHAINS + EXT_CHAINS
+CHAINS = CHAINS + EXT_CHAINS + EXT2_CHAINS
+DEPENDENCIES = DEPENDENCIES + DEPENDENCIES2
 
 ENTITIES = [
     {"id": c[0], "name": c[1], "kind": c[2]} for c in CHAINS

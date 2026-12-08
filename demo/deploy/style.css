@@ -55,3 +55,7 @@ table.res th{background:#182136;color:var(--muted);font-weight:600}
 footer{padding:0 28px 24px;color:var(--muted);font-size:12px;max-width:1600px;margin:0 auto}
 .edge-label{font-size:8px;fill:#5b6a88}
 .node-label{font-size:9px;fill:#dbe4f3;pointer-events:none}
+
+.storebtn { background: var(--panel2, #16213a); color: var(--text, #e6edf7); border: 1px solid var(--line, #1e2a44); border-radius: 8px; padding: 4px 10px; cursor: pointer; font-size: 13px; margin: 0 2px; }
+.storebtn:disabled { opacity: .45; cursor: default; }
+button[data-q]:disabled, #handoverBtn:disabled, #integrityBtn:disabled { opacity: .45; cursor: default; }
