@@ -24,10 +24,11 @@ Mock-judging against the field: [`MOCK-JUDGING.md`](MOCK-JUDGING.md).
 Usage evidence, honestly labelled: a 3-session dogfooding log from
 real work on this entry ([`docs/dogfooding-log.md`](docs/dogfooding-log.md))
 and a cold-run replication by a fresh-context agent that completed
-the full documented path from a new clone — setup, build, 31 tests,
-all three sealed benchmarks byte-identical, the switch handover
-proof, and the WASM demo tests — under the entrant's explicit
-approval. Two earlier attempts were stopped by an environment
+the full documented path from a new clone — setup, build, the test
+suite (31 tests at cold-run time; 37 now, the compat suite added
+since), all three sealed benchmarks byte-identical, the switch
+handover proof, and the WASM demo tests — under the entrant's
+explicit approval. Two earlier attempts were stopped by an environment
 execution-risk gate before any code ran; the complete history,
 including those blocks, is kept in
 [`docs/cold-run-log.md`](docs/cold-run-log.md). Neither is
@@ -248,10 +249,16 @@ paraphrase expansion → TF-IDF vector candidates → **graph
 verification**. Retrieval alone ranks the superseded PostgreSQL fact
 *above* CockroachDB for "what database now?" (0.84 vs 0.50) — the
 graph is what knows it is no longer true. On the sealed suites'
-current/provenance questions (102): graph API 102, **hybrid 100**,
+current/provenance questions (102): graph API 102, **hybrid 102**,
 retrieval-only 47, flat BM25 26, with **51 rescues** (top candidate
-stale, hybrid still correct). Details and the honest failure log:
-[`benchmark/hybrid_results.md`](benchmark/hybrid_results.md).
+stale, hybrid still correct). The slot ranking behind that 102 was
+revised once by disclosed error analysis on this (unsealed)
+evaluation — the four cases are written up in
+[`benchmark/hybrid_results.md`](benchmark/hybrid_results.md) — and
+an author-written paraphrase probe checks the front door on
+phrasings the evaluation never showed it: hybrid 11/17 vs
+retrieval-only 6/17, failures logged
+([`benchmark/paraphrase_results.md`](benchmark/paraphrase_results.md)).
 
 ### Case study — a real overturned decision (PEP 632)
 

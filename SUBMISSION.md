@@ -94,8 +94,10 @@ Three moments define the demo:
    (graph via MCP: strict 4/7 vs flat 0/7, zero stale errors in both,
    transcripts committed — `benchmark/llm_agent_results.md`); a
    **hybrid entry point** (natural language → vector candidates →
-   graph verification) scoring 100/102 on the sealed
-   current/provenance questions where retrieval alone scores 47; a
+   graph verification) scoring 102/102 on the sealed
+   current/provenance questions where retrieval alone scores 47
+   (ranking revised once by disclosed error analysis; on
+   author-written rewordings it scores 11/17 vs retrieval's 6/17); a
    **memory lint** that audits the memory's own integrity
    (96.7/100 and 97.5/100); and a case study on a real overturned
    decision record (PEP 632, the removal of Python's distutils).
