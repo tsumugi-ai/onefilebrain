@@ -76,6 +76,14 @@ substantively correct; flat 5/7 fully correct, t2 partially
   `data/world.cypher` through the CLI — the documented rebuild path.
   Contents verified identical (74 nodes / 166 relationships); the
   graph the agent queried is the same graph.
+  **Addendum (2026-12-09):** that manual rebuild is now a tool —
+  `python -m onefilebrain.compat` detects the snapshot version from
+  the engine's error, ports a store from its Cypher export with the
+  installed relate, and verifies the result against a shipped
+  content fingerprint (`data/*.digest.json`). The full loop was
+  re-run under relate-db 1.5.0: detection, port, manifest PASS, and
+  the ported store opens under 1.5.0. Record:
+  `docs/compat-verification.md`.
 - Context tokens are not reported for the LLM runs: MCP responses
   and file reads are not comparable to the harness's assembled
   context, and inventing a conversion would be worse than omitting

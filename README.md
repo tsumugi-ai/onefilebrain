@@ -315,6 +315,26 @@ recorded, facts no edge explains). Current scores: Lantern store
 contradictions** and **0 facts without provenance**. The formula is
 printed in full in the report — [`docs/memory-lint.md`](docs/memory-lint.md).
 
+### Snapshot compatibility — a newer file is not a dead end
+
+```sh
+python -m onefilebrain.compat inspect data/memory.rl
+python -m onefilebrain.compat port --cypher data/world.cypher --out ~/memory_old.rl --verify data/memory.digest.json
+```
+
+Relate snapshots are versioned: relate-db 1.6.0 writes format v9,
+which the v1.5.0 CLI refuses (`unsupported snapshot version 9` — a
+friction this project found and disclosed during its LLM-agent
+evaluation). The compat tool closes it: `inspect` reports the
+snapshot version from the engine's own error, `port` rebuilds the
+store from its shipped Cypher export using **your** installed
+relate, and the result is checked against a content fingerprint
+manifest (`data/*.digest.json` — SHA-256 over every node and
+relationship, independent of internal ids). Verified end-to-end
+under relate-db 1.5.0: detection, port, manifest PASS, and the
+ported store opens under 1.5.0 with identical contents
+(74/166 and 563/1057). Record: [`docs/compat-verification.md`](docs/compat-verification.md).
+
 ### The switch-agent moment
 
 ```sh
@@ -381,6 +401,7 @@ src/onefilebrain/  model.py (schema) · world.py (Lantern world, source of truth
                    (397 real source-cited facts, 158 chains)
                    ingest.py (.rl builder + Cypher export + contradiction derivation)
                    recall.py (graph recall API) · baseline.py (BM25 flat memory)
+                   compat.py (snapshot version detect + Cypher port + fingerprint verify)
                    benchmark.py (sealed recall runner) · agentbench.py (sealed task runner)
                    report.py (combines the three result files) · tokens.py
 agents/            switch_demo.py — 3-process handover proof

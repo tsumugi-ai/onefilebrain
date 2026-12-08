@@ -16,6 +16,26 @@ under `vendor/`. No CDN, no keys, no build step. Every reference is
 relative (`./...`), so it works from any subpath — the exact
 condition GitHub Pages imposes.
 
+## Re-verification (2026-12-09, finishing pass)
+
+Repeated end-to-end against the final tree, after the compat work:
+
+- `./demo/make_deploy.sh` rebuilt `demo/deploy/`: 14 files, 7.4 MB,
+  byte-identical to the demo sources (`world.cypher` /
+  `real_world.cypher` also identical to `data/`).
+- The Node WASM test was run **against the deploy tree itself**
+  (script copied in, run, removed): ALL TESTS PASSED.
+- Served under a subpath (`/onefilebrain/`): index, `app.js`,
+  `style.css`, both Cypher files and the vendored WASM engine all
+  return 200; the "Real Relate WASM engine" badge is present.
+- `.github/workflows/pages.yml` re-read: checkout → make_deploy →
+  configure-pages → upload-pages-artifact (path `demo/deploy`) →
+  deploy-pages; the only manual step remains the one-time
+  Settings → Pages → Source: GitHub Actions toggle at publish time.
+
+Nothing is published yet — that remains a submission-night action,
+by design.
+
 ## Verification already done (2026-12-09)
 
 - Served from a **subpath** (`http://localhost:8768/onefilebrain/`,

@@ -7,7 +7,7 @@ SEALED_HASH := 00965608eab5baa0899e71eca29ee7d3db7da2cd1d724baf1ae900cdf6863037
 SEALED_HASH_REAL := 55c5e1fb8b4881061981a12d815785cb7f1c402ea1175e379c34f97e8b6f77d1
 SEALED_HASH_TASKS := 10ed20f930dba7edc354a3890099781519d7952ad04a301a60254e2ec388f470
 
-.PHONY: setup build benchmark demo test switch clean lint
+.PHONY: setup build benchmark demo test switch clean lint compat
 
 setup:  ## create .venv and install dependencies (relate-db, pytest)
 	$(SYS_PY) -m venv $(VENV)
@@ -36,6 +36,10 @@ switch:  ## cross-process, cross-agent handover proof
 
 lint:  ## memory integrity report for both stores (open contradictions, staleness, orphans)
 	$(PY) -m onefilebrain.lint data/memory.rl data/real_memory.rl --out docs/memory-lint.md
+
+compat:  ## verify both committed stores against their content-fingerprint manifests
+	$(PY) -m onefilebrain.compat verify data/memory.rl data/memory.digest.json
+	$(PY) -m onefilebrain.compat verify data/real_memory.rl data/real_memory.digest.json
 
 demo:  ## serve the browser demo (real Relate WASM engine, no build step)
 	cd demo && ./serve.sh
