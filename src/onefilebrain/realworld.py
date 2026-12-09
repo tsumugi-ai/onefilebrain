@@ -9,15 +9,16 @@ whose value changed over time. `valid_from` is the date the value took
 effect; a superseding fact closes its predecessor's window, exactly as
 in the Lantern world.
 
-Two recorder agents ran six "recording sessions" (episodes): Scribe
+Two recorder agents ran seven "recording sessions" (episodes): Scribe
 recorded the baseline and the 2023/2024 changes; Herald recorded the
 2025 changes; two later backfill sessions (we5, we6) filled in older
-history. Episode dates are the recording dates; fact dates are the
-effective dates. The v2 expansion (realworld_ext.py) grows the suite
-to 397 facts in 158 chains (v3 expansion in realworld_ext2.py) and
-adds documented DEPENDS_ON relations between real facts (framework
--> runtime, product -> bundled OS, distribution -> kernel,
-framework -> bundled browser engine).
+history, and a final archive pass (we7) completed the record. Episode
+dates are the recording dates; fact dates are the effective dates.
+Successive expansions (realworld_ext.py, realworld_ext2.py,
+realworld_ext3.py) grow the suite to 583 facts in 225 chains and add
+documented DEPENDS_ON relations between real facts (framework ->
+runtime, product -> bundled OS, distribution -> kernel, framework ->
+bundled browser engine, browser engine -> JavaScript engine).
 
 No fact here is invented. Dates are effective dates as reported by the
 cited source (inauguration / election / release / final dates).
@@ -47,6 +48,9 @@ EPISODES = [
     {"id": "we6", "n": 6, "date": "2026-06-15", "agent": "scribe",
      "title": "Archive backfill, second pass",
      "summary": "Remaining gaps in the record backfilled in June 2026: interim office holders, award winners and champions the first sessions missed."},
+    {"id": "we7", "n": 7, "date": "2026-12-05", "agent": "herald",
+     "title": "Final archive pass",
+     "summary": "The record completed in December 2026: the remaining heads of government, chief executives, software ecosystems (including the Chromium -> V8 engine chain) and champions the earlier sessions never covered."},
 ]
 
 PEOPLE = []
@@ -333,15 +337,17 @@ CHAINS = [
     ]),
 ]
 
-# v2 expansion: 106 further chains live in realworld_ext.py under the
-# same contract (real facts, source notes, verbatim values). They are
-# appended after the original 29 chains so the original fact ids
-# (r01..r81) are unchanged; new facts continue from r82.
+# Expansions live in realworld_ext.py, realworld_ext2.py and
+# realworld_ext3.py under the same contract (real facts, source notes,
+# verbatim values). They are appended after the original 29 chains so
+# the original fact ids (r01..r81) are unchanged; new facts continue
+# from r82.
 from .realworld_ext import EXT_CHAINS, DEPENDENCIES
 from .realworld_ext2 import EXT2_CHAINS, DEPENDENCIES2
+from .realworld_ext3 import EXT3_CHAINS, DEPENDENCIES3
 
-CHAINS = CHAINS + EXT_CHAINS + EXT2_CHAINS
-DEPENDENCIES = DEPENDENCIES + DEPENDENCIES2
+CHAINS = CHAINS + EXT_CHAINS + EXT2_CHAINS + EXT3_CHAINS
+DEPENDENCIES = DEPENDENCIES + DEPENDENCIES2 + DEPENDENCIES3
 
 ENTITIES = [
     {"id": c[0], "name": c[1], "kind": c[2]} for c in CHAINS

@@ -4,7 +4,7 @@ PY ?= $(VENV)/bin/python
 export PYTHONPATH := src
 
 SEALED_HASH := 00965608eab5baa0899e71eca29ee7d3db7da2cd1d724baf1ae900cdf6863037
-SEALED_HASH_REAL := 55c5e1fb8b4881061981a12d815785cb7f1c402ea1175e379c34f97e8b6f77d1
+SEALED_HASH_REAL := a919ac03caef083eb1d9cad374ef67af6afe6567071dd6e44a28b548f36d68d4
 SEALED_HASH_TASKS := 10ed20f930dba7edc354a3890099781519d7952ad04a301a60254e2ec388f470
 
 .PHONY: setup build benchmark demo test switch clean lint compat
@@ -25,7 +25,7 @@ benchmark:  ## run all three sealed evaluations and combine the report
 		--questions benchmark/real_questions.json --out benchmark/results_real.md \
 		--sealed-hash $(SEALED_HASH_REAL) \
 		--title "# Benchmark results — real-world suite (public-record facts)" \
-		--note "Conditions: **graph** = OneFileBrain recall over the Relate store built from src/onefilebrain/realworld.py + realworld_ext.py + realworld_ext2.py (397 real facts, 158 chains; every fact carries a source note naming where a judge can verify it); **flat** = BM25 top-5 over the same facts as text lines (statement + source note + recording session). A question is correct only if every expected field matches. Context tokens are estimated as ceil(chars/4) for both conditions."
+		--note "Conditions: **graph** = OneFileBrain recall over the Relate store built from src/onefilebrain/realworld.py + realworld_ext.py + realworld_ext2.py + realworld_ext3.py (583 real facts, 225 chains; every fact carries a source note naming where a judge can verify it); **flat** = BM25 top-5 over the same facts as text lines (statement + source note + recording session). A question is correct only if every expected field matches. Context tokens are estimated as ceil(chars/4) for both conditions."
 	$(PY) -m onefilebrain.agentbench --store data/memory.rl \
 		--tasks benchmark/agent_tasks.json --out benchmark/agent_results.md \
 		--sealed-hash $(SEALED_HASH_TASKS)

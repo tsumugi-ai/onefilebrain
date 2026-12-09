@@ -200,7 +200,7 @@ of `benchmark/real_questions.json`, recorded here before its official
 run:
 
 ```
-55c5e1fb8b4881061981a12d815785cb7f1c402ea1175e379c34f97e8b6f77d1
+a919ac03caef083eb1d9cad374ef67af6afe6567071dd6e44a28b548f36d68d4
 ```
 
 ### Agent-level task evaluation (7 tasks)

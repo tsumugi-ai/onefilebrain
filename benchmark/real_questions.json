@@ -1,6 +1,6 @@
 {
- "name": "OneFileBrain real-world recall benchmark v2",
- "notes": "Questions over REAL changing-world facts (318 facts, 135 chains: office holders, software versions, reigning champions, award winners), every fact carrying a source note in src/onefilebrain/realworld.py + realworld_ext.py naming where a judge can verify it. v2 adds dependency and impact questions over documented DEPENDS_ON relations between real facts. Graph condition: recall API over the Relate store. Flat condition: BM25 top-5 over the same facts as dated text lines (statement + source note + recording session), answers extracted from retrieved lines only. A question is correct only if every expected field matches.",
+ "name": "OneFileBrain real-world recall benchmark v3",
+ "notes": "Questions over REAL changing-world facts (583 facts, 225 chains: office holders, software versions, reigning champions, award winners), every fact carrying a source note in src/onefilebrain/realworld.py + realworld_ext.py + realworld_ext2.py + realworld_ext3.py naming where a judge can verify it. v3 adds the v4 corpus expansion (recorded in session we7) and dependency/impact questions over the multi-hop Electron -> Chromium -> V8 chain. Graph condition: recall API over the Relate store. Flat condition: BM25 top-5 over the same facts as dated text lines (statement + source note + recording session), answers extracted from retrieved lines only. A question is correct only if every expected field matches.",
  "questions": [
   {
    "baseline_candidates": {
@@ -6993,6 +6993,5034 @@
    },
    "id": "rq177",
    "question": "Which recorded facts depend on iOS 26?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Sebastián Piñera",
+       "Sebastián Piñera"
+      ],
+      [
+       "Gabriel Boric",
+       "Gabriel Boric"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Gabriel Boric"
+   },
+   "graph": {
+    "args": {
+     "entity": "chile",
+     "predicate": "president"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq178",
+   "question": "Who is the President of Chile now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Iván Duque",
+       "Iván Duque"
+      ],
+      [
+       "Gustavo Petro",
+       "Gustavo Petro"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Gustavo Petro"
+   },
+   "graph": {
+    "args": {
+     "entity": "colombia",
+     "predicate": "president"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq179",
+   "question": "Who is the President of Colombia now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Pedro Castillo",
+       "Pedro Castillo"
+      ],
+      [
+       "Dina Boluarte",
+       "Dina Boluarte"
+      ],
+      [
+       "José Jerí",
+       "José Jerí"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "José Jerí"
+   },
+   "graph": {
+    "args": {
+     "entity": "peru",
+     "predicate": "president"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq180",
+   "question": "Who is the President of Peru now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Rodrigo Duterte",
+       "Rodrigo Duterte"
+      ],
+      [
+       "Ferdinand Marcos Jr.",
+       "Ferdinand Marcos Jr."
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Ferdinand Marcos Jr."
+   },
+   "graph": {
+    "args": {
+     "entity": "philippines",
+     "predicate": "president"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq181",
+   "question": "Who is the President of the Philippines now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Tsai Ing-wen",
+       "Tsai Ing-wen"
+      ],
+      [
+       "Lai Ching-te",
+       "Lai Ching-te"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Lai Ching-te"
+   },
+   "graph": {
+    "args": {
+     "entity": "taiwan",
+     "predicate": "president"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq182",
+   "question": "Who is the President of Taiwan now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Nguyễn Xuân Phúc",
+       "Nguyễn Xuân Phúc"
+      ],
+      [
+       "Võ Văn Thưởng",
+       "Võ Văn Thưởng"
+      ],
+      [
+       "Tô Lâm",
+       "Tô Lâm"
+      ],
+      [
+       "Lương Cường",
+       "Lương Cường"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Lương Cường"
+   },
+   "graph": {
+    "args": {
+     "entity": "vietnam",
+     "predicate": "president"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq183",
+   "question": "Who is the President of Vietnam now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Imran Khan",
+       "Imran Khan"
+      ],
+      [
+       "Shehbaz Sharif",
+       "Shehbaz Sharif"
+      ],
+      [
+       "Anwaar-ul-Haq Kakar",
+       "Anwaar-ul-Haq Kakar"
+      ],
+      [
+       "Shehbaz Sharif",
+       "Shehbaz Sharif"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Shehbaz Sharif"
+   },
+   "graph": {
+    "args": {
+     "entity": "pakistan",
+     "predicate": "prime_minister"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq184",
+   "question": "Who is the Prime Minister of Pakistan now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Gotabaya Rajapaksa",
+       "Gotabaya Rajapaksa"
+      ],
+      [
+       "Ranil Wickremesinghe",
+       "Ranil Wickremesinghe"
+      ],
+      [
+       "Anura Kumara Dissanayake",
+       "Anura Kumara Dissanayake"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Anura Kumara Dissanayake"
+   },
+   "graph": {
+    "args": {
+     "entity": "sri-lanka",
+     "predicate": "president"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq185",
+   "question": "Who is the President of Sri Lanka now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Pushpa Kamal Dahal",
+       "Pushpa Kamal Dahal"
+      ],
+      [
+       "K. P. Sharma Oli",
+       "K. P. Sharma Oli"
+      ],
+      [
+       "Sushila Karki",
+       "Sushila Karki"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Sushila Karki"
+   },
+   "graph": {
+    "args": {
+     "entity": "nepal",
+     "predicate": "prime_minister"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq186",
+   "question": "Who is the Prime Minister of Nepal now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "António Costa",
+       "António Costa"
+      ],
+      [
+       "Luís Montenegro",
+       "Luís Montenegro"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Luís Montenegro"
+   },
+   "graph": {
+    "args": {
+     "entity": "portugal",
+     "predicate": "prime_minister"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq187",
+   "question": "Who is the Prime Minister of Portugal now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Karl Nehammer",
+       "Karl Nehammer"
+      ],
+      [
+       "Alexander Schallenberg",
+       "Alexander Schallenberg"
+      ],
+      [
+       "Christian Stocker",
+       "Christian Stocker"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Christian Stocker"
+   },
+   "graph": {
+    "args": {
+     "entity": "austria",
+     "predicate": "chancellor"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq188",
+   "question": "Who is the Chancellor of Austria now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Klaus Iohannis",
+       "Klaus Iohannis"
+      ],
+      [
+       "Ilie Bolojan",
+       "Ilie Bolojan"
+      ],
+      [
+       "Nicușor Dan",
+       "Nicușor Dan"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Nicușor Dan"
+   },
+   "graph": {
+    "args": {
+     "entity": "romania",
+     "predicate": "president"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq189",
+   "question": "Who is the President of Romania now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Andrzej Duda",
+       "Andrzej Duda"
+      ],
+      [
+       "Karol Nawrocki",
+       "Karol Nawrocki"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Karol Nawrocki"
+   },
+   "graph": {
+    "args": {
+     "entity": "poland-president",
+     "predicate": "president"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq190",
+   "question": "Who is the President of Poland now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Erna Solberg",
+       "Erna Solberg"
+      ],
+      [
+       "Jonas Gahr Støre",
+       "Jonas Gahr Støre"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Jonas Gahr Støre"
+   },
+   "graph": {
+    "args": {
+     "entity": "norway",
+     "predicate": "prime_minister"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq191",
+   "question": "Who is the Prime Minister of Norway now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Uhuru Kenyatta",
+       "Uhuru Kenyatta"
+      ],
+      [
+       "William Ruto",
+       "William Ruto"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "William Ruto"
+   },
+   "graph": {
+    "args": {
+     "entity": "kenya",
+     "predicate": "president"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq192",
+   "question": "Who is the President of Kenya now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Muhammadu Buhari",
+       "Muhammadu Buhari"
+      ],
+      [
+       "Bola Tinubu",
+       "Bola Tinubu"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Bola Tinubu"
+   },
+   "graph": {
+    "args": {
+     "entity": "nigeria",
+     "predicate": "president"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq193",
+   "question": "Who is the President of Nigeria now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Mahathir Mohamad",
+       "Mahathir Mohamad"
+      ],
+      [
+       "Muhyiddin Yassin",
+       "Muhyiddin Yassin"
+      ],
+      [
+       "Ismail Sabri Yaakob",
+       "Ismail Sabri Yaakob"
+      ],
+      [
+       "Anwar Ibrahim",
+       "Anwar Ibrahim"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Anwar Ibrahim"
+   },
+   "graph": {
+    "args": {
+     "entity": "malaysia",
+     "predicate": "prime_minister"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq194",
+   "question": "Who is the Prime Minister of Malaysia now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Hun Sen",
+       "Hun Sen"
+      ],
+      [
+       "Hun Manet",
+       "Hun Manet"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Hun Manet"
+   },
+   "graph": {
+    "args": {
+     "entity": "cambodia",
+     "predicate": "prime_minister"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq195",
+   "question": "Who is the Prime Minister of Cambodia now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Luvsannamsrain Oyun-Erdene",
+       "Luvsannamsrain Oyun-Erdene"
+      ],
+      [
+       "Gombojavyn Zandanshatar",
+       "Gombojavyn Zandanshatar"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Gombojavyn Zandanshatar"
+   },
+   "graph": {
+    "args": {
+     "entity": "mongolia",
+     "predicate": "prime_minister"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq196",
+   "question": "Who is the Prime Minister of Mongolia now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Katrín Jakobsdóttir",
+       "Katrín Jakobsdóttir"
+      ],
+      [
+       "Bjarni Benediktsson",
+       "Bjarni Benediktsson"
+      ],
+      [
+       "Kristrún Frostadóttir",
+       "Kristrún Frostadóttir"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Kristrún Frostadóttir"
+   },
+   "graph": {
+    "args": {
+     "entity": "iceland-pm",
+     "predicate": "prime_minister"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq197",
+   "question": "Who is the Prime Minister of Iceland now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Ingrida Šimonytė",
+       "Ingrida Šimonytė"
+      ],
+      [
+       "Gintautas Paluckas",
+       "Gintautas Paluckas"
+      ],
+      [
+       "Inga Ruginienė",
+       "Inga Ruginienė"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Inga Ruginienė"
+   },
+   "graph": {
+    "args": {
+     "entity": "lithuania",
+     "predicate": "prime_minister"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq198",
+   "question": "Who is the Prime Minister of Lithuania now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Krišjānis Kariņš",
+       "Krišjānis Kariņš"
+      ],
+      [
+       "Evika Siliņa",
+       "Evika Siliņa"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Evika Siliņa"
+   },
+   "graph": {
+    "args": {
+     "entity": "latvia",
+     "predicate": "prime_minister"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq199",
+   "question": "Who is the Prime Minister of Latvia now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Kaja Kallas",
+       "Kaja Kallas"
+      ],
+      [
+       "Kristen Michal",
+       "Kristen Michal"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Kristen Michal"
+   },
+   "graph": {
+    "args": {
+     "entity": "estonia",
+     "predicate": "prime_minister"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq200",
+   "question": "Who is the Prime Minister of Estonia now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Eduard Heger",
+       "Eduard Heger"
+      ],
+      [
+       "Ľudovít Ódor",
+       "Ľudovít Ódor"
+      ],
+      [
+       "Robert Fico",
+       "Robert Fico"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Robert Fico"
+   },
+   "graph": {
+    "args": {
+     "entity": "slovakia",
+     "predicate": "prime_minister"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq201",
+   "question": "Who is the Prime Minister of Slovakia now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Ana Brnabić",
+       "Ana Brnabić"
+      ],
+      [
+       "Miloš Vučević",
+       "Miloš Vučević"
+      ],
+      [
+       "Đuro Macut",
+       "Đuro Macut"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Đuro Macut"
+   },
+   "graph": {
+    "args": {
+     "entity": "serbia",
+     "predicate": "prime_minister"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq202",
+   "question": "Who is the Prime Minister of Serbia now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Nicos Anastasiades",
+       "Nicos Anastasiades"
+      ],
+      [
+       "Nikos Christodoulides",
+       "Nikos Christodoulides"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Nikos Christodoulides"
+   },
+   "graph": {
+    "args": {
+     "entity": "cyprus",
+     "predicate": "president"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq203",
+   "question": "Who is the President of Cyprus now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Joseph Muscat",
+       "Joseph Muscat"
+      ],
+      [
+       "Robert Abela",
+       "Robert Abela"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Robert Abela"
+   },
+   "graph": {
+    "args": {
+     "entity": "malta",
+     "predicate": "prime_minister"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq204",
+   "question": "Who is the Prime Minister of Malta now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Xavier Bettel",
+       "Xavier Bettel"
+      ],
+      [
+       "Luc Frieden",
+       "Luc Frieden"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Luc Frieden"
+   },
+   "graph": {
+    "args": {
+     "entity": "luxembourg",
+     "predicate": "prime_minister"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq205",
+   "question": "Who is the Prime Minister of Luxembourg now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Ulf Mark Schneider",
+       "Ulf Mark Schneider"
+      ],
+      [
+       "Laurent Freixe",
+       "Laurent Freixe"
+      ],
+      [
+       "Philipp Navratil",
+       "Philipp Navratil"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Philipp Navratil"
+   },
+   "graph": {
+    "args": {
+     "entity": "nestle",
+     "predicate": "ceo"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq206",
+   "question": "Who is the CEO of Nestlé now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Alan Jope",
+       "Alan Jope"
+      ],
+      [
+       "Hein Schumacher",
+       "Hein Schumacher"
+      ],
+      [
+       "Fernando Fernandez",
+       "Fernando Fernandez"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Fernando Fernandez"
+   },
+   "graph": {
+    "args": {
+     "entity": "unilever",
+     "predicate": "ceo"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq207",
+   "question": "Who is the CEO of Unilever now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Bernard Looney",
+       "Bernard Looney"
+      ],
+      [
+       "Murray Auchincloss",
+       "Murray Auchincloss"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Murray Auchincloss"
+   },
+   "graph": {
+    "args": {
+     "entity": "bp",
+     "predicate": "ceo"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq208",
+   "question": "Who is the CEO of BP now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Mark Liu",
+       "Mark Liu"
+      ],
+      [
+       "C. C. Wei",
+       "C. C. Wei"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "C. C. Wei"
+   },
+   "graph": {
+    "args": {
+     "entity": "tsmc",
+     "predicate": "chairman"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq209",
+   "question": "Who is the chairman of TSMC now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Noel Quinn",
+       "Noel Quinn"
+      ],
+      [
+       "Georges Elhedery",
+       "Georges Elhedery"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Georges Elhedery"
+   },
+   "graph": {
+    "args": {
+     "entity": "hsbc",
+     "predicate": "ceo"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq210",
+   "question": "Who is the CEO of HSBC now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Ralph Hamers",
+       "Ralph Hamers"
+      ],
+      [
+       "Sergio Ermotti",
+       "Sergio Ermotti"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Sergio Ermotti"
+   },
+   "graph": {
+    "args": {
+     "entity": "ubs",
+     "predicate": "ceo"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq211",
+   "question": "Who is the CEO of UBS now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Warren East",
+       "Warren East"
+      ],
+      [
+       "Tufan Erginbilgiç",
+       "Tufan Erginbilgiç"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Tufan Erginbilgiç"
+   },
+   "graph": {
+    "args": {
+     "entity": "rolls-royce",
+     "predicate": "ceo"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq212",
+   "question": "Who is the CEO of Rolls-Royce now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Marillyn Hewson",
+       "Marillyn Hewson"
+      ],
+      [
+       "James Taiclet",
+       "James Taiclet"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "James Taiclet"
+   },
+   "graph": {
+    "args": {
+     "entity": "lockheed-martin",
+     "predicate": "ceo"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq213",
+   "question": "Who is the CEO of Lockheed Martin now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Jim Hackett",
+       "Jim Hackett"
+      ],
+      [
+       "Jim Farley",
+       "Jim Farley"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Jim Farley"
+   },
+   "graph": {
+    "args": {
+     "entity": "ford",
+     "predicate": "ceo"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq214",
+   "question": "Who is the CEO of Ford now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Severin Schwan",
+       "Severin Schwan"
+      ],
+      [
+       "Thomas Schinecker",
+       "Thomas Schinecker"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Thomas Schinecker"
+   },
+   "graph": {
+    "args": {
+     "entity": "roche",
+     "predicate": "ceo"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq215",
+   "question": "Who is the CEO of Roche now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Lars Fruergaard Jørgensen",
+       "Lars Fruergaard Jørgensen"
+      ],
+      [
+       "Maziar Mike Doustdar",
+       "Maziar Mike Doustdar"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Maziar Mike Doustdar"
+   },
+   "graph": {
+    "args": {
+     "entity": "novo-nordisk",
+     "predicate": "ceo"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq216",
+   "question": "Who is the CEO of Novo Nordisk now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "François-Henri Pinault",
+       "François-Henri Pinault"
+      ],
+      [
+       "Luca de Meo",
+       "Luca de Meo"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Luca de Meo"
+   },
+   "graph": {
+    "args": {
+     "entity": "kering",
+     "predicate": "ceo"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq217",
+   "question": "Who is the CEO of Kering now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Kasper Rorsted",
+       "Kasper Rorsted"
+      ],
+      [
+       "Bjørn Gulden",
+       "Bjørn Gulden"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Bjørn Gulden"
+   },
+   "graph": {
+    "args": {
+     "entity": "adidas",
+     "predicate": "ceo"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq218",
+   "question": "Who is the CEO of Adidas now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Bjørn Gulden",
+       "Bjørn Gulden"
+      ],
+      [
+       "Arne Freundt",
+       "Arne Freundt"
+      ],
+      [
+       "Arthur Hoeld",
+       "Arthur Hoeld"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Arthur Hoeld"
+   },
+   "graph": {
+    "args": {
+     "entity": "puma",
+     "predicate": "ceo"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq219",
+   "question": "Who is the CEO of Puma now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Bob Bakish",
+       "Bob Bakish"
+      ],
+      [
+       "David Ellison",
+       "David Ellison"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "David Ellison"
+   },
+   "graph": {
+    "args": {
+     "entity": "paramount",
+     "predicate": "ceo"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq220",
+   "question": "Who is the CEO of Paramount now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Joe Kaeser",
+       "Joe Kaeser"
+      ],
+      [
+       "Roland Busch",
+       "Roland Busch"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Roland Busch"
+   },
+   "graph": {
+    "args": {
+     "entity": "siemens",
+     "predicate": "ceo"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq221",
+   "question": "Who is the CEO of Siemens now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Jennifer Morgan and Christian Klein (co-CEOs)",
+       "Jennifer Morgan and Christian Klein (co-CEOs)"
+      ],
+      [
+       "Christian Klein",
+       "Christian Klein"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Christian Klein"
+   },
+   "graph": {
+    "args": {
+     "entity": "sap",
+     "predicate": "ceo"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq222",
+   "question": "Who is the CEO of SAP now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Kurt Bock",
+       "Kurt Bock"
+      ],
+      [
+       "Martin Brudermüller",
+       "Martin Brudermüller"
+      ],
+      [
+       "Markus Kamieth",
+       "Markus Kamieth"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Markus Kamieth"
+   },
+   "graph": {
+    "args": {
+     "entity": "basf",
+     "predicate": "ceo"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq223",
+   "question": "Who is the CEO of BASF now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Werner Baumann",
+       "Werner Baumann"
+      ],
+      [
+       "Bill Anderson",
+       "Bill Anderson"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Bill Anderson"
+   },
+   "graph": {
+    "args": {
+     "entity": "bayer",
+     "predicate": "ceo"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq224",
+   "question": "Who is the CEO of Bayer now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "V8 13.0",
+       "V8 13.0"
+      ],
+      [
+       "V8 13.2",
+       "V8 13.2"
+      ],
+      [
+       "V8 13.4",
+       "V8 13.4"
+      ],
+      [
+       "V8 13.6",
+       "V8 13.6"
+      ],
+      [
+       "V8 13.8",
+       "V8 13.8"
+      ],
+      [
+       "V8 14.0",
+       "V8 14.0"
+      ],
+      [
+       "V8 14.2",
+       "V8 14.2"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "V8 14.2"
+   },
+   "graph": {
+    "args": {
+     "entity": "v8",
+     "predicate": "latest_version"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq225",
+   "question": "What is the latest version of V8 (JavaScript engine) now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Next.js 14",
+       "Next.js 14"
+      ],
+      [
+       "Next.js 15",
+       "Next.js 15"
+      ],
+      [
+       "Next.js 16",
+       "Next.js 16"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Next.js 16"
+   },
+   "graph": {
+    "args": {
+     "entity": "nextjs",
+     "predicate": "latest_version"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq226",
+   "question": "What is the latest version of Next.js now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Angular 17",
+       "Angular 17"
+      ],
+      [
+       "Angular 18",
+       "Angular 18"
+      ],
+      [
+       "Angular 19",
+       "Angular 19"
+      ],
+      [
+       "Angular 20",
+       "Angular 20"
+      ],
+      [
+       "Angular 21",
+       "Angular 21"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Angular 21"
+   },
+   "graph": {
+    "args": {
+     "entity": "angular",
+     "predicate": "latest_version"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq227",
+   "question": "What is the latest version of Angular now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Ruby on Rails 7.1",
+       "Ruby on Rails 7.1"
+      ],
+      [
+       "Ruby on Rails 7.2",
+       "Ruby on Rails 7.2"
+      ],
+      [
+       "Ruby on Rails 8.0",
+       "Ruby on Rails 8.0"
+      ],
+      [
+       "Ruby on Rails 8.1",
+       "Ruby on Rails 8.1"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Ruby on Rails 8.1"
+   },
+   "graph": {
+    "args": {
+     "entity": "rails",
+     "predicate": "latest_version"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq228",
+   "question": "What is the latest version of Ruby on Rails now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Laravel 10",
+       "Laravel 10"
+      ],
+      [
+       "Laravel 11",
+       "Laravel 11"
+      ],
+      [
+       "Laravel 12",
+       "Laravel 12"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Laravel 12"
+   },
+   "graph": {
+    "args": {
+     "entity": "laravel",
+     "predicate": "latest_version"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq229",
+   "question": "What is the latest version of Laravel now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "PyTorch 2.0",
+       "PyTorch 2.0"
+      ],
+      [
+       "PyTorch 2.3",
+       "PyTorch 2.3"
+      ],
+      [
+       "PyTorch 2.5",
+       "PyTorch 2.5"
+      ],
+      [
+       "PyTorch 2.7",
+       "PyTorch 2.7"
+      ],
+      [
+       "PyTorch 2.9",
+       "PyTorch 2.9"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "PyTorch 2.9"
+   },
+   "graph": {
+    "args": {
+     "entity": "pytorch",
+     "predicate": "latest_version"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq230",
+   "question": "What is the latest version of PyTorch now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "LLVM 16",
+       "LLVM 16"
+      ],
+      [
+       "LLVM 17",
+       "LLVM 17"
+      ],
+      [
+       "LLVM 18",
+       "LLVM 18"
+      ],
+      [
+       "LLVM 19",
+       "LLVM 19"
+      ],
+      [
+       "LLVM 20",
+       "LLVM 20"
+      ],
+      [
+       "LLVM 21",
+       "LLVM 21"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "LLVM 21"
+   },
+   "graph": {
+    "args": {
+     "entity": "llvm",
+     "predicate": "latest_version"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq231",
+   "question": "What is the latest version of LLVM now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "GCC 13",
+       "GCC 13"
+      ],
+      [
+       "GCC 14",
+       "GCC 14"
+      ],
+      [
+       "GCC 15",
+       "GCC 15"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "GCC 15"
+   },
+   "graph": {
+    "args": {
+     "entity": "gcc",
+     "predicate": "latest_version"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq232",
+   "question": "What is the latest version of GCC now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Git 2.40",
+       "Git 2.40"
+      ],
+      [
+       "Git 2.44",
+       "Git 2.44"
+      ],
+      [
+       "Git 2.48",
+       "Git 2.48"
+      ],
+      [
+       "Git 2.51",
+       "Git 2.51"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Git 2.51"
+   },
+   "graph": {
+    "args": {
+     "entity": "git",
+     "predicate": "latest_version"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq233",
+   "question": "What is the latest version of Git now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Terraform 1.5",
+       "Terraform 1.5"
+      ],
+      [
+       "Terraform 1.9",
+       "Terraform 1.9"
+      ],
+      [
+       "Terraform 1.12",
+       "Terraform 1.12"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Terraform 1.12"
+   },
+   "graph": {
+    "args": {
+     "entity": "terraform",
+     "predicate": "latest_version"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq234",
+   "question": "What is the latest version of Terraform now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Docker Engine 24",
+       "Docker Engine 24"
+      ],
+      [
+       "Docker Engine 26",
+       "Docker Engine 26"
+      ],
+      [
+       "Docker Engine 28",
+       "Docker Engine 28"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Docker Engine 28"
+   },
+   "graph": {
+    "args": {
+     "entity": "docker",
+     "predicate": "latest_version"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq235",
+   "question": "What is the latest version of Docker Engine now?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "DRX",
+       "DRX"
+      ],
+      [
+       "T1",
+       "T1"
+      ],
+      [
+       "T1",
+       "T1"
+      ],
+      [
+       "T1",
+       "T1"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "T1"
+   },
+   "graph": {
+    "args": {
+     "entity": "lol-worlds",
+     "predicate": "reigning_champion"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq236",
+   "question": "Which team is the reigning League of Legends World Champion?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Team Spirit",
+       "Team Spirit"
+      ],
+      [
+       "Team Liquid",
+       "Team Liquid"
+      ],
+      [
+       "Team Falcons",
+       "Team Falcons"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Team Falcons"
+   },
+   "graph": {
+    "args": {
+     "entity": "dota2-ti",
+     "predicate": "reigning_champion"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq237",
+   "question": "Which team is the reigning champion of The International (Dota 2)?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Michael Smith",
+       "Michael Smith"
+      ],
+      [
+       "Luke Humphries",
+       "Luke Humphries"
+      ],
+      [
+       "Luke Littler",
+       "Luke Littler"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Luke Littler"
+   },
+   "graph": {
+    "args": {
+     "entity": "darts-world",
+     "predicate": "world_champion"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq238",
+   "question": "Who is the reigning PDC World Darts Champion?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Night Watch by Jayne Anne Phillips",
+       "Night Watch by Jayne Anne Phillips"
+      ],
+      [
+       "James by Percival Everett",
+       "James by Percival Everett"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "James by Percival Everett"
+   },
+   "graph": {
+    "args": {
+     "entity": "pulitzer-fiction",
+     "predicate": "latest_winner"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq239",
+   "question": "Which book won the most recent Pulitzer Prize for Fiction?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Daniel Kwan and Daniel Scheinert",
+       "Daniel Kwan and Daniel Scheinert"
+      ],
+      [
+       "Christopher Nolan",
+       "Christopher Nolan"
+      ],
+      [
+       "Sean Baker",
+       "Sean Baker"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Sean Baker"
+   },
+   "graph": {
+    "args": {
+     "entity": "academy-awards-director",
+     "predicate": "best_director"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq240",
+   "question": "Who won the most recent Academy Award for Best Director?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Patrick Mahomes",
+       "Patrick Mahomes"
+      ],
+      [
+       "Lamar Jackson",
+       "Lamar Jackson"
+      ],
+      [
+       "Josh Allen",
+       "Josh Allen"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Josh Allen"
+   },
+   "graph": {
+    "args": {
+     "entity": "nfl-mvp",
+     "predicate": "latest_mvp"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq241",
+   "question": "Who is the most recent NFL Most Valuable Player?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Joel Embiid",
+       "Joel Embiid"
+      ],
+      [
+       "Nikola Jokić",
+       "Nikola Jokić"
+      ],
+      [
+       "Shai Gilgeous-Alexander",
+       "Shai Gilgeous-Alexander"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Shai Gilgeous-Alexander"
+   },
+   "graph": {
+    "args": {
+     "entity": "nba-mvp",
+     "predicate": "latest_mvp"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq242",
+   "question": "Who is the most recent NBA Most Valuable Player?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Primož Roglič",
+       "Primož Roglič"
+      ],
+      [
+       "Tadej Pogačar",
+       "Tadej Pogačar"
+      ],
+      [
+       "Simon Yates",
+       "Simon Yates"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Simon Yates"
+   },
+   "graph": {
+    "args": {
+     "entity": "giro",
+     "predicate": "latest_winner"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq243",
+   "question": "Who is the most recent winner of the Giro d'Italia?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Sepp Kuss",
+       "Sepp Kuss"
+      ],
+      [
+       "Primož Roglič",
+       "Primož Roglič"
+      ],
+      [
+       "Jonas Vingegaard",
+       "Jonas Vingegaard"
+      ]
+     ]
+    }
+   },
+   "category": "current",
+   "expect": {
+    "value": "Jonas Vingegaard"
+   },
+   "graph": {
+    "args": {
+     "entity": "vuelta",
+     "predicate": "latest_winner"
+    },
+    "fn": "current_fact"
+   },
+   "id": "rq244",
+   "question": "Who is the most recent winner of the Vuelta a España?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Pedro Castillo",
+       "Pedro Castillo"
+      ],
+      [
+       "Dina Boluarte",
+       "Dina Boluarte"
+      ],
+      [
+       "José Jerí",
+       "José Jerí"
+      ]
+     ]
+    }
+   },
+   "category": "as-of",
+   "expect": {
+    "value": "Dina Boluarte"
+   },
+   "graph": {
+    "args": {
+     "date": "2023-01-06",
+     "entity": "peru",
+     "predicate": "president"
+    },
+    "fn": "fact_as_of"
+   },
+   "id": "rq245",
+   "question": "Who was the President of Peru on 6 January 2023?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Nguyễn Xuân Phúc",
+       "Nguyễn Xuân Phúc"
+      ],
+      [
+       "Võ Văn Thưởng",
+       "Võ Văn Thưởng"
+      ],
+      [
+       "Tô Lâm",
+       "Tô Lâm"
+      ],
+      [
+       "Lương Cường",
+       "Lương Cường"
+      ]
+     ]
+    }
+   },
+   "category": "as-of",
+   "expect": {
+    "value": "Võ Văn Thưởng"
+   },
+   "graph": {
+    "args": {
+     "date": "2023-04-01",
+     "entity": "vietnam",
+     "predicate": "president"
+    },
+    "fn": "fact_as_of"
+   },
+   "id": "rq246",
+   "question": "Who was the President of Vietnam on 1 April 2023?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Imran Khan",
+       "Imran Khan"
+      ],
+      [
+       "Shehbaz Sharif",
+       "Shehbaz Sharif"
+      ],
+      [
+       "Anwaar-ul-Haq Kakar",
+       "Anwaar-ul-Haq Kakar"
+      ],
+      [
+       "Shehbaz Sharif",
+       "Shehbaz Sharif"
+      ]
+     ]
+    }
+   },
+   "category": "as-of",
+   "expect": {
+    "value": "Shehbaz Sharif"
+   },
+   "graph": {
+    "args": {
+     "date": "2022-05-11",
+     "entity": "pakistan",
+     "predicate": "prime_minister"
+    },
+    "fn": "fact_as_of"
+   },
+   "id": "rq247",
+   "question": "Who was the Prime Minister of Pakistan on 11 May 2022?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Gotabaya Rajapaksa",
+       "Gotabaya Rajapaksa"
+      ],
+      [
+       "Ranil Wickremesinghe",
+       "Ranil Wickremesinghe"
+      ],
+      [
+       "Anura Kumara Dissanayake",
+       "Anura Kumara Dissanayake"
+      ]
+     ]
+    }
+   },
+   "category": "as-of",
+   "expect": {
+    "value": "Ranil Wickremesinghe"
+   },
+   "graph": {
+    "args": {
+     "date": "2022-08-20",
+     "entity": "sri-lanka",
+     "predicate": "president"
+    },
+    "fn": "fact_as_of"
+   },
+   "id": "rq248",
+   "question": "Who was the President of Sri Lanka on 20 August 2022?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Pushpa Kamal Dahal",
+       "Pushpa Kamal Dahal"
+      ],
+      [
+       "K. P. Sharma Oli",
+       "K. P. Sharma Oli"
+      ],
+      [
+       "Sushila Karki",
+       "Sushila Karki"
+      ]
+     ]
+    }
+   },
+   "category": "as-of",
+   "expect": {
+    "value": "K. P. Sharma Oli"
+   },
+   "graph": {
+    "args": {
+     "date": "2024-08-14",
+     "entity": "nepal",
+     "predicate": "prime_minister"
+    },
+    "fn": "fact_as_of"
+   },
+   "id": "rq249",
+   "question": "Who was the Prime Minister of Nepal on 14 August 2024?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Karl Nehammer",
+       "Karl Nehammer"
+      ],
+      [
+       "Alexander Schallenberg",
+       "Alexander Schallenberg"
+      ],
+      [
+       "Christian Stocker",
+       "Christian Stocker"
+      ]
+     ]
+    }
+   },
+   "category": "as-of",
+   "expect": {
+    "value": "Alexander Schallenberg"
+   },
+   "graph": {
+    "args": {
+     "date": "2025-02-09",
+     "entity": "austria",
+     "predicate": "chancellor"
+    },
+    "fn": "fact_as_of"
+   },
+   "id": "rq250",
+   "question": "Who was the Chancellor of Austria on 9 February 2025?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Klaus Iohannis",
+       "Klaus Iohannis"
+      ],
+      [
+       "Ilie Bolojan",
+       "Ilie Bolojan"
+      ],
+      [
+       "Nicușor Dan",
+       "Nicușor Dan"
+      ]
+     ]
+    }
+   },
+   "category": "as-of",
+   "expect": {
+    "value": "Ilie Bolojan"
+   },
+   "graph": {
+    "args": {
+     "date": "2025-03-14",
+     "entity": "romania",
+     "predicate": "president"
+    },
+    "fn": "fact_as_of"
+   },
+   "id": "rq251",
+   "question": "Who was the President of Romania on 14 March 2025?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Mahathir Mohamad",
+       "Mahathir Mohamad"
+      ],
+      [
+       "Muhyiddin Yassin",
+       "Muhyiddin Yassin"
+      ],
+      [
+       "Ismail Sabri Yaakob",
+       "Ismail Sabri Yaakob"
+      ],
+      [
+       "Anwar Ibrahim",
+       "Anwar Ibrahim"
+      ]
+     ]
+    }
+   },
+   "category": "as-of",
+   "expect": {
+    "value": "Muhyiddin Yassin"
+   },
+   "graph": {
+    "args": {
+     "date": "2020-03-31",
+     "entity": "malaysia",
+     "predicate": "prime_minister"
+    },
+    "fn": "fact_as_of"
+   },
+   "id": "rq252",
+   "question": "Who was the Prime Minister of Malaysia on 31 March 2020?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Katrín Jakobsdóttir",
+       "Katrín Jakobsdóttir"
+      ],
+      [
+       "Bjarni Benediktsson",
+       "Bjarni Benediktsson"
+      ],
+      [
+       "Kristrún Frostadóttir",
+       "Kristrún Frostadóttir"
+      ]
+     ]
+    }
+   },
+   "category": "as-of",
+   "expect": {
+    "value": "Bjarni Benediktsson"
+   },
+   "graph": {
+    "args": {
+     "date": "2024-05-09",
+     "entity": "iceland-pm",
+     "predicate": "prime_minister"
+    },
+    "fn": "fact_as_of"
+   },
+   "id": "rq253",
+   "question": "Who was the Prime Minister of Iceland on 9 May 2024?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Ingrida Šimonytė",
+       "Ingrida Šimonytė"
+      ],
+      [
+       "Gintautas Paluckas",
+       "Gintautas Paluckas"
+      ],
+      [
+       "Inga Ruginienė",
+       "Inga Ruginienė"
+      ]
+     ]
+    }
+   },
+   "category": "as-of",
+   "expect": {
+    "value": "Gintautas Paluckas"
+   },
+   "graph": {
+    "args": {
+     "date": "2025-01-11",
+     "entity": "lithuania",
+     "predicate": "prime_minister"
+    },
+    "fn": "fact_as_of"
+   },
+   "id": "rq254",
+   "question": "Who was the Prime Minister of Lithuania on 11 January 2025?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Eduard Heger",
+       "Eduard Heger"
+      ],
+      [
+       "Ľudovít Ódor",
+       "Ľudovít Ódor"
+      ],
+      [
+       "Robert Fico",
+       "Robert Fico"
+      ]
+     ]
+    }
+   },
+   "category": "as-of",
+   "expect": {
+    "value": "Ľudovít Ódor"
+   },
+   "graph": {
+    "args": {
+     "date": "2023-06-14",
+     "entity": "slovakia",
+     "predicate": "prime_minister"
+    },
+    "fn": "fact_as_of"
+   },
+   "id": "rq255",
+   "question": "Who was the Prime Minister of Slovakia on 14 June 2023?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Ana Brnabić",
+       "Ana Brnabić"
+      ],
+      [
+       "Miloš Vučević",
+       "Miloš Vučević"
+      ],
+      [
+       "Đuro Macut",
+       "Đuro Macut"
+      ]
+     ]
+    }
+   },
+   "category": "as-of",
+   "expect": {
+    "value": "Miloš Vučević"
+   },
+   "graph": {
+    "args": {
+     "date": "2024-06-01",
+     "entity": "serbia",
+     "predicate": "prime_minister"
+    },
+    "fn": "fact_as_of"
+   },
+   "id": "rq256",
+   "question": "Who was the Prime Minister of Serbia on 1 June 2024?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Ulf Mark Schneider",
+       "Ulf Mark Schneider"
+      ],
+      [
+       "Laurent Freixe",
+       "Laurent Freixe"
+      ],
+      [
+       "Philipp Navratil",
+       "Philipp Navratil"
+      ]
+     ]
+    }
+   },
+   "category": "as-of",
+   "expect": {
+    "value": "Laurent Freixe"
+   },
+   "graph": {
+    "args": {
+     "date": "2024-10-01",
+     "entity": "nestle",
+     "predicate": "ceo"
+    },
+    "fn": "fact_as_of"
+   },
+   "id": "rq257",
+   "question": "Who was the CEO of Nestlé on 1 October 2024?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Alan Jope",
+       "Alan Jope"
+      ],
+      [
+       "Hein Schumacher",
+       "Hein Schumacher"
+      ],
+      [
+       "Fernando Fernandez",
+       "Fernando Fernandez"
+      ]
+     ]
+    }
+   },
+   "category": "as-of",
+   "expect": {
+    "value": "Hein Schumacher"
+   },
+   "graph": {
+    "args": {
+     "date": "2023-07-31",
+     "entity": "unilever",
+     "predicate": "ceo"
+    },
+    "fn": "fact_as_of"
+   },
+   "id": "rq258",
+   "question": "Who was the CEO of Unilever on 31 July 2023?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "Bjørn Gulden",
+       "Bjørn Gulden"
+      ],
+      [
+       "Arne Freundt",
+       "Arne Freundt"
+      ],
+      [
+       "Arthur Hoeld",
+       "Arthur Hoeld"
+      ]
+     ]
+    }
+   },
+   "category": "as-of",
+   "expect": {
+    "value": "Arne Freundt"
+   },
+   "graph": {
+    "args": {
+     "date": "2023-01-31",
+     "entity": "puma",
+     "predicate": "ceo"
+    },
+    "fn": "fact_as_of"
+   },
+   "id": "rq259",
+   "question": "Who was the CEO of Puma on 31 January 2023?"
+  },
+  {
+   "baseline_candidates": {
+    "value": {
+     "candidates": [
+      [
+       "V8 13.0",
+       "V8 13.0"
+      ],
+      [
+       "V8 13.2",
+       "V8 13.2"
+      ],
+      [
+       "V8 13.4",
+       "V8 13.4"
+      ],
+      [
+       "V8 13.6",
+       "V8 13.6"
+      ],
+      [
+       "V8 13.8",
+       "V8 13.8"
+      ],
+      [
+       "V8 14.0",
+       "V8 14.0"
+      ],
+      [
+       "V8 14.2",
+       "V8 14.2"
+      ]
+     ]
+    }
+   },
+   "category": "as-of",
+   "expect": {
+    "value": "V8 13.2"
+   },
+   "graph": {
+    "args": {
+     "date": "2025-02-13",
+     "entity": "v8",
+     "predicate": "latest_version"
+    },
+    "fn": "fact_as_of"
+   },
+   "id": "rq260",
+   "question": "What was the latest version of V8 (JavaScript engine) on 13 February 2025?"
+  },
+  {
+   "baseline_candidates": {
+    "reason": {
+     "candidates": [
+      [
+       "Congress removed Pedro C",
+       "Congress removed Pedro Castillo after he attempted to dissolve it; Vice President Dina Boluarte was sworn in the same day."
+      ],
+      [
+       "Congress removed Dina Bo",
+       "Congress removed Dina Boluarte in a late-night vote; José Jerí, the president of Congress, was sworn in as interim president."
+      ]
+     ]
+    },
+    "superseded_value": {
+     "candidates": [
+      [
+       "Pedro Castillo",
+       "Pedro Castillo"
+      ],
+      [
+       "Dina Boluarte",
+       "Dina Boluarte"
+      ],
+      [
+       "José Jerí",
+       "José Jerí"
+      ]
+     ]
+    },
+    "value": {
+     "candidates": [
+      [
+       "Pedro Castillo",
+       "Pedro Castillo"
+      ],
+      [
+       "Dina Boluarte",
+       "Dina Boluarte"
+      ],
+      [
+       "José Jerí",
+       "José Jerí"
+      ]
+     ]
+    }
+   },
+   "category": "supersession",
+   "expect": {
+    "reason_contains": "removed Dina Boluarte",
+    "superseded_value": "Dina Boluarte",
+    "value": "José Jerí"
+   },
+   "graph": {
+    "args": {
+     "entity": "peru",
+     "predicate": "president"
+    },
+    "fn": "supersession"
+   },
+   "id": "rq261",
+   "question": "Who is the President of Peru now, who did they succeed, and why did the change happen?"
+  },
+  {
+   "baseline_candidates": {
+    "reason": {
+     "candidates": [
+      [
+       "Nguyễn Xuân Phúc resigne",
+       "Nguyễn Xuân Phúc resigned amid an anti-corruption campaign; the National Assembly elected Võ Văn Thưởng."
+      ],
+      [
+       "Võ Văn Thưởng resigned o",
+       "Võ Văn Thưởng resigned over rule violations; Tô Lâm, the public security minister, was elected president."
+      ],
+      [
+       "Tô Lâm stepped down as p",
+       "Tô Lâm stepped down as president after becoming General Secretary of the Communist Party; the National Assembly elected Lương Cường."
+      ]
+     ]
+    },
+    "superseded_value": {
+     "candidates": [
+      [
+       "Nguyễn Xuân Phúc",
+       "Nguyễn Xuân Phúc"
+      ],
+      [
+       "Võ Văn Thưởng",
+       "Võ Văn Thưởng"
+      ],
+      [
+       "Tô Lâm",
+       "Tô Lâm"
+      ],
+      [
+       "Lương Cường",
+       "Lương Cường"
+      ]
+     ]
+    },
+    "value": {
+     "candidates": [
+      [
+       "Nguyễn Xuân Phúc",
+       "Nguyễn Xuân Phúc"
+      ],
+      [
+       "Võ Văn Thưởng",
+       "Võ Văn Thưởng"
+      ],
+      [
+       "Tô Lâm",
+       "Tô Lâm"
+      ],
+      [
+       "Lương Cường",
+       "Lương Cường"
+      ]
+     ]
+    }
+   },
+   "category": "supersession",
+   "expect": {
+    "reason_contains": "General Secretary",
+    "superseded_value": "Tô Lâm",
+    "value": "Lương Cường"
+   },
+   "graph": {
+    "args": {
+     "entity": "vietnam",
+     "predicate": "president"
+    },
+    "fn": "supersession"
+   },
+   "id": "rq262",
+   "question": "Who is the President of Vietnam now, who did they succeed, and why did the change happen?"
+  },
+  {
+   "baseline_candidates": {
+    "reason": {
+     "candidates": [
+      [
+       "Imran Khan was removed i",
+       "Imran Khan was removed in a no-confidence vote; the National Assembly elected Shehbaz Sharif."
+      ],
+      [
+       "The National Assembly wa",
+       "The National Assembly was dissolved ahead of elections, and Anwaar-ul-Haq Kakar was sworn in as caretaker Prime Minister."
+      ],
+      [
+       "After the February 2024",
+       "After the February 2024 general election, Shehbaz Sharif was elected Prime Minister for a second time."
+      ]
+     ]
+    },
+    "superseded_value": {
+     "candidates": [
+      [
+       "Imran Khan",
+       "Imran Khan"
+      ],
+      [
+       "Shehbaz Sharif",
+       "Shehbaz Sharif"
+      ],
+      [
+       "Anwaar-ul-Haq Kakar",
+       "Anwaar-ul-Haq Kakar"
+      ],
+      [
+       "Shehbaz Sharif",
+       "Shehbaz Sharif"
+      ]
+     ]
+    },
+    "value": {
+     "candidates": [
+      [
+       "Imran Khan",
+       "Imran Khan"
+      ],
+      [
+       "Shehbaz Sharif",
+       "Shehbaz Sharif"
+      ],
+      [
+       "Anwaar-ul-Haq Kakar",
+       "Anwaar-ul-Haq Kakar"
+      ],
+      [
+       "Shehbaz Sharif",
+       "Shehbaz Sharif"
+      ]
+     ]
+    }
+   },
+   "category": "supersession",
+   "expect": {
+    "reason_contains": "second time",
+    "superseded_value": "Anwaar-ul-Haq Kakar",
+    "value": "Shehbaz Sharif"
+   },
+   "graph": {
+    "args": {
+     "entity": "pakistan",
+     "predicate": "prime_minister"
+    },
+    "fn": "supersession"
+   },
+   "id": "rq263",
+   "question": "Who is the Prime Minister of Pakistan now, who did they succeed, and why did the change happen?"
+  },
+  {
+   "baseline_candidates": {
+    "reason": {
+     "candidates": [
+      [
+       "Pushpa Kamal Dahal lost",
+       "Pushpa Kamal Dahal lost a confidence vote after the Nepali Congress and CPN-UML formed a new coalition under K. P. Sharma Oli."
+      ],
+      [
+       "K. P. Sharma Oli resigne",
+       "K. P. Sharma Oli resigned amid the Gen Z protests; former chief justice Sushila Karki was sworn in as interim Prime Minister."
+      ]
+     ]
+    },
+    "superseded_value": {
+     "candidates": [
+      [
+       "Pushpa Kamal Dahal",
+       "Pushpa Kamal Dahal"
+      ],
+      [
+       "K. P. Sharma Oli",
+       "K. P. Sharma Oli"
+      ],
+      [
+       "Sushila Karki",
+       "Sushila Karki"
+      ]
+     ]
+    },
+    "value": {
+     "candidates": [
+      [
+       "Pushpa Kamal Dahal",
+       "Pushpa Kamal Dahal"
+      ],
+      [
+       "K. P. Sharma Oli",
+       "K. P. Sharma Oli"
+      ],
+      [
+       "Sushila Karki",
+       "Sushila Karki"
+      ]
+     ]
+    }
+   },
+   "category": "supersession",
+   "expect": {
+    "reason_contains": "Gen Z protests",
+    "superseded_value": "K. P. Sharma Oli",
+    "value": "Sushila Karki"
+   },
+   "graph": {
+    "args": {
+     "entity": "nepal",
+     "predicate": "prime_minister"
+    },
+    "fn": "supersession"
+   },
+   "id": "rq264",
+   "question": "Who is the Prime Minister of Nepal now, who did they succeed, and why did the change happen?"
+  },
+  {
+   "baseline_candidates": {
+    "reason": {
+     "candidates": [
+      [
+       "Karl Nehammer resigned a",
+       "Karl Nehammer resigned after coalition talks failed; Foreign Minister Alexander Schallenberg took over as acting Chancellor."
+      ],
+      [
+       "The ÖVP, SPÖ and NEOS pa",
+       "The ÖVP, SPÖ and NEOS parties agreed a coalition, and Christian Stocker was sworn in as Chancellor."
+      ]
+     ]
+    },
+    "superseded_value": {
+     "candidates": [
+      [
+       "Karl Nehammer",
+       "Karl Nehammer"
+      ],
+      [
+       "Alexander Schallenberg",
+       "Alexander Schallenberg"
+      ],
+      [
+       "Christian Stocker",
+       "Christian Stocker"
+      ]
+     ]
+    },
+    "value": {
+     "candidates": [
+      [
+       "Karl Nehammer",
+       "Karl Nehammer"
+      ],
+      [
+       "Alexander Schallenberg",
+       "Alexander Schallenberg"
+      ],
+      [
+       "Christian Stocker",
+       "Christian Stocker"
+      ]
+     ]
+    }
+   },
+   "category": "supersession",
+   "expect": {
+    "reason_contains": "agreed a coalition",
+    "superseded_value": "Alexander Schallenberg",
+    "value": "Christian Stocker"
+   },
+   "graph": {
+    "args": {
+     "entity": "austria",
+     "predicate": "chancellor"
+    },
+    "fn": "supersession"
+   },
+   "id": "rq265",
+   "question": "Who is the Chancellor of Austria now, who did they succeed, and why did the change happen?"
+  },
+  {
+   "baseline_candidates": {
+    "reason": {
+     "candidates": [
+      [
+       "Klaus Iohannis resigned",
+       "Klaus Iohannis resigned ahead of an impeachment vote; Senate president Ilie Bolojan became interim President."
+      ],
+      [
+       "Nicușor Dan won the re-r",
+       "Nicușor Dan won the re-run 2025 presidential election and was sworn in."
+      ]
+     ]
+    },
+    "superseded_value": {
+     "candidates": [
+      [
+       "Klaus Iohannis",
+       "Klaus Iohannis"
+      ],
+      [
+       "Ilie Bolojan",
+       "Ilie Bolojan"
+      ],
+      [
+       "Nicușor Dan",
+       "Nicușor Dan"
+      ]
+     ]
+    },
+    "value": {
+     "candidates": [
+      [
+       "Klaus Iohannis",
+       "Klaus Iohannis"
+      ],
+      [
+       "Ilie Bolojan",
+       "Ilie Bolojan"
+      ],
+      [
+       "Nicușor Dan",
+       "Nicușor Dan"
+      ]
+     ]
+    }
+   },
+   "category": "supersession",
+   "expect": {
+    "reason_contains": "won the re-run",
+    "superseded_value": "Ilie Bolojan",
+    "value": "Nicușor Dan"
+   },
+   "graph": {
+    "args": {
+     "entity": "romania",
+     "predicate": "president"
+    },
+    "fn": "supersession"
+   },
+   "id": "rq266",
+   "question": "Who is the President of Romania now, who did they succeed, and why did the change happen?"
+  },
+  {
+   "baseline_candidates": {
+    "reason": {
+     "candidates": [
+      [
+       "Ulf Mark Schneider stepp",
+       "Ulf Mark Schneider stepped down; Nestlé's board appointed company veteran Laurent Freixe as CEO."
+      ],
+      [
+       "Laurent Freixe was dismi",
+       "Laurent Freixe was dismissed over an undisclosed romantic relationship with a subordinate; Philipp Navratil, head of Nespresso, was appointed CEO."
+      ]
+     ]
+    },
+    "superseded_value": {
+     "candidates": [
+      [
+       "Ulf Mark Schneider",
+       "Ulf Mark Schneider"
+      ],
+      [
+       "Laurent Freixe",
+       "Laurent Freixe"
+      ],
+      [
+       "Philipp Navratil",
+       "Philipp Navratil"
+      ]
+     ]
+    },
+    "value": {
+     "candidates": [
+      [
+       "Ulf Mark Schneider",
+       "Ulf Mark Schneider"
+      ],
+      [
+       "Laurent Freixe",
+       "Laurent Freixe"
+      ],
+      [
+       "Philipp Navratil",
+       "Philipp Navratil"
+      ]
+     ]
+    }
+   },
+   "category": "supersession",
+   "expect": {
+    "reason_contains": "romantic relationship",
+    "superseded_value": "Laurent Freixe",
+    "value": "Philipp Navratil"
+   },
+   "graph": {
+    "args": {
+     "entity": "nestle",
+     "predicate": "ceo"
+    },
+    "fn": "supersession"
+   },
+   "id": "rq267",
+   "question": "Who is the CEO of Nestlé now, who did they succeed, and why did the change happen?"
+  },
+  {
+   "baseline_candidates": {
+    "reason": {
+     "candidates": [
+      [
+       "Alan Jope retired; Unile",
+       "Alan Jope retired; Unilever appointed Hein Schumacher, formerly of FrieslandCampina, as CEO."
+      ],
+      [
+       "Unilever's board replace",
+       "Unilever's board replaced Hein Schumacher after less than two years in the role; CFO Fernando Fernandez became CEO."
+      ]
+     ]
+    },
+    "superseded_value": {
+     "candidates": [
+      [
+       "Alan Jope",
+       "Alan Jope"
+      ],
+      [
+       "Hein Schumacher",
+       "Hein Schumacher"
+      ],
+      [
+       "Fernando Fernandez",
+       "Fernando Fernandez"
+      ]
+     ]
+    },
+    "value": {
+     "candidates": [
+      [
+       "Alan Jope",
+       "Alan Jope"
+      ],
+      [
+       "Hein Schumacher",
+       "Hein Schumacher"
+      ],
+      [
+       "Fernando Fernandez",
+       "Fernando Fernandez"
+      ]
+     ]
+    }
+   },
+   "category": "supersession",
+   "expect": {
+    "reason_contains": "less than two years",
+    "superseded_value": "Hein Schumacher",
+    "value": "Fernando Fernandez"
+   },
+   "graph": {
+    "args": {
+     "entity": "unilever",
+     "predicate": "ceo"
+    },
+    "fn": "supersession"
+   },
+   "id": "rq268",
+   "question": "Who is the CEO of Unilever now, who did they succeed, and why did the change happen?"
+  },
+  {
+   "baseline_candidates": {
+    "reason": {
+     "candidates": [
+      [
+       "Bernard Looney resigned",
+       "Bernard Looney resigned in September 2023 over past personal relationships with colleagues; CFO Murray Auchincloss, interim CEO since then, was appointed permanently."
+      ]
+     ]
+    },
+    "superseded_value": {
+     "candidates": [
+      [
+       "Bernard Looney",
+       "Bernard Looney"
+      ],
+      [
+       "Murray Auchincloss",
+       "Murray Auchincloss"
+      ]
+     ]
+    },
+    "value": {
+     "candidates": [
+      [
+       "Bernard Looney",
+       "Bernard Looney"
+      ],
+      [
+       "Murray Auchincloss",
+       "Murray Auchincloss"
+      ]
+     ]
+    }
+   },
+   "category": "supersession",
+   "expect": {
+    "reason_contains": "personal relationships",
+    "superseded_value": "Bernard Looney",
+    "value": "Murray Auchincloss"
+   },
+   "graph": {
+    "args": {
+     "entity": "bp",
+     "predicate": "ceo"
+    },
+    "fn": "supersession"
+   },
+   "id": "rq269",
+   "question": "Who is the CEO of BP now, who did they succeed, and why did the change happen?"
+  },
+  {
+   "baseline_candidates": {
+    "reason": {
+     "candidates": [
+      [
+       "UBS brought back former",
+       "UBS brought back former CEO Sergio Ermotti to lead the takeover of Credit Suisse, replacing Ralph Hamers."
+      ]
+     ]
+    },
+    "superseded_value": {
+     "candidates": [
+      [
+       "Ralph Hamers",
+       "Ralph Hamers"
+      ],
+      [
+       "Sergio Ermotti",
+       "Sergio Ermotti"
+      ]
+     ]
+    },
+    "value": {
+     "candidates": [
+      [
+       "Ralph Hamers",
+       "Ralph Hamers"
+      ],
+      [
+       "Sergio Ermotti",
+       "Sergio Ermotti"
+      ]
+     ]
+    }
+   },
+   "category": "supersession",
+   "expect": {
+    "reason_contains": "Credit Suisse",
+    "superseded_value": "Ralph Hamers",
+    "value": "Sergio Ermotti"
+   },
+   "graph": {
+    "args": {
+     "entity": "ubs",
+     "predicate": "ceo"
+    },
+    "fn": "supersession"
+   },
+   "id": "rq270",
+   "question": "Who is the CEO of UBS now, who did they succeed, and why did the change happen?"
+  },
+  {
+   "baseline_candidates": {
+    "reason": {
+     "candidates": [
+      [
+       "Novo Nordisk replaced La",
+       "Novo Nordisk replaced Lars Fruergaard Jørgensen amid a falling share price and intensifying competition in the obesity-drug market; insider Maziar Mike Doustdar became CEO."
+      ]
+     ]
+    },
+    "superseded_value": {
+     "candidates": [
+      [
+       "Lars Fruergaard Jørgensen",
+       "Lars Fruergaard Jørgensen"
+      ],
+      [
+       "Maziar Mike Doustdar",
+       "Maziar Mike Doustdar"
+      ]
+     ]
+    },
+    "value": {
+     "candidates": [
+      [
+       "Lars Fruergaard Jørgensen",
+       "Lars Fruergaard Jørgensen"
+      ],
+      [
+       "Maziar Mike Doustdar",
+       "Maziar Mike Doustdar"
+      ]
+     ]
+    }
+   },
+   "category": "supersession",
+   "expect": {
+    "reason_contains": "obesity-drug market",
+    "superseded_value": "Lars Fruergaard Jørgensen",
+    "value": "Maziar Mike Doustdar"
+   },
+   "graph": {
+    "args": {
+     "entity": "novo-nordisk",
+     "predicate": "ceo"
+    },
+    "fn": "supersession"
+   },
+   "id": "rq271",
+   "question": "Who is the CEO of Novo Nordisk now, who did they succeed, and why did the change happen?"
+  },
+  {
+   "baseline_candidates": {
+    "reason": {
+     "candidates": [
+      [
+       "Skydance Media completed",
+       "Skydance Media completed its merger with Paramount; Skydance founder David Ellison became chairman and CEO of the combined company."
+      ]
+     ]
+    },
+    "superseded_value": {
+     "candidates": [
+      [
+       "Bob Bakish",
+       "Bob Bakish"
+      ],
+      [
+       "David Ellison",
+       "David Ellison"
+      ]
+     ]
+    },
+    "value": {
+     "candidates": [
+      [
+       "Bob Bakish",
+       "Bob Bakish"
+      ],
+      [
+       "David Ellison",
+       "David Ellison"
+      ]
+     ]
+    }
+   },
+   "category": "supersession",
+   "expect": {
+    "reason_contains": "Skydance",
+    "superseded_value": "Bob Bakish",
+    "value": "David Ellison"
+   },
+   "graph": {
+    "args": {
+     "entity": "paramount",
+     "predicate": "ceo"
+    },
+    "fn": "supersession"
+   },
+   "id": "rq272",
+   "question": "Who is the CEO of Paramount now, who did they succeed, and why did the change happen?"
+  },
+  {
+   "baseline_candidates": {
+    "reason": {
+     "candidates": [
+      [
+       "V8 versions advance in l",
+       "V8 versions advance in lockstep with Chromium milestones; each Chromium release ships a new V8."
+      ],
+      [
+       "V8 versions advance in l",
+       "V8 versions advance in lockstep with Chromium milestones; each Chromium release ships a new V8."
+      ],
+      [
+       "V8 versions advance in l",
+       "V8 versions advance in lockstep with Chromium milestones; each Chromium release ships a new V8."
+      ],
+      [
+       "V8 versions advance in l",
+       "V8 versions advance in lockstep with Chromium milestones; each Chromium release ships a new V8."
+      ],
+      [
+       "V8 versions advance in l",
+       "V8 versions advance in lockstep with Chromium milestones; each Chromium release ships a new V8."
+      ],
+      [
+       "V8 versions advance in l",
+       "V8 versions advance in lockstep with Chromium milestones; each Chromium release ships a new V8."
+      ]
+     ]
+    },
+    "superseded_value": {
+     "candidates": [
+      [
+       "V8 13.0",
+       "V8 13.0"
+      ],
+      [
+       "V8 13.2",
+       "V8 13.2"
+      ],
+      [
+       "V8 13.4",
+       "V8 13.4"
+      ],
+      [
+       "V8 13.6",
+       "V8 13.6"
+      ],
+      [
+       "V8 13.8",
+       "V8 13.8"
+      ],
+      [
+       "V8 14.0",
+       "V8 14.0"
+      ],
+      [
+       "V8 14.2",
+       "V8 14.2"
+      ]
+     ]
+    },
+    "value": {
+     "candidates": [
+      [
+       "V8 13.0",
+       "V8 13.0"
+      ],
+      [
+       "V8 13.2",
+       "V8 13.2"
+      ],
+      [
+       "V8 13.4",
+       "V8 13.4"
+      ],
+      [
+       "V8 13.6",
+       "V8 13.6"
+      ],
+      [
+       "V8 13.8",
+       "V8 13.8"
+      ],
+      [
+       "V8 14.0",
+       "V8 14.0"
+      ],
+      [
+       "V8 14.2",
+       "V8 14.2"
+      ]
+     ]
+    }
+   },
+   "category": "supersession",
+   "expect": {
+    "reason_contains": "lockstep",
+    "superseded_value": "V8 14.0",
+    "value": "V8 14.2"
+   },
+   "graph": {
+    "args": {
+     "entity": "v8",
+     "predicate": "latest_version"
+    },
+    "fn": "supersession"
+   },
+   "id": "rq273",
+   "question": "What is the latest version of V8 (JavaScript engine) now, what did it replace, and why was it replaced?"
+  },
+  {
+   "baseline_candidates": {
+    "reason": {
+     "candidates": [
+      [
+       "Biannual major-release c",
+       "Biannual major-release cadence: Angular 18 superseded Angular 17."
+      ],
+      [
+       "Biannual major-release c",
+       "Biannual major-release cadence: Angular 19 superseded Angular 18."
+      ],
+      [
+       "Biannual major-release c",
+       "Biannual major-release cadence: Angular 20 superseded Angular 19."
+      ],
+      [
+       "Biannual major-release c",
+       "Biannual major-release cadence: Angular 21 superseded Angular 20."
+      ]
+     ]
+    },
+    "superseded_value": {
+     "candidates": [
+      [
+       "Angular 17",
+       "Angular 17"
+      ],
+      [
+       "Angular 18",
+       "Angular 18"
+      ],
+      [
+       "Angular 19",
+       "Angular 19"
+      ],
+      [
+       "Angular 20",
+       "Angular 20"
+      ],
+      [
+       "Angular 21",
+       "Angular 21"
+      ]
+     ]
+    },
+    "value": {
+     "candidates": [
+      [
+       "Angular 17",
+       "Angular 17"
+      ],
+      [
+       "Angular 18",
+       "Angular 18"
+      ],
+      [
+       "Angular 19",
+       "Angular 19"
+      ],
+      [
+       "Angular 20",
+       "Angular 20"
+      ],
+      [
+       "Angular 21",
+       "Angular 21"
+      ]
+     ]
+    }
+   },
+   "category": "supersession",
+   "expect": {
+    "reason_contains": "Biannual major-release cadence",
+    "superseded_value": "Angular 20",
+    "value": "Angular 21"
+   },
+   "graph": {
+    "args": {
+     "entity": "angular",
+     "predicate": "latest_version"
+    },
+    "fn": "supersession"
+   },
+   "id": "rq274",
+   "question": "What is the latest version of Angular now, what did it replace, and why was it replaced?"
+  },
+  {
+   "baseline_candidates": {
+    "episode": {
+     "candidates": [
+      [
+       "session we1",
+       "we1"
+      ],
+      [
+       "session we2",
+       "we2"
+      ],
+      [
+       "session we3",
+       "we3"
+      ],
+      [
+       "session we4",
+       "we4"
+      ],
+      [
+       "session we5",
+       "we5"
+      ],
+      [
+       "session we6",
+       "we6"
+      ],
+      [
+       "session we7",
+       "we7"
+      ]
+     ]
+    }
+   },
+   "category": "provenance",
+   "expect": {
+    "episode": "we7"
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r404"
+    },
+    "fn": "fact_source"
+   },
+   "id": "rq275",
+   "question": "In which recording session was the current Peru president fact recorded?"
+  },
+  {
+   "baseline_candidates": {
+    "episode": {
+     "candidates": [
+      [
+       "session we1",
+       "we1"
+      ],
+      [
+       "session we2",
+       "we2"
+      ],
+      [
+       "session we3",
+       "we3"
+      ],
+      [
+       "session we4",
+       "we4"
+      ],
+      [
+       "session we5",
+       "we5"
+      ],
+      [
+       "session we6",
+       "we6"
+      ],
+      [
+       "session we7",
+       "we7"
+      ]
+     ]
+    }
+   },
+   "category": "provenance",
+   "expect": {
+    "episode": "we7"
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r412"
+    },
+    "fn": "fact_source"
+   },
+   "id": "rq276",
+   "question": "In which recording session was the current Vietnam president fact recorded?"
+  },
+  {
+   "baseline_candidates": {
+    "episode": {
+     "candidates": [
+      [
+       "session we1",
+       "we1"
+      ],
+      [
+       "session we2",
+       "we2"
+      ],
+      [
+       "session we3",
+       "we3"
+      ],
+      [
+       "session we4",
+       "we4"
+      ],
+      [
+       "session we5",
+       "we5"
+      ],
+      [
+       "session we6",
+       "we6"
+      ],
+      [
+       "session we7",
+       "we7"
+      ]
+     ]
+    }
+   },
+   "category": "provenance",
+   "expect": {
+    "episode": "we7"
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r416"
+    },
+    "fn": "fact_source"
+   },
+   "id": "rq277",
+   "question": "In which recording session was the current Pakistan prime minister fact recorded?"
+  },
+  {
+   "baseline_candidates": {
+    "episode": {
+     "candidates": [
+      [
+       "session we1",
+       "we1"
+      ],
+      [
+       "session we2",
+       "we2"
+      ],
+      [
+       "session we3",
+       "we3"
+      ],
+      [
+       "session we4",
+       "we4"
+      ],
+      [
+       "session we5",
+       "we5"
+      ],
+      [
+       "session we6",
+       "we6"
+      ],
+      [
+       "session we7",
+       "we7"
+      ]
+     ]
+    }
+   },
+   "category": "provenance",
+   "expect": {
+    "episode": "we7"
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r471"
+    },
+    "fn": "fact_source"
+   },
+   "id": "rq278",
+   "question": "In which recording session was the current Nestlé CEO fact recorded?"
+  },
+  {
+   "baseline_candidates": {
+    "episode": {
+     "candidates": [
+      [
+       "session we1",
+       "we1"
+      ],
+      [
+       "session we2",
+       "we2"
+      ],
+      [
+       "session we3",
+       "we3"
+      ],
+      [
+       "session we4",
+       "we4"
+      ],
+      [
+       "session we5",
+       "we5"
+      ],
+      [
+       "session we6",
+       "we6"
+      ],
+      [
+       "session we7",
+       "we7"
+      ]
+     ]
+    }
+   },
+   "category": "provenance",
+   "expect": {
+    "episode": "we7"
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r501"
+    },
+    "fn": "fact_source"
+   },
+   "id": "rq279",
+   "question": "In which recording session was the current Paramount CEO fact recorded?"
+  },
+  {
+   "baseline_candidates": {
+    "episode": {
+     "candidates": [
+      [
+       "session we1",
+       "we1"
+      ],
+      [
+       "session we2",
+       "we2"
+      ],
+      [
+       "session we3",
+       "we3"
+      ],
+      [
+       "session we4",
+       "we4"
+      ],
+      [
+       "session we5",
+       "we5"
+      ],
+      [
+       "session we6",
+       "we6"
+      ],
+      [
+       "session we7",
+       "we7"
+      ]
+     ]
+    }
+   },
+   "category": "provenance",
+   "expect": {
+    "episode": "we7"
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r517"
+    },
+    "fn": "fact_source"
+   },
+   "id": "rq280",
+   "question": "In which recording session was the current V8 version fact recorded?"
+  },
+  {
+   "baseline_candidates": {
+    "episode": {
+     "candidates": [
+      [
+       "session we1",
+       "we1"
+      ],
+      [
+       "session we2",
+       "we2"
+      ],
+      [
+       "session we3",
+       "we3"
+      ],
+      [
+       "session we4",
+       "we4"
+      ],
+      [
+       "session we5",
+       "we5"
+      ],
+      [
+       "session we6",
+       "we6"
+      ],
+      [
+       "session we7",
+       "we7"
+      ]
+     ]
+    }
+   },
+   "category": "provenance",
+   "expect": {
+    "episode": "we7"
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r520"
+    },
+    "fn": "fact_source"
+   },
+   "id": "rq281",
+   "question": "In which recording session was the current Next.js version fact recorded?"
+  },
+  {
+   "baseline_candidates": {
+    "episode": {
+     "candidates": [
+      [
+       "session we1",
+       "we1"
+      ],
+      [
+       "session we2",
+       "we2"
+      ],
+      [
+       "session we3",
+       "we3"
+      ],
+      [
+       "session we4",
+       "we4"
+      ],
+      [
+       "session we5",
+       "we5"
+      ],
+      [
+       "session we6",
+       "we6"
+      ],
+      [
+       "session we7",
+       "we7"
+      ]
+     ]
+    }
+   },
+   "category": "provenance",
+   "expect": {
+    "episode": "we7"
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r560"
+    },
+    "fn": "fact_source"
+   },
+   "id": "rq282",
+   "question": "In which recording session was the current League of Legends world champion fact recorded?"
+  },
+  {
+   "baseline_candidates": {
+    "depends_on": {
+     "candidates": [
+      [
+       "V8 13.0",
+       "r511"
+      ],
+      [
+       "V8 13.2",
+       "r512"
+      ],
+      [
+       "V8 13.4",
+       "r513"
+      ],
+      [
+       "V8 13.6",
+       "r514"
+      ],
+      [
+       "V8 13.8",
+       "r515"
+      ],
+      [
+       "V8 14.0",
+       "r516"
+      ],
+      [
+       "V8 14.2",
+       "r517"
+      ]
+     ],
+     "multi": true
+    }
+   },
+   "category": "dependency",
+   "expect": {
+    "depends_on": [
+     "r511"
+    ]
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r384"
+    },
+    "fn": "depends_on"
+   },
+   "id": "rq283",
+   "question": "Which recorded fact does Chromium 130 depend on?"
+  },
+  {
+   "baseline_candidates": {
+    "depends_on": {
+     "candidates": [
+      [
+       "V8 13.0",
+       "r511"
+      ],
+      [
+       "V8 13.2",
+       "r512"
+      ],
+      [
+       "V8 13.4",
+       "r513"
+      ],
+      [
+       "V8 13.6",
+       "r514"
+      ],
+      [
+       "V8 13.8",
+       "r515"
+      ],
+      [
+       "V8 14.0",
+       "r516"
+      ],
+      [
+       "V8 14.2",
+       "r517"
+      ]
+     ],
+     "multi": true
+    }
+   },
+   "category": "dependency",
+   "expect": {
+    "depends_on": [
+     "r512"
+    ]
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r385"
+    },
+    "fn": "depends_on"
+   },
+   "id": "rq284",
+   "question": "Which recorded fact does Chromium 132 depend on?"
+  },
+  {
+   "baseline_candidates": {
+    "depends_on": {
+     "candidates": [
+      [
+       "V8 13.0",
+       "r511"
+      ],
+      [
+       "V8 13.2",
+       "r512"
+      ],
+      [
+       "V8 13.4",
+       "r513"
+      ],
+      [
+       "V8 13.6",
+       "r514"
+      ],
+      [
+       "V8 13.8",
+       "r515"
+      ],
+      [
+       "V8 14.0",
+       "r516"
+      ],
+      [
+       "V8 14.2",
+       "r517"
+      ]
+     ],
+     "multi": true
+    }
+   },
+   "category": "dependency",
+   "expect": {
+    "depends_on": [
+     "r513"
+    ]
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r386"
+    },
+    "fn": "depends_on"
+   },
+   "id": "rq285",
+   "question": "Which recorded fact does Chromium 134 depend on?"
+  },
+  {
+   "baseline_candidates": {
+    "depends_on": {
+     "candidates": [
+      [
+       "V8 13.0",
+       "r511"
+      ],
+      [
+       "V8 13.2",
+       "r512"
+      ],
+      [
+       "V8 13.4",
+       "r513"
+      ],
+      [
+       "V8 13.6",
+       "r514"
+      ],
+      [
+       "V8 13.8",
+       "r515"
+      ],
+      [
+       "V8 14.0",
+       "r516"
+      ],
+      [
+       "V8 14.2",
+       "r517"
+      ]
+     ],
+     "multi": true
+    }
+   },
+   "category": "dependency",
+   "expect": {
+    "depends_on": [
+     "r514"
+    ]
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r387"
+    },
+    "fn": "depends_on"
+   },
+   "id": "rq286",
+   "question": "Which recorded fact does Chromium 136 depend on?"
+  },
+  {
+   "baseline_candidates": {
+    "depends_on": {
+     "candidates": [
+      [
+       "V8 13.0",
+       "r511"
+      ],
+      [
+       "V8 13.2",
+       "r512"
+      ],
+      [
+       "V8 13.4",
+       "r513"
+      ],
+      [
+       "V8 13.6",
+       "r514"
+      ],
+      [
+       "V8 13.8",
+       "r515"
+      ],
+      [
+       "V8 14.0",
+       "r516"
+      ],
+      [
+       "V8 14.2",
+       "r517"
+      ]
+     ],
+     "multi": true
+    }
+   },
+   "category": "dependency",
+   "expect": {
+    "depends_on": [
+     "r515"
+    ]
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r388"
+    },
+    "fn": "depends_on"
+   },
+   "id": "rq287",
+   "question": "Which recorded fact does Chromium 138 depend on?"
+  },
+  {
+   "baseline_candidates": {
+    "depends_on": {
+     "candidates": [
+      [
+       "V8 13.0",
+       "r511"
+      ],
+      [
+       "V8 13.2",
+       "r512"
+      ],
+      [
+       "V8 13.4",
+       "r513"
+      ],
+      [
+       "V8 13.6",
+       "r514"
+      ],
+      [
+       "V8 13.8",
+       "r515"
+      ],
+      [
+       "V8 14.0",
+       "r516"
+      ],
+      [
+       "V8 14.2",
+       "r517"
+      ]
+     ],
+     "multi": true
+    }
+   },
+   "category": "dependency",
+   "expect": {
+    "depends_on": [
+     "r516"
+    ]
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r389"
+    },
+    "fn": "depends_on"
+   },
+   "id": "rq288",
+   "question": "Which recorded fact does Chromium 140 depend on?"
+  },
+  {
+   "baseline_candidates": {
+    "depends_on": {
+     "candidates": [
+      [
+       "V8 13.0",
+       "r511"
+      ],
+      [
+       "V8 13.2",
+       "r512"
+      ],
+      [
+       "V8 13.4",
+       "r513"
+      ],
+      [
+       "V8 13.6",
+       "r514"
+      ],
+      [
+       "V8 13.8",
+       "r515"
+      ],
+      [
+       "V8 14.0",
+       "r516"
+      ],
+      [
+       "V8 14.2",
+       "r517"
+      ]
+     ],
+     "multi": true
+    }
+   },
+   "category": "dependency",
+   "expect": {
+    "depends_on": [
+     "r517"
+    ]
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r390"
+    },
+    "fn": "depends_on"
+   },
+   "id": "rq289",
+   "question": "Which recorded fact does Chromium 142 depend on?"
+  },
+  {
+   "baseline_candidates": {
+    "depends_on": {
+     "candidates": [
+      [
+       "React 18",
+       "r184"
+      ],
+      [
+       "React 19",
+       "r185"
+      ]
+     ],
+     "multi": true
+    }
+   },
+   "category": "dependency",
+   "expect": {
+    "depends_on": [
+     "r184"
+    ]
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r518"
+    },
+    "fn": "depends_on"
+   },
+   "id": "rq290",
+   "question": "Which recorded fact does Next.js 14 depend on?"
+  },
+  {
+   "baseline_candidates": {
+    "depends_on": {
+     "candidates": [
+      [
+       "React 18",
+       "r184"
+      ],
+      [
+       "React 19",
+       "r185"
+      ]
+     ],
+     "multi": true
+    }
+   },
+   "category": "dependency",
+   "expect": {
+    "depends_on": [
+     "r185"
+    ]
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r519"
+    },
+    "fn": "depends_on"
+   },
+   "id": "rq291",
+   "question": "Which recorded fact does Next.js 15 depend on?"
+  },
+  {
+   "baseline_candidates": {
+    "depends_on": {
+     "candidates": [
+      [
+       "React 18",
+       "r184"
+      ],
+      [
+       "React 19",
+       "r185"
+      ]
+     ],
+     "multi": true
+    }
+   },
+   "category": "dependency",
+   "expect": {
+    "depends_on": [
+     "r185"
+    ]
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r520"
+    },
+    "fn": "depends_on"
+   },
+   "id": "rq292",
+   "question": "Which recorded fact does Next.js 16 depend on?"
+  },
+  {
+   "baseline_candidates": {
+    "depends_on": {
+     "candidates": [
+      [
+       "Node.js 18 LTS (Hydrogen)",
+       "r29"
+      ],
+      [
+       "Node.js 20 LTS (Iron)",
+       "r30"
+      ],
+      [
+       "Node.js 22 LTS (Jod)",
+       "r31"
+      ],
+      [
+       "Node.js 24 LTS (Krypton)",
+       "r32"
+      ]
+     ],
+     "multi": true
+    }
+   },
+   "category": "dependency",
+   "expect": {
+    "depends_on": [
+     "r31"
+    ]
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r524"
+    },
+    "fn": "depends_on"
+   },
+   "id": "rq293",
+   "question": "Which recorded fact does Angular 20 depend on?"
+  },
+  {
+   "baseline_candidates": {
+    "depends_on": {
+     "candidates": [
+      [
+       "Node.js 18 LTS (Hydrogen)",
+       "r29"
+      ],
+      [
+       "Node.js 20 LTS (Iron)",
+       "r30"
+      ],
+      [
+       "Node.js 22 LTS (Jod)",
+       "r31"
+      ],
+      [
+       "Node.js 24 LTS (Krypton)",
+       "r32"
+      ]
+     ],
+     "multi": true
+    }
+   },
+   "category": "dependency",
+   "expect": {
+    "depends_on": [
+     "r32"
+    ]
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r525"
+    },
+    "fn": "depends_on"
+   },
+   "id": "rq294",
+   "question": "Which recorded fact does Angular 21 depend on?"
+  },
+  {
+   "baseline_candidates": {
+    "depends_on": {
+     "candidates": [
+      [
+       "Ruby 3.2",
+       "r181"
+      ],
+      [
+       "Ruby 3.3",
+       "r182"
+      ],
+      [
+       "Ruby 3.4",
+       "r183"
+      ]
+     ],
+     "multi": true
+    }
+   },
+   "category": "dependency",
+   "expect": {
+    "depends_on": [
+     "r181"
+    ]
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r528"
+    },
+    "fn": "depends_on"
+   },
+   "id": "rq295",
+   "question": "Which recorded fact does Ruby on Rails 8.0 depend on?"
+  },
+  {
+   "baseline_candidates": {
+    "depends_on": {
+     "candidates": [
+      [
+       "Ruby 3.2",
+       "r181"
+      ],
+      [
+       "Ruby 3.3",
+       "r182"
+      ],
+      [
+       "Ruby 3.4",
+       "r183"
+      ]
+     ],
+     "multi": true
+    }
+   },
+   "category": "dependency",
+   "expect": {
+    "depends_on": [
+     "r181"
+    ]
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r529"
+    },
+    "fn": "depends_on"
+   },
+   "id": "rq296",
+   "question": "Which recorded fact does Ruby on Rails 8.1 depend on?"
+  },
+  {
+   "baseline_candidates": {
+    "depends_on": {
+     "candidates": [
+      [
+       "PHP 8.2",
+       "r227"
+      ],
+      [
+       "PHP 8.3",
+       "r228"
+      ],
+      [
+       "PHP 8.4",
+       "r229"
+      ],
+      [
+       "PHP 8.5",
+       "r230"
+      ]
+     ],
+     "multi": true
+    }
+   },
+   "category": "dependency",
+   "expect": {
+    "depends_on": [
+     "r227"
+    ]
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r531"
+    },
+    "fn": "depends_on"
+   },
+   "id": "rq297",
+   "question": "Which recorded fact does Laravel 11 depend on?"
+  },
+  {
+   "baseline_candidates": {
+    "depends_on": {
+     "candidates": [
+      [
+       "PHP 8.2",
+       "r227"
+      ],
+      [
+       "PHP 8.3",
+       "r228"
+      ],
+      [
+       "PHP 8.4",
+       "r229"
+      ],
+      [
+       "PHP 8.5",
+       "r230"
+      ]
+     ],
+     "multi": true
+    }
+   },
+   "category": "dependency",
+   "expect": {
+    "depends_on": [
+     "r227"
+    ]
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r532"
+    },
+    "fn": "depends_on"
+   },
+   "id": "rq298",
+   "question": "Which recorded fact does Laravel 12 depend on?"
+  },
+  {
+   "baseline_candidates": {
+    "impacted": {
+     "candidates": [
+      [
+       "Chromium 130",
+       "r384"
+      ],
+      [
+       "Chromium 132",
+       "r385"
+      ],
+      [
+       "Chromium 134",
+       "r386"
+      ],
+      [
+       "Chromium 136",
+       "r387"
+      ],
+      [
+       "Chromium 138",
+       "r388"
+      ],
+      [
+       "Chromium 140",
+       "r389"
+      ],
+      [
+       "Chromium 142",
+       "r390"
+      ],
+      [
+       "Electron 33",
+       "r391"
+      ],
+      [
+       "Electron 34",
+       "r392"
+      ],
+      [
+       "Electron 35",
+       "r393"
+      ],
+      [
+       "Electron 36",
+       "r394"
+      ],
+      [
+       "Electron 37",
+       "r395"
+      ],
+      [
+       "Electron 38",
+       "r396"
+      ],
+      [
+       "Electron 39",
+       "r397"
+      ]
+     ],
+     "multi": true
+    }
+   },
+   "category": "impact",
+   "expect": {
+    "impacted": [
+     "r386",
+     "r393"
+    ]
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r513"
+    },
+    "fn": "impact"
+   },
+   "id": "rq299",
+   "question": "Which recorded facts depend on V8 13.4?"
+  },
+  {
+   "baseline_candidates": {
+    "impacted": {
+     "candidates": [
+      [
+       "Chromium 130",
+       "r384"
+      ],
+      [
+       "Chromium 132",
+       "r385"
+      ],
+      [
+       "Chromium 134",
+       "r386"
+      ],
+      [
+       "Chromium 136",
+       "r387"
+      ],
+      [
+       "Chromium 138",
+       "r388"
+      ],
+      [
+       "Chromium 140",
+       "r389"
+      ],
+      [
+       "Chromium 142",
+       "r390"
+      ],
+      [
+       "Electron 33",
+       "r391"
+      ],
+      [
+       "Electron 34",
+       "r392"
+      ],
+      [
+       "Electron 35",
+       "r393"
+      ],
+      [
+       "Electron 36",
+       "r394"
+      ],
+      [
+       "Electron 37",
+       "r395"
+      ],
+      [
+       "Electron 38",
+       "r396"
+      ],
+      [
+       "Electron 39",
+       "r397"
+      ]
+     ],
+     "multi": true
+    }
+   },
+   "category": "impact",
+   "expect": {
+    "impacted": [
+     "r390",
+     "r397"
+    ]
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r517"
+    },
+    "fn": "impact"
+   },
+   "id": "rq300",
+   "question": "Which recorded facts depend on V8 14.2?"
+  },
+  {
+   "baseline_candidates": {
+    "impacted": {
+     "candidates": [
+      [
+       "Next.js 14",
+       "r518"
+      ],
+      [
+       "Next.js 15",
+       "r519"
+      ],
+      [
+       "Next.js 16",
+       "r520"
+      ]
+     ],
+     "multi": true
+    }
+   },
+   "category": "impact",
+   "expect": {
+    "impacted": [
+     "r519",
+     "r520"
+    ]
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r185"
+    },
+    "fn": "impact"
+   },
+   "id": "rq301",
+   "question": "Which recorded facts depend on React 19?"
+  },
+  {
+   "baseline_candidates": {
+    "impacted": {
+     "candidates": [
+      [
+       "Ruby on Rails 7.1",
+       "r526"
+      ],
+      [
+       "Ruby on Rails 7.2",
+       "r527"
+      ],
+      [
+       "Ruby on Rails 8.0",
+       "r528"
+      ],
+      [
+       "Ruby on Rails 8.1",
+       "r529"
+      ]
+     ],
+     "multi": true
+    }
+   },
+   "category": "impact",
+   "expect": {
+    "impacted": [
+     "r528",
+     "r529"
+    ]
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r181"
+    },
+    "fn": "impact"
+   },
+   "id": "rq302",
+   "question": "Which recorded facts depend on Ruby 3.2?"
+  },
+  {
+   "baseline_candidates": {
+    "impacted": {
+     "candidates": [
+      [
+       "Laravel 10",
+       "r530"
+      ],
+      [
+       "Laravel 11",
+       "r531"
+      ],
+      [
+       "Laravel 12",
+       "r532"
+      ]
+     ],
+     "multi": true
+    }
+   },
+   "category": "impact",
+   "expect": {
+    "impacted": [
+     "r531",
+     "r532"
+    ]
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r227"
+    },
+    "fn": "impact"
+   },
+   "id": "rq303",
+   "question": "Which recorded facts depend on PHP 8.2?"
+  },
+  {
+   "baseline_candidates": {
+    "impacted": {
+     "candidates": [
+      [
+       "Angular 17",
+       "r521"
+      ],
+      [
+       "Angular 18",
+       "r522"
+      ],
+      [
+       "Angular 19",
+       "r523"
+      ],
+      [
+       "Angular 20",
+       "r524"
+      ],
+      [
+       "Angular 21",
+       "r525"
+      ]
+     ],
+     "multi": true
+    }
+   },
+   "category": "impact",
+   "expect": {
+    "impacted": [
+     "r524"
+    ]
+   },
+   "graph": {
+    "args": {
+     "fact_id": "r31"
+    },
+    "fn": "impact"
+   },
+   "id": "rq304",
+   "question": "Which recorded facts depend on Node.js 22 LTS (Jod)?"
   }
  ]
 }

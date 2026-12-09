@@ -1,7 +1,7 @@
 {
   "store": "real_memory.rl",
   "recorded_with_relate": "1.6.0",
-  "nodes": 563,
-  "relationships": 1057,
-  "sha256": "2085d8a2dfed9cc481421d0834df175568f4196149740dedbafa9f1db0ce67b7"
+  "nodes": 817,
+  "relationships": 1565,
+  "sha256": "ade2c1ac5449ca33fbf33f71714308cfd5a3fb40540a551bae0bd2c24361d10c"
 }
