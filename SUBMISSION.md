@@ -20,8 +20,8 @@ file to a different agent and it answers what was decided, why, what it
 depended on, and what replaced it, with graph paths as proof. Measured,
 not asserted, in three sealed (SHA-256 pre-registered) evaluations: a
 25-question multi-hop recall benchmark (graph 25/25 vs BM25 flat-text
-8/25), a 177-question benchmark over 397 real, source-cited
-changing-world facts in 158 chains (177/177 vs 45/177), and a 7-task
+8/25), a 304-question benchmark over 583 real, source-cited
+changing-world facts in 225 chains (304/304 vs 90/304), and a 7-task
 agent-level evaluation where the
 graph memory completes 7/7 tasks with zero stale-fact errors while the
 flat memory completes 1/7 and returns a poisoned hallucinated fact as
@@ -77,30 +77,41 @@ Three moments define the demo:
      total vs 3,175. The flat baseline answers the stale database,
      returns the poisoned discount as fact, denies a contradiction
      that was open on the asked date, and goes 0/4 on dependency chains.
-   - **Real-world recall** (177 questions over 397 *real*
-     changing-world facts in 158 chains — prime ministers, popes,
+   - **Real-world recall** (304 questions over 583 *real*
+     changing-world facts in 225 chains — prime ministers, popes,
      CEOs, software versions, reigning champions, award winners —
-     each with a source note a judge can verify, plus documented
-     DEPENDS_ON relations between real facts):
-     **graph 177/177, flat 45/177**; flat goes 0/24 on supersession
-     and 0/12 on dependency + impact questions.
+     each with a source note a judge can verify, plus 34 documented
+     DEPENDS_ON relations between real facts, including a two-hop
+     chain: Electron → Chromium → V8):
+     **graph 304/304, flat 90/304**; flat goes 0/38 on supersession
+     and 0/10 on impact questions (7/34 on dependency + impact
+     combined).
    - **Agent-level tasks** (7 multi-step deliverables assembled by a
      deterministic tool-using harness — no LLM in the loop, stated
      plainly): **graph 7/7 tasks with 0 stale-fact errors; flat 1/7
      with 3 stale-fact errors.**
    Every number reproduces with `make benchmark`; the runners refuse
    to run if a sealed set has been altered.
-   Beyond the sealed three: the same tasks run by **real LLM agents**
-   (graph via MCP: strict 4/7 vs flat 0/7, zero stale errors in both,
-   transcripts committed — `benchmark/llm_agent_results.md`); a
+   Beyond the sealed three: the same tasks run by **real LLM agents**,
+   twice (run 1 via MCP: graph strict 4/7 vs flat 0/7; run 2 via the
+   Python API, with flat in two file variants: graph strict 5/7 —
+   7/7 on a labelled semantic reading — vs flat 0/7 in both variants;
+   zero stale errors in every live-agent condition; transcripts
+   committed — `benchmark/llm_agent_results.md`,
+   `docs/live-agent-eval.md`); a
    **hybrid entry point** (natural language → vector candidates →
-   graph verification) scoring 102/102 on the sealed
-   current/provenance questions where retrieval alone scores 47
+   graph verification) scoring 169/169 on the sealed
+   current/provenance questions where retrieval alone scores 64
    (ranking revised once by disclosed error analysis; on
    author-written rewordings it scores 11/17 vs retrieval's 6/17); a
    **memory lint** that audits the memory's own integrity
-   (96.7/100 and 97.5/100); and a case study on a real overturned
-   decision record (PEP 632, the removal of Python's distutils).
+   (96.7/100 and 98.3/100); a **damage report** that lists every
+   dead fact with its DEPENDS_ON blast radius (Lantern: 6 dead, 2
+   with live dependents; real-world: 358 dead, blast radius 32) and
+   a **belief diff** between any two dates (real-world 2023→2026:
+   120 beliefs changed) — `docs/damage-report.md`; and a case study
+   on a real overturned decision record (PEP 632, the removal of
+   Python's distutils).
 
 ### Why Relate is necessary, not decorative
 
@@ -120,10 +131,13 @@ Three moments define the demo:
 
 - Browser demo (real Relate WASM engine, no install, no keys):
   `make demo` → http://localhost:8765 — switch between the 74-node
-  project store and the 563-node real-world store in the same engine
+  project store and the 817-node real-world store in the same engine;
+  the Lantern store's scripted questions include Q-DAMAGE, the
+  damage report
 - Benchmark: `make setup && make build && make benchmark`
 - Handover: `make switch`
 - Memory self-audit: `make lint`
+- Damage report / belief diff: `python -m onefilebrain.audit damage data/memory.rl` · `python -m onefilebrain.audit diff data/real_memory.rl 2023-06-01 2026-01-01`
 - Natural language: `python -m onefilebrain.hybrid "What database does the project use now?"`
 - MCP: `relate serve --database data/memory.rl --mcp stdio --read-only`
 
@@ -146,9 +160,13 @@ every click is the demo's real button and every answer is the live
 WASM engine's), with locally synthesized narration (Piper TTS) and
 the script's on-screen text burned in. No screen acting, no mocked
 answers. The frame-by-frame script it follows lives in
-[`VIDEO-SCRIPT.md`](VIDEO-SCRIPT.md); the numbers it cites are the
-final verified results above. Remaining human step: upload to
-YouTube/Vimeo at submission time and link it here.
+[`VIDEO-SCRIPT.md`](VIDEO-SCRIPT.md). **Honest status:** this take's
+narration cites the previous sealed run (177 questions / 397
+facts); the script has been updated to the final sealed numbers
+(304 / 583, plus the damage-report beat) and the video is
+re-recorded from it before submission — the old take is not
+presented as current. Remaining human steps: re-record, then upload
+to YouTube/Vimeo at submission time and link it here.
 
 ## Cover image
 
@@ -163,8 +181,9 @@ no third-party marks. Regenerate with `assets/make_cover.py`.
 - [ ] Add GitHub topics: `relate` (required) and `relate-neo4j-hackathon`.
 - [ ] Confirm `data/memory.rl`, `data/real_memory.rl` and
       `benchmark/results.md` are in the repo.
-- [x] Record the demo video from `VIDEO-SCRIPT.md` (≤ 2 minutes) —
-      done: `assets/demo-video.mp4` (1:47).
+- [ ] Re-record the demo video from the updated `VIDEO-SCRIPT.md`
+      (≤ 2 minutes) — the current `assets/demo-video.mp4` (1:47)
+      cites the previous sealed run's numbers.
 - [ ] Upload the video to YouTube/Vimeo as public/unlisted-with-link.
 - [ ] Publish the browser demo — prepared and verified locally
       (subpath-safe); follow the runbook in `demo/HOSTING.md`

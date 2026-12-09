@@ -49,3 +49,14 @@ port reproduces the identical fingerprint, overwrite refusal,
 inspect on an openable store, error-message parsing, manifest
 round-trip). The 1.5.0 half of the loop is environment-dependent
 and is therefore recorded here rather than asserted in the suite.
+
+## Addendum — v3 real-world store re-verified (2026-12-09)
+
+The corpus extension (583 facts / 225 chains) rebuilt the
+real-world store; the full 1.5.0 loop was re-run against it:
+`compat inspect` under relate-db 1.5.0 detects snapshot v9 and
+refuses to open; `compat port --cypher data/real_world.cypher
+--verify data/real_memory.digest.json` rebuilds **817 nodes /
+1565 relationships** under 1.5.0, **manifest check: PASS**
+(sha256 `ade2c1ac5449ca33…`), and the ported store opens under
+1.5.0 with identical contents.

@@ -94,16 +94,16 @@ Record in one take per segment and stitch, or straight through.
 ## Segment 6 — The numbers (1:28–1:46)
 
 - **SCREEN:** `benchmark/results.md` totals tables, in order:
-  Lantern 25/25 vs 8/25 → real-world 177/177 vs 45/177 → agent tasks
+  Lantern 25/25 vs 8/25 → real-world 304/304 vs 90/304 → agent tasks
   7/7 vs 1/7. (Or the README scoreboard, same order.)
 - **CLICKS:** slow scroll; pause on each total row.
-- **ON-SCREEN TEXT:** "177/177 vs 45/177 on real-world facts"
-- **NARRATION (43 words):** "On real-world facts — prime ministers,
-  popes, CEOs, software versions, champions — the graph scores one
-  hundred seventy-seven out of one hundred seventy-seven. The text
-  memory: forty-five, including zero out of twenty-four on 'what
-  replaced what'. Every question set was sealed by SHA-256 before its
-  run."
+- **ON-SCREEN TEXT:** "304/304 vs 90/304 on 583 real-world facts"
+- **NARRATION (43 words):** "On five hundred eighty-three
+  real-world facts — prime ministers, popes, CEOs, software
+  versions, champions — the graph scores three hundred four out of
+  three hundred four. The text memory: ninety, including zero out of
+  thirty-eight on 'what replaced what'. Every question set was
+  sealed by SHA-256 before its run."
 
 ## Segment 7 — Why Relate / close (1:46–2:00)
 

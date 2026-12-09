@@ -14,7 +14,7 @@ traversable graph path as proof, not a plausible paragraph.
 | evaluation | graph (Relate) | flat (BM25 text memory) |
 |---|---|---|
 | Recall benchmark — Project Lantern (25 questions) | **25/25**, 48.7 ctx tokens/q | 8/25, 127.0 ctx tokens/q |
-| Recall benchmark — real-world facts (177 questions) | **177/177**, 54.0 ctx tokens/q | 45/177, 217.5 ctx tokens/q |
+| Recall benchmark — real-world facts (304 questions) | **304/304**, 52.6 ctx tokens/q | 90/304, 216.9 ctx tokens/q |
 | Agent-level tasks (7 multi-step tasks) | **7/7 tasks, 0 stale-fact errors** | 1/7 tasks, 3 stale-fact errors |
 
 Every question/task set was frozen and SHA-256-sealed in this README
@@ -25,10 +25,14 @@ Usage evidence, honestly labelled: a 3-session dogfooding log from
 real work on this entry ([`docs/dogfooding-log.md`](docs/dogfooding-log.md))
 and a cold-run replication by a fresh-context agent that completed
 the full documented path from a new clone — setup, build, the test
-suite (31 tests at cold-run time; 37 now, the compat suite added
-since), all three sealed benchmarks byte-identical, the switch
+suite (31 tests at cold-run time), all three sealed benchmarks
+byte-identical, the switch
 handover proof, and the WASM demo tests — under the entrant's
-explicit approval. Two earlier attempts were stopped by an environment
+explicit approval. The corpus and question set were then extended
+and re-sealed (v3, below; 44 tests now), and the v3 state was
+re-verified end-to-end from a fresh clone in the final sprint —
+setup, build, all 44 tests, sealed benchmarks byte-identical,
+switch proof, WASM tests, all green. Two earlier attempts were stopped by an environment
 execution-risk gate before any code ran; the complete history,
 including those blocks, is kept in
 [`docs/cold-run-log.md`](docs/cold-run-log.md). Neither is
@@ -38,8 +42,8 @@ presented as external adoption; no unaffiliated users are claimed.
 
 - **Minimal, optimal context.** The point of a graph memory is not
   more context but the *smallest context that still proves the
-  answer*. On the real-world suite, a graph answer averages **54
-  context tokens per question vs 217** for flat text over identical
+  answer*. On the real-world suite, a graph answer averages **52.6
+  context tokens per question vs 216.9** for flat text over identical
   facts — and the tokens it returns are a traversable path, not a
   chunk that merely mentions the topic.
 - **Memory as an artifact, not a service.** A memory *service* holds
@@ -177,27 +181,30 @@ make setup && make build && make benchmark
 
 ## Two more sealed evaluations
 
-### Suite 2 — real-world facts (177 questions)
+### Suite 2 — real-world facts (304 questions)
 
 The Lantern world is fictional, so suite 2 asks the same kinds of
-questions over **real, verifiable changing-world facts**: 397 facts in
-158 chains (office holders, CEOs, software versions, reigning
+questions over **real, verifiable changing-world facts**: 583 facts in
+225 chains (office holders, CEOs, software versions, reigning
 champions, award winners) in `src/onefilebrain/realworld.py` and
-`src/onefilebrain/realworld_ext.py` and
-`realworld_ext2.py`. Every fact carries a **source
+`src/onefilebrain/realworld_ext.py`,
+`realworld_ext2.py` and `realworld_ext3.py`. Every fact carries a **source
 note** naming where a judge can verify it (gov.uk, python.org,
 fifa.com, …), and its supersession history is the real one. Suite 2
-also carries **documented DEPENDS_ON relations between real facts**
+also carries **34 documented DEPENDS_ON relations between real facts**
 (Django's supported Python versions, the Go release each Kubernetes
 version was built with, the iOS each iPhone Pro shipped with, the
 longterm kernel inside Debian 13 and Android 16, the Chromium
-major each Electron release bundles), so it adds
+major each Electron release bundles, the V8 version each Chromium
+milestone ships — a genuine two-hop chain, Electron → Chromium →
+V8), so it adds
 dependency and impact questions to the original four categories:
 current, as-of, supersession, provenance. The flat condition sees the
 same facts as text lines — statement, source note, and recording
 session — so the only difference is, again, structure. Sealed SHA-256
 of `benchmark/real_questions.json`, recorded here before its official
-run:
+run (v3 seal, 2026-12-09; the v2 seal it supersedes is in git
+history):
 
 ```
 a919ac03caef083eb1d9cad374ef67af6afe6567071dd6e44a28b548f36d68d4
@@ -240,7 +247,13 @@ explains why the strict numbers undersell both sides (episode
 titles instead of ids; paraphrase drift instead of canonical
 values), where flat genuinely failed (impact analysis: 3 false
 positives in the dependency closure), and the caveats (n=1,
-transcripts in `docs/llm-agent-transcripts/`).
+transcripts in `docs/llm-agent-transcripts/`). A second,
+independent live-agent run (graph via the Python API; flat in two
+file variants, one of them the baseline's exact line format) is
+recorded in [`docs/live-agent-eval.md`](docs/live-agent-eval.md):
+**graph strict 5/7 (7/7 on a labelled semantic reading), flat 0/7
+in both variants, zero stale-fact errors anywhere** — two runs now
+agree on the pattern.
 
 ### The hybrid entry point — retrieval proposes, the graph disposes
 
@@ -249,9 +262,9 @@ paraphrase expansion → TF-IDF vector candidates → **graph
 verification**. Retrieval alone ranks the superseded PostgreSQL fact
 *above* CockroachDB for "what database now?" (0.84 vs 0.50) — the
 graph is what knows it is no longer true. On the sealed suites'
-current/provenance questions (102): graph API 102, **hybrid 102**,
-retrieval-only 47, flat BM25 26, with **51 rescues** (top candidate
-stale, hybrid still correct). The slot ranking behind that 102 was
+current/provenance questions (169): graph API 169, **hybrid 169**,
+retrieval-only 64, flat BM25 44, with **95 rescues** (top candidate
+stale, hybrid still correct). The slot ranking behind that score was
 revised once by disclosed error analysis on this (unsealed)
 evaluation — the four cases are written up in
 [`benchmark/hybrid_results.md`](benchmark/hybrid_results.md) — and
@@ -300,6 +313,7 @@ make test                                # test suite: ingest, recall, supersess
 make benchmark                           # all three sealed evaluations -> benchmark/results.md
 make switch                              # the handover proof (see below)
 make lint                                # memory integrity report for both stores
+make audit                               # damage report + belief diff smoke run on both stores
 make demo                                # browser demo on http://localhost:8765
 PYTHONPATH=src .venv/bin/python -m onefilebrain.hybrid "What database does the project use now?"   # natural-language entry point
 .venv/bin/python benchmark/hybrid_eval.py    # hybrid evaluation -> benchmark/hybrid_results.md
@@ -318,9 +332,33 @@ measures: **open contradictions** (pairs still live on both sides),
 exactly the mass a flat memory cannot tell from current truth), and
 **orphaned provenance / isolated rationale** (facts no episode
 recorded, facts no edge explains). Current scores: Lantern store
-**96.7/100**, real-world store **97.5/100**, both with **0 open
+**96.7/100**, real-world store **98.3/100**, both with **0 open
 contradictions** and **0 facts without provenance**. The formula is
 printed in full in the report — [`docs/memory-lint.md`](docs/memory-lint.md).
+
+### Audit — damage report and belief diff
+
+```sh
+python -m onefilebrain.audit damage data/memory.rl
+python -m onefilebrain.audit diff data/real_memory.rl 2023-06-01 2026-01-01
+```
+
+Two operations the bi-temporal core makes trivial — and a flat text
+memory cannot do at all. The **damage report** lists every dead
+fact (superseded or retracted) with what closed it, the recorded
+reason, and its **blast radius**: every fact recorded as depending
+on it, transitively, split into live vs already-closed dependents.
+On the Lantern store: **6 of 36 facts are dead** (1 retracted),
+combined blast radius 4 — and **2 dead facts still have live
+dependents** (storage and backups built on the dead Fly.io fact;
+billing and settlement on the dead EUR-only fact). On the
+real-world store: **358 of 583 facts dead, blast radius 32, 4 dead
+facts with live dependents**. The **belief diff** prints exactly
+what the agent's current-belief set gained, lost, and changed
+between two dates — real-world, 2023-06-01 → 2026-01-01: 189 → 225
+beliefs, **120 changed**. Recorded output:
+[`docs/damage-report.md`](docs/damage-report.md); both operations
+are covered by `tests/test_audit.py`.
 
 ### Snapshot compatibility — a newer file is not a dead end
 
@@ -340,7 +378,7 @@ manifest (`data/*.digest.json` — SHA-256 over every node and
 relationship, independent of internal ids). Verified end-to-end
 under relate-db 1.5.0: detection, port, manifest PASS, and the
 ported store opens under 1.5.0 with identical contents
-(74/166 and 563/1057). Record: [`docs/compat-verification.md`](docs/compat-verification.md).
+(74/166 and 817/1565). Record: [`docs/compat-verification.md`](docs/compat-verification.md).
 
 ### The switch-agent moment
 
@@ -386,10 +424,10 @@ Configs for Claude Code / Claude Desktop / Cursor:
   used by the browser demo, and by CLI users to rebuild the store:
   `relate query --database copy.rl < data/world.cypher` (verified: it
   reproduces the same 74 nodes / 166 relationships).
-- **`data/real_memory.rl`** — the real-world suite's store (397 real
-  facts, 158 chains, 563 nodes / 1057 relationships), built from
+- **`data/real_memory.rl`** — the real-world suite's store (583 real
+  facts, 225 chains, 817 nodes / 1565 relationships), built from
   `src/onefilebrain/realworld.py` + `realworld_ext.py` +
-  `realworld_ext2.py`;
+  `realworld_ext2.py` + `realworld_ext3.py`;
   `data/real_world.cypher` is its Cypher export.
 - `benchmark/questions.json` — the sealed Lantern question set;
   `benchmark/real_questions.json` — the sealed real-world question set;
@@ -404,10 +442,11 @@ Configs for Claude Code / Claude Desktop / Cursor:
 
 ```
 src/onefilebrain/  model.py (schema) · world.py (Lantern world, source of truth)
-                   realworld.py + realworld_ext.py + realworld_ext2.py
-                   (397 real source-cited facts, 158 chains)
+                   realworld.py + realworld_ext.py + realworld_ext2.py + realworld_ext3.py
+                   (583 real source-cited facts, 225 chains)
                    ingest.py (.rl builder + Cypher export + contradiction derivation)
                    recall.py (graph recall API) · baseline.py (BM25 flat memory)
+                   audit.py (damage report + belief diff) · lint.py (integrity score)
                    compat.py (snapshot version detect + Cypher port + fingerprint verify)
                    benchmark.py (sealed recall runner) · agentbench.py (sealed task runner)
                    report.py (combines the three result files) · tokens.py
