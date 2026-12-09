@@ -8,11 +8,13 @@ single push plus one settings toggle.
 
 ## What gets published
 
-`demo/deploy/` — assembled by `demo/make_deploy.sh` (14 files,
-7.4 MB): `index.html`, `app.js`, `style.css`, `world.cypher`,
-`real_world.cypher` (the store switch loads the 563-node real-world
-store into the same engine), and the vendored Relate WASM engine
-under `vendor/`. No CDN, no keys, no build step. Every reference is
+`demo/deploy/` — assembled by `demo/make_deploy.sh` (15 files,
+7.6 MB): `index.html`, `app.js`, `style.css`, `world.cypher`,
+`real_world.cypher` (the store switch loads the 817-node real-world
+store into the same engine), `memory.rl` (the shipped store file
+itself, so the signature sequence's file card can measure its real
+size and SHA-256 live in the browser), and the vendored Relate WASM
+engine under `vendor/`. No CDN, no keys, no build step. Every reference is
 relative (`./...`), so it works from any subpath — the exact
 condition GitHub Pages imposes.
 

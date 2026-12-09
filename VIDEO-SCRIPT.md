@@ -1,126 +1,140 @@
 # Demo video — frame-by-frame shooting script (≤ 2:00)
 
-> **Status: RECORDED (2026-12-09)** — `assets/demo-video.mp4`,
-> 1:47. The recording was made programmatically: headless Chrome
-> driven over CDP against the local demo server, executing this
-> script's exact clicks on the real demo; narration synthesized
-> locally (Piper TTS, en_US-ryan-medium); on-screen text burned in.
-> Segment timings follow the narration as recorded and differ by a
-> few seconds from the plan below; no segment was cut, and Segment 4
-> (the handover) is intact. This file remains the authoritative
-> script if a human re-recording is ever wanted.
+> **Status: SCRIPT REVISED (2026-12-09) — re-record required.**
+> A recording exists (`assets/demo-video.mp4`, 1:47) but it follows
+> the *previous* script. This revision opens with the signature
+> sequence ("Kill the agent. Keep the memory."), replaces the
+> scripted integrity check with the **live** poison injection, and
+> adds the time-travel finale — all real buttons in the shipped
+> demo's signature card. Segments 1, 4 and 5 below are new and must
+> be recorded; segments 2, 3, 6 and 7 keep narration close to the
+> existing take. This file remains the authoritative script.
 
-Total narration: ~270 words ≈ 1:55 at a calm 140 words/minute. Every
-click below is a real button in the shipped demo; nothing is mocked.
-Record in one take per segment and stitch, or straight through.
+Total narration: ~276 words ≈ 1:58 at a calm 140 words/minute. Every
+click below is a real button in the shipped demo; nothing is mocked,
+and every number the narration quotes is computed live on screen by
+the real Relate WASM engine at click time.
 
 ## Before you press record
 
 1. `make demo` in the repo root; open <http://localhost:8765>.
 2. Browser window 1280×720, zoom 100%. Wait for the header badge to
-   read **"Real Relate WASM engine"** and the stats bar to show
-   **74 nodes / 166 relationships** before starting.
+   read **"Real Relate WASM engine"**, the stats bar to show
+   **74 nodes / 166 relationships**, and the signature card's file
+   panel to show the measured size (**86,016 bytes** + SHA-256).
 3. Screen-record at 1080p if possible. Keep the mouse slow and
    deliberate; pause 1 second after each click before speaking on.
-4. Optional lower-third text overlays are given per segment
+4. Run the signature sequence once before recording (Beat 1 → 2 →
+   3) so the timings are in your hands, then press **"Reset the
+   sequence"** to restore the shipped memory before the take.
+5. Optional lower-third text overlays are given per segment
    ("ON-SCREEN TEXT"). They are editing aids, not required.
 
 ---
 
-## Segment 1 — The problem (0:00–0:16)
+## Segment 1 — The signature: kill the agent, keep the memory (0:00–0:27)
 
-- **SCREEN:** Any text editor (or a notes app) showing a plain notes
-  file. Type or pre-type these three lines, then highlight the first:
+- **SCREEN (0:00–0:07):** A text editor showing three stale lines:
   `We use PostgreSQL.` / `Pricing: per-seat.` / `Discount approved: 40%.`
-- **CLICKS:** none. Slow zoom onto the highlighted line.
-- **ON-SCREEN TEXT:** "Agent memory today: a pile of text chunks"
-- **NARRATION (38 words):** "Your agent's memory is a pile of text.
-  This chunk says the project uses PostgreSQL. The decision changed
-  two months ago — but the chunk never died. Text memory goes stale,
-  loses the reasons, and can't say who wrote what."
+- **CLICKS (0:07–0:15):** Cut to the demo's signature card. Click
+  **Beat 1 · Kill the agent**. Atlas's card greys out, the graph
+  empties, the file card lights up as the only survivor.
+- **CLICKS (0:15–0:27):** Click **Beat 2 · A stranger opens the
+  file**. Beacon's fresh instance rebuilds the graph and answers the
+  episode-5 question; the proof path highlights.
+- **ON-SCREEN TEXT:** "Kill the agent. Keep the memory."
+- **NARRATION (64 words):** "Your agent's memory is a pile of text.
+  Text goes stale, loses the reasons, dies with the session. Watch:
+  Atlas is dead. Its engine, its context, everything in RAM — gone.
+  What survives is one file: eighty-six kilobytes. Now a stranger —
+  Beacon: different agent, different model, zero prior state. It
+  opens that file, and answers about sessions it never attended,
+  with the graph path as proof."
 
-## Segment 2 — The baseline, measured failing (0:16–0:36)
+## Segment 2 — The baseline, measured failing (0:27–0:42)
 
-- **SCREEN:** Switch to the browser demo tab. Scroll the graph into
-  view, then cut to the repo README scoreboard table (or
-  `benchmark/results.md`) with the Lantern row visible: 25/25 vs 8/25.
-- **CLICKS:** one slow scroll. Highlight (selection drag) the flat
-  column's **8/25**.
+- **SCREEN:** The repo README scoreboard (or `benchmark/results.md`)
+  with the Lantern row visible: 25/25 vs 8/25. Highlight (selection
+  drag) the flat column's **8/25**.
+- **CLICKS:** one slow scroll.
 - **ON-SCREEN TEXT:** "Same facts. BM25 text memory: 8/25"
-- **NARRATION (41 words):** "We measured it. Twenty-five questions
-  over a real project history — what was decided, why, what it
-  depended on, what replaced it. A BM25 text memory over the identical
-  facts gets eight right. It answers with the stale database, and it
-  returns a hallucinated discount as fact."
+- **NARRATION (35 words):** "We measured it. Twenty-five questions —
+  what was decided, why, what it depended on, what replaced it. BM25
+  text memory over the identical facts: eight right. The stale
+  database. A hallucinated discount, returned as fact."
 
-## Segment 3 — Ask the memory (0:36–0:50)
+## Segment 3 — Ask the memory (0:42–0:55)
 
 - **SCREEN:** Demo, "Ask the memory" panel.
 - **CLICKS:** Click **Q1 · What database does the project use now,
   and what did it replace?** Wait for the answer card: CockroachDB,
   the SUPERSEDES reason, and the **yellow proof path** in the graph.
 - **ON-SCREEN TEXT:** "Answers are traversals — the path is the proof"
-- **NARRATION (29 words):** "OneFileBrain stores the whole memory as a
-  graph in one Relate file. Ask what the database is now, and the
-  answer comes back as a path: CockroachDB, what it replaced, and why —
-  highlighted, inspectable, proven."
+- **NARRATION (30 words):** "Ask what the database is now, and the
+  answer is a traversal: CockroachDB, what it replaced, and why —
+  the path highlighted in the graph. Every answer carries its
+  evidence."
 
-## Segment 4 — The handover (0:50–1:12) — the centrepiece
+## Segment 4 — The poison, caught live (0:55–1:14)
 
-- **SCREEN:** Demo, handover panel.
-- **CLICKS:** Click **"Hand the file to a NEW agent"**. Let the log
-  lines roll (Atlas session ended → memory.rl, one file → new agent
-  Beacon opens the file). The fresh engine answers the episode-5
-  question; the proof path highlights.
-- **ON-SCREEN TEXT:** "New agent. Zero prior state. Same one file."
-- **NARRATION (42 words):** "Now the moment text can't do. Atlas
-  worked seven sessions and exited. This is Beacon — a different
-  agent, a brand-new engine instance, zero prior state. It opens the
-  same single file… and answers questions about sessions it never
-  attended, showing the exact graph path as proof."
+- **SCREEN:** Demo, signature card, Beat 3.
+- **CLICKS:** Click **Beat 3 · Inject a plausible lie — live**. The
+  60%-discount fact and the quote built on it enter the graph; the
+  derived CONTRADICTS flag against the 15% cap appears. Then click
+  **Retract it — show the damage report**: the correction lands, the
+  lie's window closes, its blast radius is named.
+- **ON-SCREEN TEXT:** "Injected live. Caught by structure, not by luck"
+- **NARRATION (45 words):** "Now poison it — live. A chat message
+  claims a sixty-percent discount, a quote drafted on top. The graph
+  catches it by structure — same conflict group, overlapping windows,
+  different values — flags it, and the damage report names what was
+  built on the lie."
 
-## Segment 5 — The poison catch (1:12–1:28)
+## Segment 5 — Time travel: the real world (1:14–1:30)
 
-- **SCREEN:** Demo, integrity check panel.
-- **CLICKS:** Click **"Run integrity check"**. The f31/f11 conflict
-  highlights; the correction f32 is shown.
-- **ON-SCREEN TEXT:** "Poisoned fact: caught by structure, not by luck"
-- **NARRATION (33 words):** "And the poisoned discount? The graph
-  caught it. Two facts, one conflict group, overlapping validity
-  windows, different values — flagged as a contradiction, then
-  retracted by a correction. The full trail is preserved; recall
-  returns the retraction, never the poison."
+- **SCREEN:** Signature card, Beat 4. The 817-node real-world store
+  loads; the scrubber panel appears.
+- **CLICKS:** Click **Beat 4 · Time travel**, then drag the slider
+  slowly from 2023-06 to 2026-01. Beliefs rewire (orange rings);
+  the marquee flips — Sunak → Starmer, Francis → Leo XIV — and the
+  counter lands on **120 changed**.
+- **ON-SCREEN TEXT:** "583 real facts. 120 beliefs changed — counted live"
+- **NARRATION (38 words):** "The second file is the real world: five
+  hundred eighty-three facts. Drag twenty twenty-three to twenty
+  twenty-six — prime ministers, popes, champions rewire, and the
+  counter lands on one hundred twenty beliefs changed, counted live
+  from validity windows."
 
-## Segment 6 — The numbers (1:28–1:46)
+## Segment 6 — The numbers (1:30–1:45)
 
 - **SCREEN:** `benchmark/results.md` totals tables, in order:
   Lantern 25/25 vs 8/25 → real-world 304/304 vs 90/304 → agent tasks
   7/7 vs 1/7. (Or the README scoreboard, same order.)
 - **CLICKS:** slow scroll; pause on each total row.
 - **ON-SCREEN TEXT:** "304/304 vs 90/304 on 583 real-world facts"
-- **NARRATION (43 words):** "On five hundred eighty-three
-  real-world facts — prime ministers, popes, CEOs, software
-  versions, champions — the graph scores three hundred four out of
-  three hundred four. The text memory: ninety, including zero out of
-  thirty-eight on 'what replaced what'. Every question set was
-  sealed by SHA-256 before its run."
+- **NARRATION (34 words):** "Three sealed evaluations. Lantern:
+  twenty-five of twenty-five, against eight. Real world: three
+  hundred four of three hundred four, against ninety. Agent tasks:
+  seven of seven, against one. All sealed by SHA-256 before their
+  runs."
 
-## Segment 7 — Why Relate / close (1:46–2:00)
+## Segment 7 — Why Relate / close (1:45–1:58)
 
 - **SCREEN:** Four quick cuts or one split screen: the Python API,
   the Relate CLI, the MCP config (mcp/README.md), and the browser
-  demo — all opening `memory.rl`. End on the demo graph, full frame.
+  demo — all opening `memory.rl`. End on the signature card's file
+  panel, full frame.
 - **CLICKS:** none (pre-arranged tabs).
 - **ON-SCREEN TEXT:** "OneFileBrain — one agent's memory. One file."
-- **NARRATION (36 words):** "This only works because Relate is an
-  embedded graph in a single file: the same memory opens in Python,
-  in the CLI, over MCP, and in this browser tab. OneFileBrain: one
-  agent's memory, one file, any agent can pick it up."
+- **NARRATION (30 words):** "Because Relate is an embedded graph,
+  the same memory opens in Python, the CLI, over MCP, in this tab.
+  OneFileBrain: one agent's memory. One file. Any agent can pick
+  it up."
 
 ---
 
 ## If a segment runs long
 
-Cut order: Segment 2's second sentence → Segment 6's last sentence →
-Segment 3's last clause. Never cut Segment 4 (the handover) or the
-numbers in Segment 6.
+Cut order: Segment 3's last sentence → Segment 2's last sentence →
+Segment 5's last clause. Never cut Segment 1's death/resurrection
+or the numbers in Segment 6.

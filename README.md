@@ -38,6 +38,45 @@ including those blocks, is kept in
 [`docs/cold-run-log.md`](docs/cold-run-log.md). Neither is
 presented as external adoption; no unaffiliated users are claimed.
 
+## The moment
+
+The browser demo opens with a signature sequence — **"Kill the
+agent. Keep the memory."** — four beats, every one executed live
+against the real Relate WASM engine at click time:
+
+1. **Death.** The working agent (Atlas) is shown mid-task, its
+   session state read from live queries — then its engine instance
+   is destroyed. The graph empties; the session is gone. The only
+   survivor is the file card: the shipped `memory.rl` itself,
+   fetched by the page so its size (**86,016 bytes**) and SHA-256
+   are measured from the actual bytes, not printed from a script.
+2. **Resurrection by a stranger.** A new agent (Beacon — a different
+   harness, a different model) starts from a fresh engine instance
+   with zero prior state, opens the one file, and answers questions
+   about sessions it never witnessed — including *"what did you
+   used to believe that turned out to be wrong?"*, each answer with
+   its SUPERSEDES proof path.
+3. **Poison, caught live.** One click inserts a plausible lie (a
+   60%-discount claim) plus a quote drafted on top of it into the
+   live graph. The same derivation rule the ingest runs — same
+   conflict group, overlapping validity windows, different values —
+   materializes the CONTRADICTS flag against the standing 15% cap
+   on screen. A correction then retracts the lie, and the damage
+   report names its blast radius: the quote that was built on it.
+   Nothing is deleted; the poison, the flag, the correction and its
+   reason all stay in the graph.
+4. **Time travel.** A slider over the real 817-node store, dragged
+   from 2023-06 to 2026-01: beliefs rewire as you move (prime
+   ministers, popes, champions, versions), with the changed-belief
+   counter computed at drag time from the validity windows —
+   landing on **120 changed** (189 → 225 beliefs, 36 gained, 0
+   lost), exactly the recorded Belief Diff in
+   [`docs/damage-report.md`](docs/damage-report.md).
+
+All four beats are covered by the demo's headless test suite
+(`demo/test_wasm.mjs`, sections 8–11), which replays the exact
+statements the page issues and asserts the live results.
+
 ## Why this shape — three connections
 
 - **Minimal, optimal context.** The point of a graph memory is not
@@ -398,11 +437,12 @@ episode. Zero conversion at every step.
 make demo    # then open http://localhost:8765
 ```
 
-Runs the real Relate WASM engine in your tab: explore the graph, ask
-the scripted questions (each answer shows its Cypher, its proof path
-highlighted in the graph, and its context size), press **"Hand the file
-to a NEW agent"** to watch a fresh engine instance pick the memory up,
-and run the integrity check that catches the poisoned fact. Details:
+Runs the real Relate WASM engine in your tab: the signature sequence
+("Kill the agent. Keep the memory." — see *The moment* above), the
+graph explorer, the scripted questions (each answer shows its Cypher,
+its proof path highlighted in the graph, and its context size), the
+**"Hand the file to a NEW agent"** handover, and the integrity check
+that catches the poisoned fact. Details:
 [`demo/README.md`](demo/README.md).
 
 ### MCP

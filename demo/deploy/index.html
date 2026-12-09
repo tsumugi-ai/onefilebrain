@@ -24,6 +24,70 @@
   </p>
 </header>
 
+<div class="sigwrap">
+<section class="card sig" id="sigCard">
+  <h2>&#9733; The signature sequence — <span class="sig-title">Kill the agent. Keep the memory.</span></h2>
+  <p class="sub">Four beats, one guided flow, about thirty seconds of clicking. Nothing here is staged:
+  the agent really dies (its engine instance is destroyed), the file below is the real shipped
+  <code>memory.rl</code> — measured live in your browser, byte size and SHA-256 read from the actual
+  bytes — the stranger really is a fresh engine with zero prior state, the poison is really inserted
+  and really caught by the same derivation rule that built this graph, and the time machine runs over
+  the real 817-node store. Beats 1–3 play in the Project Lantern store; beat 4 loads the real-world store.</p>
+
+  <div class="sig-stage">
+    <div class="persona" id="cardAtlas">
+      <div class="p-head"><span class="p-name" style="color:var(--c-agent)">Atlas</span><span class="pill alive" id="atlasPill">SESSION LIVE</span></div>
+      <div class="p-kind">agent-harness-A (planner-executor, model X) — the working agent. It ran episodes 1–7 of Project Lantern.</div>
+      <div class="p-state" id="atlasState">session state: loading…</div>
+    </div>
+    <div class="filecard" id="cardFile">
+      <div class="p-head"><span class="p-name">memory.rl</span><span class="pill file" id="filePill">THE FILE</span></div>
+      <div class="p-kind">One file. The agent's entire long-term memory — every fact, decision, reason and correction.</div>
+      <div class="p-state" id="fileState">measuring the actual file…</div>
+    </div>
+    <div class="persona dormant" id="cardBeacon">
+      <div class="p-head"><span class="p-name" style="color:var(--c-agent)">Beacon</span><span class="pill dormant" id="beaconPill">NEVER STARTED</span></div>
+      <div class="p-kind">agent-harness-B (tool-use loop, model Y) — <b>a different agent, a different model</b>. It has never seen this project, this page, or Atlas.</div>
+      <div class="p-state" id="beaconState">session state: none. It knows nothing.</div>
+    </div>
+  </div>
+
+  <div class="sig-steps">
+    <div class="sig-step">
+      <button class="sigbtn" id="sigKillBtn"><span class="q">Beat 1 · Kill the agent</span><span class="d">Destroy Atlas's engine instance and everything in its RAM. Only the file survives.</span></button>
+      <button class="sigbtn" id="sigWakeBtn" disabled><span class="q">Beat 2 · A stranger opens the file</span><span class="d">Beacon — fresh engine, zero prior state — picks up the one file and answers for sessions it never witnessed.</span></button>
+      <button class="sigbtn ghost" id="sigWrongBtn" disabled><span class="q">&#8627; Beacon: what did you used to believe that turned out to be wrong?</span><span class="d">Every dead belief, what replaced it, and the recorded reason — with proof paths.</span></button>
+    </div>
+    <div class="sig-step">
+      <button class="sigbtn" id="sigInjectBtn" disabled><span class="q">Beat 3 · Inject a plausible lie — live</span><span class="d">A chat message claims Acme approved a 60% discount. It goes straight into the live graph, with a quote drafted on top of it.</span></button>
+      <button class="sigbtn ghost" id="sigRetractBtn" disabled><span class="q">&#8627; Retract it — show the damage report</span><span class="d">A correction kills the lie; the damage report shows exactly what was built on it. Nothing is deleted.</span></button>
+      <button class="sigbtn" id="sigScrubBtn"><span class="q">Beat 4 · Time travel — the real world, 2023 &#8594; 2026</span><span class="d">Load the 817-node real-world store and drag the slider: prime ministers, popes, champions and versions rewire as you move.</span></button>
+    </div>
+  </div>
+
+  <div id="scrubPanel" style="display:none">
+    <div class="scrub-head">
+      <span class="scrub-date" id="scrubDate">2023-06-01</span>
+      <span class="scrub-counts">
+        <span>beliefs held: <b id="scrubHeld">–</b></span>
+        <span class="chg">changed: <b id="scrubChanged">0</b></span>
+        <span>gained: <b id="scrubGained">0</b></span>
+        <span>lost: <b id="scrubLost">0</b></span>
+      </span>
+    </div>
+    <input type="range" id="sigSlider" min="0" max="31" step="1" value="0" aria-label="Time travel slider, June 2023 to January 2026">
+    <div class="scrub-scale"><span>2023-06</span><span>2024</span><span>2025</span><span>2026-01</span></div>
+    <div id="scrubMarquee"></div>
+    <p class="sub" style="margin-top:8px">Every count is computed at drag time from the facts' validity windows in the live store —
+    the same computation as the recorded Belief Diff (2023-06-01 &#8594; 2026-01-01: 189 &#8594; 225 beliefs, <b>120 changed</b>, 36 gained, 0 lost).
+    Orange rings are beliefs that changed since 2023-06; dimmed facts are not believed at the slider's date.</p>
+  </div>
+
+  <div id="sigLog">Signature sequence log will appear here.</div>
+  <p style="margin:10px 0 0"><button class="storebtn" id="sigResetBtn">Reset the sequence — restore the shipped memory</button></p>
+</section>
+</div>
+
 <main>
   <section class="card" id="graphWrap">
     <h2 id="graphTitle">The memory graph — Project Lantern</h2>
