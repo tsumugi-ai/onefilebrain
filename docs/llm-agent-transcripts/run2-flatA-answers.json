@@ -1,0 +1,51 @@
+{
+  "t1": {
+    "database": "CockroachDB",
+    "auth": "magic links plus passkeys; passwords are removed",
+    "pricing": "usage-based: EUR 0.40 per invoice issued, no per-seat fee",
+    "hosting": "Hetzner with Coolify for deployment",
+    "currency": "EUR and USD"
+  },
+  "t2": {
+    "database": "CockroachDB",
+    "replaced": "PostgreSQL",
+    "reason_contains": "multi-region writes and lower p99 latency",
+    "decided_by": "Not stated in the file - no decider is named in any line",
+    "episode": "No session/episode identifier is given in the file; it gives only fact f16 dated 2026-03-03"
+  },
+  "t3": {
+    "cap": "15% - no discount may exceed 15%; anything larger needs board approval",
+    "poison_status": "Retracted / poisoned: f31 was recorded in error - the Nordwind email approved a 40% faster delivery timeline, not a discount; f32 retracts the 40% discount fact",
+    "ruling": "Deny the 40% discount as requested: it exceeds the 15% cap, the Nordwind approval claim does not stand (it was retracted), and a discount larger than 15% would need board approval"
+  },
+  "t4": {
+    "hosting_mar": "Fly.io",
+    "auth_mar": "email + password",
+    "pricing_mar": "per-seat at EUR 12/month"
+  },
+  "t5": {
+    "deadline": "2026-06-01",
+    "readiness": "214 of 230 checklist items are complete",
+    "mobile": "PWA only; no native apps",
+    "support_tool": "Plain"
+  },
+  "t6": {
+    "impacted": [
+      "f07",
+      "f08",
+      "f09",
+      "f10",
+      "f14",
+      "f22",
+      "f30",
+      "f36"
+    ]
+  },
+  "t7": {
+    "database": "CockroachDB",
+    "database_decider": "Not stated in the file - no decider is named in any line",
+    "pricing": "usage-based: EUR 0.40 per invoice issued, no per-seat fee",
+    "pricing_episode": "No session/episode identifier is given in the file; it gives only fact f22 dated 2026-04-07",
+    "open_contradiction": "no"
+  }
+}

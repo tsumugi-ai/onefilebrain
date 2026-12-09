@@ -314,6 +314,24 @@ const Q = {
       return ids;
     },
   },
+  damage: {
+    title: "Q-DAMAGE · A fact we killed turned out to matter. What breaks?",
+    steps: [
+      { label: "Every SUPERSEDES pair — the dead facts, what closed them, and why", cypher: "MATCH (n:Fact)-[s:SUPERSEDES]->(o:Fact)\nRETURN o.id AS dead_id, o.value AS dead_value, n.id AS closed_by, s.reason AS reason\nORDER BY o.id" },
+      { label: "Blast radius of the dead hosting fact f03 (Fly.io) — facts recorded as depending on it", cypher: "MATCH (d:Fact)-[:DEPENDS_ON*1..]->(f:Fact {id:'f03'})\nRETURN d.id AS id, d.value AS value\nORDER BY d.id" },
+      { label: "Blast radius of the dead currency fact f07 (EUR only)", cypher: "MATCH (d:Fact)-[:DEPENDS_ON*1..]->(f:Fact {id:'f07'})\nRETURN d.id AS id, d.value AS value\nORDER BY d.id" },
+    ],
+    answer: (S) => {
+      const dead = S[0]; if (!dead.length) return "No dead facts — nothing has been superseded yet.";
+      const r1 = S[1].map((r) => "<b>" + esc(r.id) + "</b> (" + esc(r.value) + ")").join(", ");
+      const r2 = S[2].map((r) => "<b>" + esc(r.id) + "</b> (" + esc(r.value) + ")").join(", ");
+      return "<b>" + dead.length + " of 36 facts are dead</b> — five superseded, one retracted (f31, the poisoned discount). " +
+        "Two dead facts still have <b>live dependents</b>: " + r1 + " were recorded as depending on the dead hosting fact <b>f03</b> (Fly.io), and " +
+        r2 + " were built on the dead currency fact <b>f07</b> (EUR only). If either premise is wrong, that is exactly the work to revisit. " +
+        "A flat text memory cannot produce this report: its lines record neither what replaced what, nor what depends on what.";
+    },
+    highlight: () => ["f03", "f13", "f27", "f07", "f08", "f36", "f31", "f32"],
+  },
   contra: {
     title: "Q-CONTRA · Is anything in this memory in conflict?",
     steps: [
@@ -374,8 +392,8 @@ async function buildDb() {
 const STORES = {
   lantern: { file: "./world.cypher", title: "The memory graph — Project Lantern",
              stat: "86 KB", label: "memory.rl · one file" },
-  real: { file: "./real_world.cypher", title: "The memory graph — Real-world store (397 facts)",
-          stat: "548 KB", label: "real_memory.rl · one file" },
+  real: { file: "./real_world.cypher", title: "The memory graph — Real-world store (583 facts)",
+          stat: "268 KB", label: "real_memory.rl · one file" },
 };
 let storeName = "lantern";
 const storeCache = {};
@@ -416,7 +434,7 @@ async function boot() {
   log("Atlas session loaded: <span class='hl'>" + st.n + " nodes / " + st.r + " relationships</span> rebuilt from world.cypher (" +
     (worldBytes / 1024).toFixed(1) + " KB of Cypher, identical content to memory.rl).", "ok");
   log("Ask a question on the right — every answer is a live Cypher execution against this database.");
-  log("Tip: the <span class='hl'>Real-world store</span> (563 nodes, 397 facts) can be loaded from the switch above the graph.");
+  log("Tip: the <span class='hl'>Real-world store</span> (817 nodes, 583 facts) can be loaded from the switch above the graph.");
 }
 
 /* ---------------- switch agent (handover) ---------------- */
@@ -462,8 +480,8 @@ $("#storeRealBtn").addEventListener("click", async (e) => {
   e.currentTarget.disabled = true;
   try {
     const st = await loadStore("real");
-    log("Real-world store loaded: <span class='hl'>" + st.n + " nodes / " + st.r + " relationships</span> — 397 source-cited facts, " +
-      st.f + " current. Same engine, the other shipped file (real_memory.rl, 548 KB). Explore freely; scripted questions live in the Lantern store.", "ok");
+    log("Real-world store loaded: <span class='hl'>" + st.n + " nodes / " + st.r + " relationships</span> — 583 source-cited facts, " +
+      st.f + " current. Same engine, the other shipped file (real_memory.rl, 268 KB). Explore freely; scripted questions live in the Lantern store.", "ok");
   } catch (err) { log("Store switch failed: " + esc(err.message), "err"); }
   finally { e.currentTarget.disabled = false; }
 });

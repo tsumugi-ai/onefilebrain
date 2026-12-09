@@ -19,8 +19,8 @@ the hybrid still answered correctly.
 | suite | questions | graph API | **hybrid** | retrieval-only | flat BM25 | rescues |
 |---|---|---|---|---|---|---|
 | Lantern | 11 | 11/11 | **11/11** | 3/11 | 3/11 | 4 |
-| Real-world | 91 | 91/91 | **91/91** | 44/91 | 23/91 | 47 |
-| **both** | 102 | 102/102 | **102/102** | 47/102 | 26/102 | 51 |
+| Real-world | 158 | 158/158 | **158/158** | 61/158 | 41/158 | 91 |
+| **both** | 169 | 169/169 | **169/169** | 64/169 | 44/169 | 95 |
 
 ## Per-category breakdown
 
@@ -28,7 +28,7 @@ the hybrid still answered correctly.
 |---|---|---|---|---|---|
 | Lantern | current | 7 | 7/7 | 3/7 | 2/7 |
 | Lantern | provenance | 4 | 4/4 | 0/4 | 1/4 |
-| Real-world | current | 91 | 91/91 | 44/91 | 23/91 |
+| Real-world | current | 158 | 158/158 | 61/158 | 41/158 |
 
 ## Slot-ranking revision (2026-12-09, disclosed)
 

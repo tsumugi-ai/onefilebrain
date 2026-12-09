@@ -1,139 +1,139 @@
 # Benchmark results — real-world suite (public-record facts)
 
-Question set SHA-256: `55c5e1fb8b4881061981a12d815785cb7f1c402ea1175e379c34f97e8b6f77d1`
+Question set SHA-256: `a919ac03caef083eb1d9cad374ef67af6afe6567071dd6e44a28b548f36d68d4`
 
-Conditions: **graph** = OneFileBrain recall over the Relate store built from src/onefilebrain/realworld.py + realworld_ext.py + realworld_ext2.py (397 real facts, 158 chains; every fact carries a source note naming where a judge can verify it); **flat** = BM25 top-5 over the same facts as text lines (statement + source note + recording session). A question is correct only if every expected field matches. Context tokens are estimated as ceil(chars/4) for both conditions.
+Conditions: **graph** = OneFileBrain recall over the Relate store built from src/onefilebrain/realworld.py + realworld_ext.py + realworld_ext2.py + realworld_ext3.py (583 real facts, 225 chains; every fact carries a source note naming where a judge can verify it); **flat** = BM25 top-5 over the same facts as text lines (statement + source note + recording session). A question is correct only if every expected field matches. Context tokens are estimated as ceil(chars/4) for both conditions.
 
 ## Totals
 
 | condition | correct | context tokens (total) | avg tokens / question |
 |---|---|---|---|
-| graph (Relate) | 177/177 | 9553 | 54.0 |
-| flat (BM25 top-5) | 45/177 | 38500 | 217.5 |
+| graph (Relate) | 304/304 | 15989 | 52.6 |
+| flat (BM25 top-5) | 90/304 | 65942 | 216.9 |
 
 ## By category
 
 | category | n | graph | flat |
 |---|---|---|---|
-| current | 91 | 91 | 23 |
-| as-of | 30 | 30 | 10 |
-| supersession | 24 | 24 | 0 |
-| provenance | 20 | 20 | 12 |
-| dependency | 8 | 8 | 0 |
-| impact | 4 | 4 | 0 |
+| current | 158 | 158 | 41 |
+| as-of | 46 | 46 | 22 |
+| supersession | 38 | 38 | 0 |
+| provenance | 28 | 28 | 20 |
+| dependency | 24 | 24 | 7 |
+| impact | 10 | 10 | 0 |
 
 ## Per question
 
 | id | category | graph | flat | graph tokens | flat tokens |
 |---|---|---|---|---|---|
-| rq01 | current | OK | MISS | 55 | 235 |
-| rq02 | current | OK | OK | 67 | 246 |
-| rq03 | current | OK | MISS | 58 | 232 |
+| rq01 | current | OK | MISS | 55 | 224 |
+| rq02 | current | OK | OK | 67 | 249 |
+| rq03 | current | OK | MISS | 58 | 217 |
 | rq04 | current | OK | OK | 52 | 223 |
 | rq05 | current | OK | OK | 53 | 237 |
 | rq06 | current | OK | MISS | 51 | 215 |
-| rq07 | current | OK | MISS | 52 | 216 |
+| rq07 | current | OK | MISS | 52 | 209 |
 | rq08 | current | OK | MISS | 62 | 236 |
 | rq09 | current | OK | MISS | 64 | 235 |
 | rq10 | current | OK | MISS | 50 | 215 |
 | rq11 | current | OK | MISS | 47 | 186 |
-| rq12 | current | OK | MISS | 52 | 194 |
-| rq13 | current | OK | MISS | 63 | 205 |
+| rq12 | current | OK | MISS | 52 | 182 |
+| rq13 | current | OK | MISS | 63 | 204 |
 | rq14 | current | OK | MISS | 58 | 204 |
 | rq15 | current | OK | MISS | 54 | 218 |
 | rq16 | current | OK | MISS | 59 | 208 |
-| rq17 | as-of | OK | MISS | 57 | 209 |
-| rq18 | as-of | OK | MISS | 56 | 241 |
+| rq17 | as-of | OK | MISS | 57 | 200 |
+| rq18 | as-of | OK | MISS | 56 | 246 |
 | rq19 | as-of | OK | OK | 59 | 227 |
 | rq20 | as-of | OK | MISS | 56 | 229 |
-| rq21 | as-of | OK | MISS | 54 | 212 |
-| rq22 | as-of | OK | MISS | 52 | 206 |
+| rq21 | as-of | OK | MISS | 54 | 210 |
+| rq22 | as-of | OK | MISS | 52 | 210 |
 | rq23 | as-of | OK | MISS | 49 | 173 |
 | rq24 | as-of | OK | MISS | 58 | 204 |
-| rq25 | as-of | OK | MISS | 57 | 219 |
+| rq25 | as-of | OK | MISS | 57 | 220 |
 | rq26 | as-of | OK | MISS | 58 | 202 |
 | rq27 | as-of | OK | MISS | 59 | 205 |
 | rq28 | as-of | OK | MISS | 60 | 228 |
-| rq29 | supersession | OK | MISS | 87 | 245 |
-| rq30 | supersession | OK | MISS | 111 | 259 |
-| rq31 | supersession | OK | MISS | 95 | 246 |
-| rq32 | supersession | OK | MISS | 91 | 246 |
+| rq29 | supersession | OK | MISS | 87 | 238 |
+| rq30 | supersession | OK | MISS | 111 | 264 |
+| rq31 | supersession | OK | MISS | 95 | 226 |
+| rq32 | supersession | OK | MISS | 91 | 255 |
 | rq33 | supersession | OK | MISS | 85 | 224 |
 | rq34 | supersession | OK | MISS | 82 | 186 |
 | rq35 | supersession | OK | MISS | 95 | 205 |
 | rq36 | supersession | OK | MISS | 95 | 219 |
 | rq37 | supersession | OK | MISS | 76 | 225 |
 | rq38 | supersession | OK | MISS | 104 | 235 |
-| rq39 | provenance | OK | MISS | 20 | 235 |
-| rq40 | provenance | OK | OK | 27 | 245 |
+| rq39 | provenance | OK | MISS | 20 | 226 |
+| rq40 | provenance | OK | OK | 27 | 240 |
 | rq41 | provenance | OK | MISS | 18 | 208 |
 | rq42 | provenance | OK | OK | 19 | 204 |
-| rq43 | provenance | OK | OK | 25 | 232 |
-| rq44 | provenance | OK | OK | 23 | 210 |
+| rq43 | provenance | OK | OK | 25 | 212 |
+| rq44 | provenance | OK | OK | 23 | 208 |
 | rq45 | provenance | OK | OK | 26 | 228 |
 | rq46 | provenance | OK | OK | 19 | 187 |
 | rq47 | current | OK | OK | 53 | 227 |
-| rq48 | current | OK | MISS | 54 | 242 |
-| rq49 | current | OK | MISS | 57 | 244 |
-| rq50 | current | OK | OK | 54 | 240 |
+| rq48 | current | OK | MISS | 54 | 233 |
+| rq49 | current | OK | MISS | 57 | 237 |
+| rq50 | current | OK | OK | 54 | 249 |
 | rq51 | current | OK | MISS | 60 | 240 |
 | rq52 | current | OK | MISS | 54 | 244 |
-| rq53 | current | OK | MISS | 55 | 238 |
-| rq54 | current | OK | OK | 56 | 261 |
-| rq55 | current | OK | MISS | 57 | 241 |
+| rq53 | current | OK | MISS | 55 | 231 |
+| rq54 | current | OK | OK | 56 | 249 |
+| rq55 | current | OK | MISS | 57 | 234 |
 | rq56 | current | OK | OK | 64 | 250 |
-| rq57 | current | OK | OK | 59 | 227 |
-| rq58 | current | OK | OK | 67 | 247 |
-| rq59 | current | OK | OK | 66 | 247 |
+| rq57 | current | OK | OK | 59 | 223 |
+| rq58 | current | OK | OK | 67 | 223 |
+| rq59 | current | OK | OK | 66 | 237 |
 | rq60 | current | OK | OK | 55 | 231 |
-| rq61 | current | OK | OK | 53 | 232 |
+| rq61 | current | OK | OK | 53 | 234 |
 | rq62 | current | OK | MISS | 52 | 232 |
-| rq63 | current | OK | OK | 55 | 227 |
-| rq64 | current | OK | MISS | 60 | 243 |
+| rq63 | current | OK | OK | 55 | 223 |
+| rq64 | current | OK | MISS | 60 | 231 |
 | rq65 | current | OK | OK | 58 | 240 |
 | rq66 | current | OK | MISS | 55 | 242 |
-| rq67 | current | OK | MISS | 59 | 242 |
+| rq67 | current | OK | MISS | 59 | 231 |
 | rq68 | current | OK | OK | 55 | 241 |
 | rq69 | current | OK | MISS | 58 | 235 |
 | rq70 | current | OK | MISS | 54 | 235 |
 | rq71 | current | OK | MISS | 50 | 226 |
 | rq72 | current | OK | MISS | 48 | 209 |
-| rq73 | current | OK | OK | 54 | 219 |
+| rq73 | current | OK | OK | 54 | 223 |
 | rq74 | current | OK | MISS | 47 | 207 |
 | rq75 | current | OK | MISS | 49 | 220 |
 | rq76 | current | OK | MISS | 48 | 207 |
 | rq77 | current | OK | MISS | 52 | 207 |
-| rq78 | current | OK | OK | 49 | 205 |
-| rq79 | current | OK | MISS | 49 | 181 |
+| rq78 | current | OK | OK | 49 | 209 |
+| rq79 | current | OK | MISS | 49 | 172 |
 | rq80 | current | OK | MISS | 47 | 172 |
-| rq81 | current | OK | MISS | 49 | 216 |
+| rq81 | current | OK | MISS | 49 | 208 |
 | rq82 | current | OK | MISS | 50 | 215 |
 | rq83 | current | OK | MISS | 55 | 211 |
-| rq84 | current | OK | MISS | 56 | 240 |
+| rq84 | current | OK | MISS | 56 | 236 |
 | rq85 | current | OK | MISS | 53 | 217 |
 | rq86 | current | OK | MISS | 63 | 240 |
-| rq87 | current | OK | MISS | 56 | 222 |
+| rq87 | current | OK | MISS | 56 | 217 |
 | rq88 | current | OK | MISS | 51 | 215 |
-| rq89 | current | OK | MISS | 52 | 194 |
+| rq89 | current | OK | MISS | 52 | 190 |
 | rq90 | current | OK | OK | 54 | 232 |
 | rq91 | current | OK | MISS | 52 | 213 |
 | rq92 | current | OK | MISS | 49 | 188 |
-| rq93 | current | OK | MISS | 49 | 208 |
-| rq94 | current | OK | MISS | 50 | 197 |
-| rq95 | current | OK | MISS | 48 | 189 |
-| rq96 | current | OK | MISS | 57 | 195 |
+| rq93 | current | OK | MISS | 49 | 198 |
+| rq94 | current | OK | MISS | 50 | 193 |
+| rq95 | current | OK | MISS | 48 | 186 |
+| rq96 | current | OK | MISS | 57 | 198 |
 | rq97 | current | OK | OK | 58 | 193 |
-| rq98 | current | OK | MISS | 57 | 199 |
+| rq98 | current | OK | MISS | 57 | 202 |
 | rq99 | current | OK | OK | 53 | 208 |
-| rq100 | current | OK | MISS | 50 | 191 |
-| rq101 | current | OK | OK | 55 | 199 |
-| rq102 | current | OK | MISS | 46 | 224 |
+| rq100 | current | OK | MISS | 50 | 206 |
+| rq101 | current | OK | OK | 55 | 200 |
+| rq102 | current | OK | MISS | 46 | 212 |
 | rq103 | current | OK | OK | 53 | 196 |
 | rq104 | current | OK | MISS | 52 | 198 |
 | rq105 | current | OK | MISS | 52 | 199 |
 | rq106 | current | OK | MISS | 52 | 231 |
 | rq107 | current | OK | MISS | 53 | 198 |
-| rq108 | current | OK | MISS | 50 | 208 |
+| rq108 | current | OK | MISS | 50 | 188 |
 | rq109 | current | OK | OK | 55 | 200 |
 | rq110 | current | OK | MISS | 62 | 215 |
 | rq111 | current | OK | MISS | 73 | 236 |
@@ -147,33 +147,33 @@ Conditions: **graph** = OneFileBrain recall over the Relate store built from src
 | rq119 | current | OK | MISS | 48 | 191 |
 | rq120 | current | OK | MISS | 58 | 215 |
 | rq121 | current | OK | MISS | 59 | 209 |
-| rq122 | as-of | OK | OK | 57 | 229 |
+| rq122 | as-of | OK | OK | 57 | 230 |
 | rq123 | as-of | OK | OK | 54 | 232 |
-| rq124 | as-of | OK | OK | 55 | 241 |
-| rq125 | as-of | OK | MISS | 60 | 248 |
-| rq126 | as-of | OK | OK | 60 | 230 |
-| rq127 | as-of | OK | MISS | 63 | 228 |
-| rq128 | as-of | OK | OK | 60 | 223 |
+| rq124 | as-of | OK | OK | 55 | 242 |
+| rq125 | as-of | OK | MISS | 60 | 249 |
+| rq126 | as-of | OK | OK | 60 | 217 |
+| rq127 | as-of | OK | MISS | 63 | 231 |
+| rq128 | as-of | OK | OK | 60 | 208 |
 | rq129 | as-of | OK | OK | 56 | 209 |
 | rq130 | as-of | OK | OK | 52 | 200 |
-| rq131 | as-of | OK | MISS | 51 | 183 |
+| rq131 | as-of | OK | MISS | 51 | 172 |
 | rq132 | as-of | OK | OK | 56 | 211 |
 | rq133 | as-of | OK | MISS | 58 | 231 |
 | rq134 | as-of | OK | MISS | 53 | 185 |
-| rq135 | as-of | OK | MISS | 50 | 189 |
-| rq136 | as-of | OK | MISS | 49 | 180 |
+| rq135 | as-of | OK | MISS | 50 | 193 |
+| rq136 | as-of | OK | MISS | 49 | 184 |
 | rq137 | as-of | OK | OK | 60 | 200 |
 | rq138 | as-of | OK | MISS | 53 | 199 |
 | rq139 | as-of | OK | MISS | 60 | 214 |
-| rq140 | supersession | OK | MISS | 93 | 235 |
-| rq141 | supersession | OK | MISS | 92 | 239 |
-| rq142 | supersession | OK | MISS | 98 | 257 |
-| rq143 | supersession | OK | MISS | 97 | 245 |
-| rq144 | supersession | OK | MISS | 89 | 235 |
-| rq145 | supersession | OK | MISS | 93 | 256 |
+| rq140 | supersession | OK | MISS | 93 | 250 |
+| rq141 | supersession | OK | MISS | 92 | 255 |
+| rq142 | supersession | OK | MISS | 98 | 259 |
+| rq143 | supersession | OK | MISS | 97 | 240 |
+| rq144 | supersession | OK | MISS | 89 | 225 |
+| rq145 | supersession | OK | MISS | 93 | 248 |
 | rq146 | supersession | OK | MISS | 88 | 209 |
 | rq147 | supersession | OK | MISS | 90 | 207 |
-| rq148 | supersession | OK | MISS | 90 | 213 |
+| rq148 | supersession | OK | MISS | 90 | 216 |
 | rq149 | supersession | OK | MISS | 93 | 209 |
 | rq150 | supersession | OK | MISS | 86 | 211 |
 | rq151 | supersession | OK | MISS | 87 | 236 |
@@ -187,15 +187,15 @@ Conditions: **graph** = OneFileBrain recall over the Relate store built from src
 | rq159 | provenance | OK | OK | 23 | 243 |
 | rq160 | provenance | OK | MISS | 20 | 195 |
 | rq161 | provenance | OK | MISS | 21 | 202 |
-| rq162 | provenance | OK | MISS | 19 | 197 |
+| rq162 | provenance | OK | MISS | 19 | 193 |
 | rq163 | provenance | OK | MISS | 24 | 199 |
-| rq164 | provenance | OK | MISS | 23 | 192 |
+| rq164 | provenance | OK | MISS | 23 | 188 |
 | rq165 | provenance | OK | MISS | 17 | 172 |
 | rq166 | dependency | OK | MISS | 16 | 214 |
 | rq167 | dependency | OK | MISS | 16 | 208 |
 | rq168 | dependency | OK | MISS | 15 | 211 |
 | rq169 | dependency | OK | MISS | 15 | 211 |
-| rq170 | dependency | OK | MISS | 15 | 181 |
+| rq170 | dependency | OK | MISS | 15 | 186 |
 | rq171 | dependency | OK | MISS | 15 | 186 |
 | rq172 | dependency | OK | MISS | 19 | 204 |
 | rq173 | dependency | OK | MISS | 19 | 206 |
@@ -203,6 +203,133 @@ Conditions: **graph** = OneFileBrain recall over the Relate store built from src
 | rq175 | impact | OK | MISS | 29 | 231 |
 | rq176 | impact | OK | MISS | 18 | 172 |
 | rq177 | impact | OK | MISS | 17 | 177 |
+| rq178 | current | OK | MISS | 52 | 232 |
+| rq179 | current | OK | OK | 52 | 238 |
+| rq180 | current | OK | MISS | 50 | 218 |
+| rq181 | current | OK | MISS | 59 | 251 |
+| rq182 | current | OK | MISS | 51 | 240 |
+| rq183 | current | OK | OK | 50 | 219 |
+| rq184 | current | OK | OK | 59 | 236 |
+| rq185 | current | OK | MISS | 62 | 243 |
+| rq186 | current | OK | MISS | 56 | 232 |
+| rq187 | current | OK | MISS | 56 | 238 |
+| rq188 | current | OK | MISS | 57 | 231 |
+| rq189 | current | OK | MISS | 51 | 227 |
+| rq190 | current | OK | OK | 55 | 226 |
+| rq191 | current | OK | MISS | 56 | 235 |
+| rq192 | current | OK | MISS | 52 | 234 |
+| rq193 | current | OK | MISS | 52 | 238 |
+| rq194 | current | OK | MISS | 58 | 244 |
+| rq195 | current | OK | OK | 52 | 240 |
+| rq196 | current | OK | OK | 64 | 247 |
+| rq197 | current | OK | MISS | 62 | 241 |
+| rq198 | current | OK | MISS | 59 | 235 |
+| rq199 | current | OK | OK | 56 | 234 |
+| rq200 | current | OK | OK | 55 | 231 |
+| rq201 | current | OK | MISS | 55 | 228 |
+| rq202 | current | OK | MISS | 53 | 226 |
+| rq203 | current | OK | MISS | 58 | 244 |
+| rq204 | current | OK | MISS | 54 | 228 |
+| rq205 | current | OK | OK | 56 | 240 |
+| rq206 | current | OK | OK | 52 | 208 |
+| rq207 | current | OK | MISS | 53 | 207 |
+| rq208 | current | OK | MISS | 50 | 206 |
+| rq209 | current | OK | MISS | 47 | 201 |
+| rq210 | current | OK | MISS | 50 | 213 |
+| rq211 | current | OK | MISS | 49 | 207 |
+| rq212 | current | OK | MISS | 53 | 217 |
+| rq213 | current | OK | MISS | 54 | 205 |
+| rq214 | current | OK | MISS | 46 | 205 |
+| rq215 | current | OK | MISS | 51 | 209 |
+| rq216 | current | OK | OK | 59 | 228 |
+| rq217 | current | OK | OK | 51 | 224 |
+| rq218 | current | OK | MISS | 49 | 214 |
+| rq219 | current | OK | OK | 47 | 196 |
+| rq220 | current | OK | OK | 50 | 223 |
+| rq221 | current | OK | OK | 49 | 210 |
+| rq222 | current | OK | OK | 58 | 222 |
+| rq223 | current | OK | MISS | 50 | 210 |
+| rq224 | current | OK | MISS | 48 | 208 |
+| rq225 | current | OK | MISS | 54 | 207 |
+| rq226 | current | OK | MISS | 52 | 209 |
+| rq227 | current | OK | MISS | 53 | 191 |
+| rq228 | current | OK | MISS | 57 | 214 |
+| rq229 | current | OK | MISS | 53 | 207 |
+| rq230 | current | OK | MISS | 53 | 199 |
+| rq231 | current | OK | MISS | 49 | 178 |
+| rq232 | current | OK | MISS | 54 | 229 |
+| rq233 | current | OK | MISS | 50 | 190 |
+| rq234 | current | OK | MISS | 54 | 219 |
+| rq235 | current | OK | MISS | 57 | 213 |
+| rq236 | current | OK | OK | 58 | 242 |
+| rq237 | current | OK | MISS | 59 | 222 |
+| rq238 | current | OK | MISS | 62 | 249 |
+| rq239 | current | OK | OK | 59 | 212 |
+| rq240 | current | OK | MISS | 54 | 246 |
+| rq241 | current | OK | MISS | 54 | 196 |
+| rq242 | current | OK | MISS | 58 | 193 |
+| rq243 | current | OK | MISS | 49 | 195 |
+| rq244 | current | OK | MISS | 55 | 212 |
+| rq245 | as-of | OK | MISS | 54 | 218 |
+| rq246 | as-of | OK | MISS | 55 | 216 |
+| rq247 | as-of | OK | OK | 57 | 234 |
+| rq248 | as-of | OK | OK | 60 | 238 |
+| rq249 | as-of | OK | OK | 58 | 228 |
+| rq250 | as-of | OK | OK | 60 | 238 |
+| rq251 | as-of | OK | OK | 55 | 213 |
+| rq252 | as-of | OK | OK | 59 | 233 |
+| rq253 | as-of | OK | OK | 62 | 240 |
+| rq254 | as-of | OK | MISS | 62 | 247 |
+| rq255 | as-of | OK | OK | 56 | 223 |
+| rq256 | as-of | OK | MISS | 55 | 220 |
+| rq257 | as-of | OK | OK | 53 | 208 |
+| rq258 | as-of | OK | OK | 51 | 197 |
+| rq259 | as-of | OK | OK | 49 | 197 |
+| rq260 | as-of | OK | OK | 56 | 207 |
+| rq261 | supersession | OK | MISS | 93 | 230 |
+| rq262 | supersession | OK | MISS | 94 | 224 |
+| rq263 | supersession | OK | MISS | 98 | 245 |
+| rq264 | supersession | OK | MISS | 100 | 246 |
+| rq265 | supersession | OK | MISS | 97 | 262 |
+| rq266 | supersession | OK | MISS | 81 | 240 |
+| rq267 | supersession | OK | MISS | 101 | 213 |
+| rq268 | supersession | OK | MISS | 95 | 207 |
+| rq269 | supersession | OK | MISS | 105 | 206 |
+| rq270 | supersession | OK | MISS | 88 | 207 |
+| rq271 | supersession | OK | MISS | 117 | 228 |
+| rq272 | supersession | OK | MISS | 94 | 223 |
+| rq273 | supersession | OK | MISS | 89 | 207 |
+| rq274 | supersession | OK | MISS | 81 | 191 |
+| rq275 | provenance | OK | OK | 22 | 200 |
+| rq276 | provenance | OK | OK | 25 | 210 |
+| rq277 | provenance | OK | OK | 25 | 248 |
+| rq278 | provenance | OK | OK | 20 | 194 |
+| rq279 | provenance | OK | OK | 21 | 208 |
+| rq280 | provenance | OK | OK | 20 | 207 |
+| rq281 | provenance | OK | OK | 20 | 209 |
+| rq282 | provenance | OK | OK | 26 | 242 |
+| rq283 | dependency | OK | OK | 15 | 206 |
+| rq284 | dependency | OK | OK | 15 | 206 |
+| rq285 | dependency | OK | OK | 15 | 205 |
+| rq286 | dependency | OK | OK | 15 | 206 |
+| rq287 | dependency | OK | OK | 15 | 205 |
+| rq288 | dependency | OK | OK | 15 | 208 |
+| rq289 | dependency | OK | OK | 15 | 207 |
+| rq290 | dependency | OK | MISS | 16 | 204 |
+| rq291 | dependency | OK | MISS | 16 | 204 |
+| rq292 | dependency | OK | MISS | 16 | 209 |
+| rq293 | dependency | OK | MISS | 18 | 191 |
+| rq294 | dependency | OK | MISS | 19 | 191 |
+| rq295 | dependency | OK | MISS | 16 | 214 |
+| rq296 | dependency | OK | MISS | 16 | 214 |
+| rq297 | dependency | OK | MISS | 15 | 194 |
+| rq298 | dependency | OK | MISS | 15 | 194 |
+| rq299 | impact | OK | MISS | 28 | 207 |
+| rq300 | impact | OK | MISS | 28 | 208 |
+| rq301 | impact | OK | MISS | 27 | 189 |
+| rq302 | impact | OK | MISS | 31 | 207 |
+| rq303 | impact | OK | MISS | 27 | 180 |
+| rq304 | impact | OK | MISS | 17 | 230 |
 
 ## Graph misses (honest log)
 
@@ -210,85 +337,85 @@ None.
 
 ## Flat-baseline misses
 
-- rq01 (current): Who is the Prime Minister of the United Kingdom now? -> got {'value': 'Liz Truss'} from lines ['r01', 'r02', 'r03', 'r06', 'r137']
-- rq03 (current): Who is the President of the United States now? -> got {'value': 'Joe Biden'} from lines ['r07', 'r08', 'r326', 'r325', 'r247']
-- rq06 (current): Who is the CEO of Microsoft now? -> got {'value': 'Steve Ballmer'} from lines ['r15', 'r16', 'r138', 'r165', 'r155']
-- rq07 (current): What is the latest feature release of Python? -> got {'value': 'Python 3.11'} from lines ['r25', 'r26', 'r27', 'r28', 'r202']
+- rq01 (current): Who is the Prime Minister of the United Kingdom now? -> got {'value': 'Liz Truss'} from lines ['r01', 'r02', 'r03', 'r447', 'r448']
+- rq03 (current): Who is the President of the United States now? -> got {'value': 'Joe Biden'} from lines ['r07', 'r08', 'r247', 'r248', 'r253']
+- rq06 (current): Who is the CEO of Microsoft now? -> got {'value': 'Steve Ballmer'} from lines ['r15', 'r16', 'r138', 'r155', 'r165']
+- rq07 (current): What is the latest feature release of Python? -> got {'value': 'Python 3.11'} from lines ['r25', 'r26', 'r27', 'r28', 'r547']
 - rq08 (current): What is the current LTS line of Node.js? -> got {'value': 'Node.js 18 LTS (Hydrogen)'} from lines ['r29', 'r30', 'r31', 'r32', 'r33']
 - rq09 (current): What is the current LTS release of Ubuntu? -> got {'value': 'Ubuntu 20.04 LTS (Focal Fossa)'} from lines ['r33', 'r34', 'r35', 'r212', 'r29']
 - rq10 (current): What is the latest version of Android? -> got {'value': 'Android 13'} from lines ['r36', 'r37', 'r38', 'r39', 'r326']
 - rq11 (current): What is the latest version of iOS? -> got {'value': 'iOS 16'} from lines ['r40', 'r41', 'r42', 'r43', 'r326']
-- rq12 (current): What is Apple's current flagship iPhone? -> got {'value': 'iPhone 14 Pro'} from lines ['r44', 'r45', 'r46', 'r47', 'r212']
-- rq13 (current): Which team is the reigning NBA champion? -> got {'value': 'Denver Nuggets'} from lines ['r50', 'r51', 'r52', 'r184', 'r185']
+- rq12 (current): What is Apple's current flagship iPhone? -> got {'value': 'iPhone 14 Pro'} from lines ['r44', 'r45', 'r46', 'r47', 'r24']
+- rq13 (current): Which team is the reigning NBA champion? -> got {'value': 'Denver Nuggets'} from lines ['r50', 'r51', 'r52', 'r575', 'r576']
 - rq14 (current): Which club is the reigning UEFA Champions League champion? -> got {'value': 'Real Madrid'} from lines ['r53', 'r54', 'r55', 'r56', 'r81']
 - rq15 (current): Who is the reigning World Chess Champion? -> got {'value': 'Magnus Carlsen'} from lines ['r59', 'r61', 'r60', 'r103', 'r326']
 - rq16 (current): Who is the most recent Nobel Peace Prize laureate? -> got {'value': 'Narges Mohammadi'} from lines ['r65', 'r66', 'r67', 'r260', 'r261']
-- rq17 (as-of): Who was the Prime Minister of the United Kingdom on 1 June 2023? -> got {'value': 'Liz Truss'} from lines ['r01', 'r02', 'r03', 'r358', 'r05']
-- rq18 (as-of): Who was the Prime Minister of Japan on 1 March 2025? -> got {'value': 'Sanae Takaichi'} from lines ['r06', 'r05', 'r04', 'r84', 'r109']
+- rq17 (as-of): Who was the Prime Minister of the United Kingdom on 1 June 2023? -> got {'value': 'Liz Truss'} from lines ['r01', 'r02', 'r03', 'r247', 'r358']
+- rq18 (as-of): Who was the Prime Minister of Japan on 1 March 2025? -> got {'value': 'Sanae Takaichi'} from lines ['r06', 'r05', 'r04', 'r84', 'r440']
 - rq20 (as-of): Who was the Pope on 1 January 2024? -> got {'value': 'Pope Leo XIV'} from lines ['r10', 'r155', 'r330', 'r09', 'r103']
-- rq21 (as-of): What was the latest feature release of Python on 1 January 2024? -> got {'value': 'Python 3.13'} from lines ['r27', 'r25', 'r26', 'r28', 'r225']
-- rq22 (as-of): What was the latest version of Android on 1 June 2024? -> got {'value': 'Android 16'} from lines ['r39', 'r38', 'r36', 'r37', 'r225']
+- rq21 (as-of): What was the latest feature release of Python on 1 January 2024? -> got {'value': 'Python 3.13'} from lines ['r27', 'r25', 'r26', 'r28', 'r549']
+- rq22 (as-of): What was the latest version of Android on 1 June 2024? -> got {'value': 'Android 16'} from lines ['r39', 'r38', 'r36', 'r37', 'r552']
 - rq23 (as-of): What was the latest version of iOS on 1 January 2025? -> got {'value': 'iOS 26'} from lines ['r43', 'r40', 'r41', 'r42', 'r179']
 - rq24 (as-of): Which club was the reigning UEFA Champions League champion on 1 January 2024? -> got {'value': 'Real Madrid'} from lines ['r55', 'r53', 'r54', 'r56', 'r81']
-- rq25 (as-of): Who was the World Chess Champion on 1 January 2024? -> got {'value': 'Gukesh Dommaraju'} from lines ['r61', 'r59', 'r60', 'r103', 'r155']
+- rq25 (as-of): Who was the World Chess Champion on 1 January 2024? -> got {'value': 'Gukesh Dommaraju'} from lines ['r61', 'r59', 'r60', 'r103', 'r565']
 - rq26 (as-of): Who was TIME's most recent Person of the Year on 1 June 2024? -> got {'value': 'Donald Trump'} from lines ['r70', 'r68', 'r69', 'r71', 'r259']
-- rq27 (as-of): Which team was the reigning World Series champion on 1 June 2024? -> got {'value': 'Los Angeles Dodgers'} from lines ['r61', 'r79', 'r78', 'r185', 'r59']
+- rq27 (as-of): Which team was the reigning World Series champion on 1 June 2024? -> got {'value': 'Los Angeles Dodgers'} from lines ['r61', 'r79', 'r78', 'r59', 'r185']
 - rq28 (as-of): Who was the reigning Wimbledon gentlemen's singles champion on 1 August 2024? -> got {'value': 'Novak Djokovic'} from lines ['r74', 'r75', 'r76', 'r270', 'r271']
-- rq29 (supersession): Who is the Prime Minister of the United Kingdom now, who did he succeed, and why did the change happen? -> got {'reason': None, 'superseded_value': 'Liz Truss', 'value': 'Liz Truss'} from lines ['r01', 'r02', 'r03', 'r06', 'r132']
-- rq30 (supersession): Who is the Prime Minister of Japan now, who did she succeed, and why did the change happen? -> got {'reason': None, 'superseded_value': 'Sanae Takaichi', 'value': 'Sanae Takaichi'} from lines ['r06', 'r04', 'r05', 'r103', 'r125']
-- rq31 (supersession): Who is the President of the United States now, who did he succeed, and why did the change happen? -> got {'reason': None, 'superseded_value': 'Joe Biden', 'value': 'Joe Biden'} from lines ['r07', 'r08', 'r125', 'r326', 'r325']
-- rq32 (supersession): Who is the Pope now, who did he succeed, and why did the change happen? -> got {'reason': None, 'superseded_value': None, 'value': None} from lines ['r138', 'r103', 'r125', 'r128', 'r155']
+- rq29 (supersession): Who is the Prime Minister of the United Kingdom now, who did he succeed, and why did the change happen? -> got {'reason': None, 'superseded_value': 'Liz Truss', 'value': 'Liz Truss'} from lines ['r01', 'r02', 'r03', 'r132', 'r103']
+- rq30 (supersession): Who is the Prime Minister of Japan now, who did she succeed, and why did the change happen? -> got {'reason': None, 'superseded_value': 'Sanae Takaichi', 'value': 'Sanae Takaichi'} from lines ['r06', 'r04', 'r05', 'r132', 'r103']
+- rq31 (supersession): Who is the President of the United States now, who did he succeed, and why did the change happen? -> got {'reason': None, 'superseded_value': 'Joe Biden', 'value': 'Joe Biden'} from lines ['r07', 'r08', 'r125', 'r247', 'r248']
+- rq32 (supersession): Who is the Pope now, who did he succeed, and why did the change happen? -> got {'reason': None, 'superseded_value': None, 'value': None} from lines ['r103', 'r125', 'r128', 'r138', 'r132']
 - rq33 (supersession): What is the latest feature release of Python, what did it replace, and why was it replaced? -> got {'reason': None, 'superseded_value': 'Python 3.11', 'value': 'Python 3.11'} from lines ['r25', 'r26', 'r27', 'r28', 'r141']
 - rq34 (supersession): What is the latest version of iOS, what did it succeed, and why is the numbering unusual? -> got {'reason': None, 'superseded_value': 'iOS 16', 'value': 'iOS 16'} from lines ['r40', 'r41', 'r42', 'r43', 'r326']
 - rq35 (supersession): Which club is the reigning Champions League champion, who did it succeed, and why was the win notable? -> got {'reason': None, 'superseded_value': 'Manchester City', 'value': 'Manchester City'} from lines ['r81', 'r80', 'r53', 'r54', 'r55']
 - rq36 (supersession): Who is the World Chess Champion now, who did he succeed, and what was historic about the change? -> got {'reason': None, 'superseded_value': 'Magnus Carlsen', 'value': 'Magnus Carlsen'} from lines ['r59', 'r61', 'r60', 'r103', 'r155']
-- rq37 (supersession): Who is the CEO of Disney now, who did he succeed, and why did the change happen? -> got {'reason': None, 'superseded_value': 'Bob Chapek', 'value': 'Bob Chapek'} from lines ['r21', 'r155', 'r22', 'r165', 'r138']
+- rq37 (supersession): Who is the CEO of Disney now, who did he succeed, and why did the change happen? -> got {'reason': None, 'superseded_value': 'Bob Chapek', 'value': 'Bob Chapek'} from lines ['r155', 'r21', 'r22', 'r165', 'r138']
 - rq38 (supersession): Who is the Formula One World Champion now, who did he succeed, and what run did he end? -> got {'reason': None, 'superseded_value': 'Max Verstappen', 'value': 'Max Verstappen'} from lines ['r57', 'r103', 'r23', 'r58', 'r241']
-- rq39 (provenance): In which recording session was the current UK prime minister fact recorded? -> got {'episode': 'we1'} from lines ['r01', 'r02', 'r03', 'r06', 'r137']
+- rq39 (provenance): In which recording session was the current UK prime minister fact recorded? -> got {'episode': 'we1'} from lines ['r01', 'r02', 'r03', 'r06', 'r260']
 - rq41 (provenance): In which recording session was the current Formula One champion fact recorded? -> got {'episode': 'we3'} from lines ['r241', 'r242', 'r259', 'r240', 'r58']
-- rq48 (current): Who is the Prime Minister of Canada now? -> got {'value': 'Justin Trudeau'} from lines ['r83', 'r84', 'r06', 'r137', 'r85']
-- rq49 (current): Who is the Prime Minister of Australia now? -> got {'value': 'Scott Morrison'} from lines ['r85', 'r86', 'r06', 'r137', 'r83']
-- rq51 (current): Who is the President of Brazil now? -> got {'value': 'Jair Bolsonaro'} from lines ['r90', 'r326', 'r325', 'r91', 'r125']
+- rq48 (current): Who is the Prime Minister of Canada now? -> got {'value': 'Justin Trudeau'} from lines ['r83', 'r84', 'r447', 'r448', 'r449']
+- rq49 (current): Who is the Prime Minister of Australia now? -> got {'value': 'Scott Morrison'} from lines ['r85', 'r86', 'r447', 'r448', 'r449']
+- rq51 (current): Who is the President of Brazil now? -> got {'value': 'Jair Bolsonaro'} from lines ['r90', 'r91', 'r326', 'r325', 'r125']
 - rq52 (current): Who is the President of South Korea now? -> got {'value': 'Yoon Suk Yeol'} from lines ['r92', 'r93', 'r125', 'r326', 'r325']
-- rq53 (current): Who is the Prime Minister of Italy now? -> got {'value': 'Mario Draghi'} from lines ['r94', 'r95', 'r06', 'r137', 'r83']
-- rq55 (current): Who is the Prime Minister of Poland now? -> got {'value': 'Mateusz Morawiecki'} from lines ['r99', 'r100', 'r06', 'r137', 'r83']
-- rq62 (current): Who is the Governor of Bank of Japan now? -> got {'value': 'Haruhiko Kuroda'} from lines ['r109', 'r110', 'r06', 'r106', 'r105']
-- rq64 (current): Who is the Prime Minister of New Zealand now? -> got {'value': 'Jacinda Ardern'} from lines ['r113', 'r114', 'r115', 'r252', 'r06']
+- rq53 (current): Who is the Prime Minister of Italy now? -> got {'value': 'Mario Draghi'} from lines ['r94', 'r95', 'r447', 'r448', 'r449']
+- rq55 (current): Who is the Prime Minister of Poland now? -> got {'value': 'Mateusz Morawiecki'} from lines ['r99', 'r100', 'r447', 'r448', 'r449']
+- rq62 (current): Who is the Governor of Bank of Japan now? -> got {'value': 'Haruhiko Kuroda'} from lines ['r109', 'r110', 'r106', 'r105', 'r06']
+- rq64 (current): Who is the Prime Minister of New Zealand now? -> got {'value': 'Jacinda Ardern'} from lines ['r113', 'r114', 'r115', 'r252', 'r447']
 - rq66 (current): Who is the President of Argentina now? -> got {'value': 'Alberto Fernández'} from lines ['r118', 'r119', 'r326', 'r325', 'r125']
-- rq67 (current): Who is the Prime Minister of Israel now? -> got {'value': 'Yair Lapid'} from lines ['r122', 'r123', 'r121', 'r06', 'r137']
-- rq69 (current): Who is the monarch of Denmark (monarchy) now? -> got {'value': 'Queen Margrethe II'} from lines ['r130', 'r131', 'r326', 'r325', 'r138']
+- rq67 (current): Who is the Prime Minister of Israel now? -> got {'value': 'Yair Lapid'} from lines ['r122', 'r123', 'r121', 'r447', 'r448']
+- rq69 (current): Who is the monarch of Denmark (monarchy) now? -> got {'value': 'Queen Margrethe II'} from lines ['r130', 'r131', 'r138', 'r326', 'r325']
 - rq70 (current): Who is the President of Finland now? -> got {'value': 'Sauli Niinistö'} from lines ['r135', 'r136', 'r326', 'r325', 'r125']
-- rq71 (current): Who is the CEO of Toyota now? -> got {'value': 'Akio Toyoda'} from lines ['r142', 'r143', 'r138', 'r165', 'r155']
-- rq72 (current): Who is the CEO of Shell now? -> got {'value': 'Ben van Beurden'} from lines ['r149', 'r150', 'r138', 'r165', 'r155']
-- rq74 (current): Who is the CEO of Intel now? -> got {'value': 'Pat Gelsinger'} from lines ['r153', 'r154', 'r138', 'r165', 'r155']
+- rq71 (current): Who is the CEO of Toyota now? -> got {'value': 'Akio Toyoda'} from lines ['r142', 'r143', 'r138', 'r155', 'r165']
+- rq72 (current): Who is the CEO of Shell now? -> got {'value': 'Ben van Beurden'} from lines ['r149', 'r150', 'r138', 'r155', 'r165']
+- rq74 (current): Who is the CEO of Intel now? -> got {'value': 'Pat Gelsinger'} from lines ['r153', 'r154', 'r138', 'r155', 'r165']
 - rq75 (current): Who is the CEO of Boeing now? -> got {'value': 'Dave Calhoun'} from lines ['r155', 'r156', 'r138', 'r165', 'r326']
-- rq76 (current): Who is the CEO of Nike now? -> got {'value': 'John Donahoe'} from lines ['r157', 'r158', 'r138', 'r165', 'r155']
+- rq76 (current): Who is the CEO of Nike now? -> got {'value': 'John Donahoe'} from lines ['r157', 'r158', 'r138', 'r155', 'r165']
 - rq77 (current): Who is the CEO of Starbucks now? -> got {'value': 'Kevin Johnson'} from lines ['r159', 'r161', 'r162', 'r160', 'r138']
-- rq79 (current): Who is the CEO of X (formerly Twitter) now? -> got {'value': 'Parag Agrawal'} from lines ['r172', 'r173', 'r171', 'r174', 'r138']
+- rq79 (current): Who is the CEO of X (formerly Twitter) now? -> got {'value': 'Parag Agrawal'} from lines ['r172', 'r173', 'r171', 'r174', 'r175']
 - rq80 (current): What is the latest version of Go (programming language) now? -> got {'value': 'Go 1.21'} from lines ['r176', 'r177', 'r178', 'r179', 'r180']
-- rq81 (current): What is the latest version of Ruby (programming language) now? -> got {'value': 'Ruby 3.3'} from lines ['r182', 'r183', 'r181', 'r326', 'r325']
-- rq82 (current): What is the latest version of React now? -> got {'value': 'React 18'} from lines ['r184', 'r185', 'r326', 'r325', 'r138']
+- rq81 (current): What is the latest version of Ruby (programming language) now? -> got {'value': 'Ruby 3.3'} from lines ['r182', 'r183', 'r526', 'r527', 'r528']
+- rq82 (current): What is the latest version of React now? -> got {'value': 'React 18'} from lines ['r184', 'r185', 'r138', 'r326', 'r325']
 - rq83 (current): What is the latest version of Kubernetes now? -> got {'value': 'Kubernetes 1.29'} from lines ['r186', 'r187', 'r188', 'r189', 'r190']
-- rq84 (current): What is the latest version of PostgreSQL now? -> got {'value': 'PostgreSQL 15'} from lines ['r192', 'r193', 'r194', 'r195', 'r326']
-- rq85 (current): What is the latest version of MongoDB now? -> got {'value': 'MongoDB 7.0'} from lines ['r196', 'r197', 'r326', 'r325', 'r138']
+- rq84 (current): What is the latest version of PostgreSQL now? -> got {'value': 'PostgreSQL 15'} from lines ['r192', 'r193', 'r194', 'r195', 'r138']
+- rq85 (current): What is the latest version of MongoDB now? -> got {'value': 'MongoDB 7.0'} from lines ['r196', 'r197', 'r138', 'r326', 'r325']
 - rq86 (current): What is the current longterm Linux kernel? -> got {'value': 'Linux 6.1 (longterm)'} from lines ['r199', 'r200', 'r201', 'r198', 'r326']
-- rq87 (current): What is the latest version of Debian now? -> got {'value': 'Debian 11 (Bullseye)'} from lines ['r202', 'r203', 'r204', 'r326', 'r325']
-- rq88 (current): What is the latest version of Windows (client) now? -> got {'value': 'Windows 10'} from lines ['r205', 'r206', 'r326', 'r325', 'r138']
-- rq89 (current): What is the latest version of macOS now? -> got {'value': 'macOS Ventura'} from lines ['r207', 'r208', 'r209', 'r210', 'r326']
+- rq87 (current): What is the latest version of Debian now? -> got {'value': 'Debian 11 (Bullseye)'} from lines ['r202', 'r203', 'r204', 'r138', 'r326']
+- rq88 (current): What is the latest version of Windows (client) now? -> got {'value': 'Windows 10'} from lines ['r205', 'r206', 'r138', 'r326', 'r325']
+- rq89 (current): What is the latest version of macOS now? -> got {'value': 'macOS Ventura'} from lines ['r207', 'r208', 'r209', 'r210', 'r138']
 - rq91 (current): What is the latest LTS release of Java (OpenJDK LTS) now? -> got {'value': 'Java 17 LTS'} from lines ['r213', 'r214', 'r215', 'r33', 'r34']
 - rq92 (current): What is the latest version of .NET now? -> got {'value': '.NET 7'} from lines ['r216', 'r217', 'r218', 'r219', 'r227']
-- rq93 (current): What is the latest version of Swift (programming language) now? -> got {'value': 'Swift 6.0'} from lines ['r221', 'r220', 'r222', 'r326', 'r325']
-- rq94 (current): What is the latest version of Kotlin now? -> got {'value': 'Kotlin 1.9'} from lines ['r223', 'r224', 'r225', 'r226', 'r326']
-- rq95 (current): What is the latest version of PHP now? -> got {'value': 'PHP 8.2'} from lines ['r227', 'r228', 'r229', 'r230', 'r326']
-- rq96 (current): Which team is the reigning Super Bowl champion? -> got {'value': 'Kansas City Chiefs'} from lines ['r231', 'r233', 'r232', 'r184', 'r185']
-- rq98 (current): Which team is the reigning WNBA champion? -> got {'value': 'New York Liberty'} from lines ['r238', 'r239', 'r237', 'r184', 'r185']
-- rq100 (current): Who is the reigning MotoGP World Champion? -> got {'value': 'Jorge Martín'} from lines ['r244', 'r245', 'r243', 'r59', 'r61']
-- rq102 (current): Which team is the reigning UEFA European Championship champion? -> got {'value': None} from lines ['r108', 'r53', 'r54', 'r101', 'r55']
+- rq93 (current): What is the latest version of Swift (programming language) now? -> got {'value': 'Swift 6.0'} from lines ['r221', 'r220', 'r222', 'r138', 'r313']
+- rq94 (current): What is the latest version of Kotlin now? -> got {'value': 'Kotlin 1.9'} from lines ['r223', 'r224', 'r225', 'r226', 'r138']
+- rq95 (current): What is the latest version of PHP now? -> got {'value': 'PHP 8.2'} from lines ['r227', 'r228', 'r229', 'r230', 'r138']
+- rq96 (current): Which team is the reigning Super Bowl champion? -> got {'value': 'Kansas City Chiefs'} from lines ['r231', 'r233', 'r232', 'r260', 'r261']
+- rq98 (current): Which team is the reigning WNBA champion? -> got {'value': 'New York Liberty'} from lines ['r238', 'r239', 'r237', 'r260', 'r261']
+- rq100 (current): Who is the reigning MotoGP World Champion? -> got {'value': 'Jorge Martín'} from lines ['r244', 'r245', 'r243', 'r103', 'r59']
+- rq102 (current): Which team is the reigning UEFA European Championship champion? -> got {'value': None} from lines ['r53', 'r54', 'r55', 'r56', 'r108']
 - rq104 (current): Who is the most recent Ballon d'Or winner? -> got {'value': 'Rodri'} from lines ['r263', 'r264', 'r262', 'r260', 'r261']
 - rq105 (current): Who is the most recent Heisman Trophy winner? -> got {'value': 'Jayden Daniels'} from lines ['r266', 'r267', 'r268', 'r265', 'r260']
 - rq106 (current): Who is the reigning Wimbledon women's singles champion? -> got {'value': 'Barbora Krejčíková'} from lines ['r270', 'r271', 'r269', 'r74', 'r75']
 - rq107 (current): Who is the reigning US Open men's singles champion? -> got {'value': 'Jannik Sinner'} from lines ['r273', 'r274', 'r272', 'r270', 'r271']
-- rq108 (current): Who is the reigning Masters champion in golf? -> got {'value': 'Scottie Scheffler'} from lines ['r276', 'r277', 'r275', 'r326', 'r325']
+- rq108 (current): Who is the reigning Masters champion in golf? -> got {'value': 'Scottie Scheffler'} from lines ['r276', 'r277', 'r275', 'r59', 'r61']
 - rq110 (current): Who is the most recent laureate of Nobel Prize in Literature now? -> got {'value': 'Han Kang'} from lines ['r282', 'r283', 'r281', 'r260', 'r261']
 - rq111 (current): Who is the most recent laureate of Nobel Prize in Physics now? -> got {'value': 'John Hopfield and Geoffrey Hinton'} from lines ['r285', 'r286', 'r284', 'r260', 'r261']
 - rq112 (current): Who is the most recent laureate of Nobel Prize in Chemistry now? -> got {'value': 'David Baker, Demis Hassabis and John Jumper'} from lines ['r288', 'r289', 'r287', 'r260', 'r261']
@@ -301,40 +428,40 @@ None.
 - rq119 (current): Who won the most recent Eurovision Song Contest? -> got {'value': 'Nemo (Switzerland)'} from lines ['r309', 'r310', 'r308', 'r260', 'r261']
 - rq120 (current): Which album won the most recent Grammy Award for Album of the Year? -> got {'value': 'Midnights by Taylor Swift'} from lines ['r313', 'r314', 'r312', 'r311', 'r259']
 - rq121 (current): Which game won Game of the Year at the most recent Game Awards? -> got {'value': 'Astro Bot'} from lines ['r317', 'r315', 'r316', 'r318', 'r259']
-- rq125 (as-of): Who was the Prime Minister of Netherlands on 1 January 2023? -> got {'value': 'Dick Schoof'} from lines ['r98', 'r97', 'r132', 'r114', 'r05']
-- rq127 (as-of): Who was the Prime Minister of Israel on 1 January 2022? -> got {'value': 'Yair Lapid'} from lines ['r122', 'r123', 'r121', 'r86', 'r05']
-- rq131 (as-of): Who was the CEO of X (formerly Twitter) on 1 June 2022? -> got {'value': 'Elon Musk'} from lines ['r173', 'r172', 'r171', 'r174', 'r152']
+- rq125 (as-of): Who was the Prime Minister of Netherlands on 1 January 2023? -> got {'value': 'Dick Schoof'} from lines ['r98', 'r97', 'r132', 'r114', 'r155']
+- rq127 (as-of): Who was the Prime Minister of Israel on 1 January 2022? -> got {'value': 'Yair Lapid'} from lines ['r122', 'r123', 'r121', 'r86', 'r442']
+- rq131 (as-of): Who was the CEO of X (formerly Twitter) on 1 June 2022? -> got {'value': 'Elon Musk'} from lines ['r173', 'r172', 'r171', 'r174', 'r175']
 - rq133 (as-of): What was the latest version of PostgreSQL on 1 January 2024? -> got {'value': 'PostgreSQL 17'} from lines ['r194', 'r192', 'r193', 'r195', 'r225']
 - rq134 (as-of): What was the latest version of macOS on 1 January 2024? -> got {'value': 'macOS Sequoia'} from lines ['r209', 'r207', 'r208', 'r210', 'r225']
-- rq135 (as-of): What was the latest version of .NET on 1 June 2024? -> got {'value': '.NET 9'} from lines ['r218', 'r229', 'r216', 'r217', 'r219']
-- rq136 (as-of): What was the latest version of PHP on 1 June 2024? -> got {'value': 'PHP 8.4'} from lines ['r229', 'r227', 'r228', 'r230', 'r225']
+- rq135 (as-of): What was the latest version of .NET on 1 June 2024? -> got {'value': '.NET 9'} from lines ['r218', 'r552', 'r229', 'r216', 'r217']
+- rq136 (as-of): What was the latest version of PHP on 1 June 2024? -> got {'value': 'PHP 8.4'} from lines ['r229', 'r227', 'r228', 'r230', 'r552']
 - rq138 (as-of): Who was the most recent Heisman Trophy winner on 1 June 2024? -> got {'value': 'Travis Hunter'} from lines ['r267', 'r266', 'r268', 'r265', 'r260']
-- rq139 (as-of): Which book had won the most recent Booker Prize as of 1 June 2024? -> got {'value': 'Orbital by Samantha Harvey'} from lines ['r260', 'r261', 'r259', 'r297', 'r298']
-- rq140 (supersession): Who is the Prime Minister of Canada now, who or what did it succeed, and why did the change happen? -> got {'reason': None, 'superseded_value': 'Justin Trudeau', 'value': 'Justin Trudeau'} from lines ['r83', 'r84', 'r06', 'r94', 'r95']
-- rq141 (supersession): Who is the Prime Minister of Australia now, who or what did it succeed, and why did the change happen? -> got {'reason': None, 'superseded_value': 'Scott Morrison', 'value': 'Scott Morrison'} from lines ['r85', 'r86', 'r06', 'r94', 'r95']
-- rq142 (supersession): Who is the Prime Minister of Netherlands now, who or what did it succeed, and why did the change happen? -> got {'reason': None, 'superseded_value': 'Dick Schoof', 'value': 'Dick Schoof'} from lines ['r132', 'r98', 'r97', 'r06', 'r94']
-- rq143 (supersession): Who is the Prime Minister of New Zealand now, who or what did it succeed, and why did the change happen? -> got {'reason': None, 'superseded_value': 'Jacinda Ardern', 'value': 'Jacinda Ardern'} from lines ['r113', 'r114', 'r115', 'r06', 'r94']
-- rq144 (supersession): Who is the President of World Bank now, who or what did it succeed, and why did the change happen? -> got {'reason': None, 'superseded_value': 'Ajay Banga', 'value': 'Ajay Banga'} from lines ['r106', 'r105', 'r103', 'r125', 'r109']
-- rq145 (supersession): Who is the Governor of Bank of Japan now, who or what did it succeed, and why did the change happen? -> got {'reason': None, 'superseded_value': 'Haruhiko Kuroda', 'value': 'Haruhiko Kuroda'} from lines ['r109', 'r110', 'r06', 'r132', 'r103']
+- rq139 (as-of): Which book had won the most recent Booker Prize as of 1 June 2024? -> got {'value': 'Orbital by Samantha Harvey'} from lines ['r260', 'r261', 'r297', 'r259', 'r298']
+- rq140 (supersession): Who is the Prime Minister of Canada now, who or what did it succeed, and why did the change happen? -> got {'reason': None, 'superseded_value': 'Justin Trudeau', 'value': 'Justin Trudeau'} from lines ['r83', 'r84', 'r132', 'r103', 'r125']
+- rq141 (supersession): Who is the Prime Minister of Australia now, who or what did it succeed, and why did the change happen? -> got {'reason': None, 'superseded_value': 'Scott Morrison', 'value': 'Scott Morrison'} from lines ['r85', 'r86', 'r132', 'r103', 'r125']
+- rq142 (supersession): Who is the Prime Minister of Netherlands now, who or what did it succeed, and why did the change happen? -> got {'reason': None, 'superseded_value': 'Dick Schoof', 'value': 'Dick Schoof'} from lines ['r132', 'r98', 'r97', 'r103', 'r125']
+- rq143 (supersession): Who is the Prime Minister of New Zealand now, who or what did it succeed, and why did the change happen? -> got {'reason': None, 'superseded_value': 'Jacinda Ardern', 'value': 'Jacinda Ardern'} from lines ['r113', 'r114', 'r115', 'r252', 'r132']
+- rq144 (supersession): Who is the President of World Bank now, who or what did it succeed, and why did the change happen? -> got {'reason': None, 'superseded_value': 'Ajay Banga', 'value': 'Ajay Banga'} from lines ['r106', 'r105', 'r103', 'r109', 'r110']
+- rq145 (supersession): Who is the Governor of Bank of Japan now, who or what did it succeed, and why did the change happen? -> got {'reason': None, 'superseded_value': 'Haruhiko Kuroda', 'value': 'Haruhiko Kuroda'} from lines ['r109', 'r110', 'r132', 'r103', 'r125']
 - rq146 (supersession): Who is the CEO of Shell now, who or what did it succeed, and why did the change happen? -> got {'reason': None, 'superseded_value': 'Ben van Beurden', 'value': 'Ben van Beurden'} from lines ['r149', 'r150', 'r155', 'r165', 'r138']
 - rq147 (supersession): Who is the CEO of Intel now, who or what did it succeed, and why did the change happen? -> got {'reason': None, 'superseded_value': 'Pat Gelsinger', 'value': 'Pat Gelsinger'} from lines ['r153', 'r154', 'r155', 'r165', 'r138']
-- rq148 (supersession): Who is the CEO of Starbucks now, who or what did it succeed, and why did the change happen? -> got {'reason': None, 'superseded_value': 'Kevin Johnson', 'value': 'Kevin Johnson'} from lines ['r155', 'r165', 'r159', 'r161', 'r162']
-- rq149 (supersession): Who is the CEO of OpenAI now, who or what did it succeed, and why did the change happen? -> got {'reason': None, 'superseded_value': 'Sam Altman', 'value': 'Sam Altman'} from lines ['r168', 'r169', 'r170', 'r155', 'r165']
+- rq148 (supersession): Who is the CEO of Starbucks now, who or what did it succeed, and why did the change happen? -> got {'reason': None, 'superseded_value': 'Kevin Johnson', 'value': 'Kevin Johnson'} from lines ['r155', 'r165', 'r138', 'r159', 'r161']
+- rq149 (supersession): Who is the CEO of OpenAI now, who or what did it succeed, and why did the change happen? -> got {'reason': None, 'superseded_value': 'Sam Altman', 'value': 'Sam Altman'} from lines ['r168', 'r155', 'r169', 'r170', 'r165']
 - rq150 (supersession): What is the latest version of Kubernetes now, who or what did it succeed, and why did the change happen? -> got {'reason': None, 'superseded_value': 'Kubernetes 1.29', 'value': 'Kubernetes 1.29'} from lines ['r186', 'r187', 'r188', 'r189', 'r190']
 - rq151 (supersession): What is the latest version of PostgreSQL now, who or what did it succeed, and why did the change happen? -> got {'reason': None, 'superseded_value': 'PostgreSQL 15', 'value': 'PostgreSQL 15'} from lines ['r192', 'r193', 'r194', 'r195', 'r138']
 - rq152 (supersession): What is the latest version of Debian now, who or what did it succeed, and why did the change happen? -> got {'reason': None, 'superseded_value': 'Debian 11 (Bullseye)', 'value': 'Debian 11 (Bullseye)'} from lines ['r202', 'r203', 'r204', 'r138', 'r307']
 - rq153 (supersession): What is the latest version of .NET now, who or what did it succeed, and why did the change happen? -> got {'reason': None, 'superseded_value': '.NET 7', 'value': '.NET 7'} from lines ['r216', 'r217', 'r218', 'r219', 'r227']
 - rq160 (provenance): In which recording session was the current OpenAI fact recorded? -> got {'episode': 'we5'} from lines ['r168', 'r169', 'r170', 'r260', 'r261']
 - rq161 (provenance): In which recording session was the current Starbucks fact recorded? -> got {'episode': 'we5'} from lines ['r159', 'r161', 'r162', 'r160', 'r260']
-- rq162 (provenance): In which recording session was the current Shell fact recorded? -> got {'episode': 'we5'} from lines ['r149', 'r150', 'r260', 'r261', 'r259']
+- rq162 (provenance): In which recording session was the current Shell fact recorded? -> got {'episode': 'we5'} from lines ['r149', 'r150', 'r260', 'r261', 'r313']
 - rq163 (provenance): In which recording session was the current Heisman Trophy fact recorded? -> got {'episode': 'we2'} from lines ['r266', 'r267', 'r268', 'r265', 'r260']
-- rq164 (provenance): In which recording session was the current .NET fact recorded? -> got {'episode': 'we1'} from lines ['r216', 'r217', 'r218', 'r219', 'r260']
+- rq164 (provenance): In which recording session was the current .NET fact recorded? -> got {'episode': 'we1'} from lines ['r216', 'r217', 'r218', 'r219', 'r227']
 - rq165 (provenance): In which recording session was the current X (formerly Twitter) fact recorded? -> got {'episode': 'we5'} from lines ['r172', 'r173', 'r171', 'r175', 'r174']
-- rq166 (dependency): Which recorded fact does Django 5.2 LTS depend on? -> got {'depends_on': []} from lines ['r212', 'r211', 'r378', 'r379', 'r198']
+- rq166 (dependency): Which recorded fact does Django 5.2 LTS depend on? -> got {'depends_on': []} from lines ['r212', 'r211', 'r379', 'r378', 'r198']
 - rq167 (dependency): Which recorded fact does Django 4.2 LTS depend on? -> got {'depends_on': []} from lines ['r211', 'r212', 'r378', 'r261', 'r379']
 - rq168 (dependency): Which recorded fact does Kubernetes 1.34 depend on? -> got {'depends_on': []} from lines ['r191', 'r186', 'r187', 'r188', 'r189']
 - rq169 (dependency): Which recorded fact does Kubernetes 1.29 depend on? -> got {'depends_on': []} from lines ['r186', 'r187', 'r188', 'r189', 'r190']
-- rq170 (dependency): Which recorded fact does the iPhone 17 Pro depend on? -> got {'depends_on': []} from lines ['r47', 'r44', 'r45', 'r46', 'r310']
+- rq170 (dependency): Which recorded fact does the iPhone 17 Pro depend on? -> got {'depends_on': []} from lines ['r47', 'r44', 'r45', 'r46', 'r260']
 - rq171 (dependency): Which recorded fact does the iPhone 15 Pro depend on? -> got {'depends_on': []} from lines ['r45', 'r44', 'r46', 'r47', 'r260']
 - rq172 (dependency): Which recorded fact does Debian 13 (Trixie) depend on? -> got {'depends_on': []} from lines ['r204', 'r202', 'r203', 'r260', 'r261']
 - rq173 (dependency): Which recorded fact does Android 16 depend on? -> got {'depends_on': []} from lines ['r39', 'r36', 'r37', 'r38', 'r260']
@@ -342,3 +469,85 @@ None.
 - rq175 (impact): Which recorded facts depend on the Linux 6.12 longterm kernel? -> got {'impacted': []} from lines ['r201', 'r200', 'r199', 'r198', 'r370']
 - rq176 (impact): Which recorded facts depend on Go 1.24? -> got {'impacted': []} from lines ['r179', 'r176', 'r177', 'r178', 'r180']
 - rq177 (impact): Which recorded facts depend on iOS 26? -> got {'impacted': []} from lines ['r43', 'r260', 'r40', 'r41', 'r42']
+- rq178 (current): Who is the President of Chile now? -> got {'value': 'Sebastián Piñera'} from lines ['r398', 'r399', 'r326', 'r325', 'r125']
+- rq180 (current): Who is the President of Peru now? -> got {'value': 'Pedro Castillo'} from lines ['r402', 'r403', 'r404', 'r326', 'r325']
+- rq181 (current): Who is the President of the Philippines now? -> got {'value': 'Rodrigo Duterte'} from lines ['r405', 'r406', 'r326', 'r325', 'r125']
+- rq182 (current): Who is the President of Taiwan now? -> got {'value': 'Tsai Ing-wen'} from lines ['r407', 'r408', 'r326', 'r325', 'r125']
+- rq185 (current): Who is the President of Sri Lanka now? -> got {'value': 'Gotabaya Rajapaksa'} from lines ['r417', 'r418', 'r419', 'r326', 'r325']
+- rq186 (current): Who is the Prime Minister of Nepal now? -> got {'value': 'Pushpa Kamal Dahal'} from lines ['r420', 'r422', 'r421', 'r447', 'r448']
+- rq187 (current): Who is the Prime Minister of Portugal now? -> got {'value': 'António Costa'} from lines ['r423', 'r424', 'r447', 'r448', 'r449']
+- rq188 (current): Who is the Chancellor of Austria now? -> got {'value': 'Karl Nehammer'} from lines ['r425', 'r426', 'r427', 'r138', 'r310']
+- rq189 (current): Who is the President of Romania now? -> got {'value': 'Ilie Bolojan'} from lines ['r429', 'r428', 'r430', 'r326', 'r325']
+- rq191 (current): Who is the Prime Minister of Norway now? -> got {'value': 'Erna Solberg'} from lines ['r433', 'r434', 'r447', 'r448', 'r449']
+- rq192 (current): Who is the President of Kenya now? -> got {'value': 'Uhuru Kenyatta'} from lines ['r435', 'r436', 'r326', 'r325', 'r125']
+- rq193 (current): Who is the President of Nigeria now? -> got {'value': 'Muhammadu Buhari'} from lines ['r437', 'r438', 'r326', 'r325', 'r125']
+- rq194 (current): Who is the Prime Minister of Malaysia now? -> got {'value': 'Mahathir Mohamad'} from lines ['r439', 'r440', 'r441', 'r442', 'r447']
+- rq197 (current): Who is the Prime Minister of Iceland now? -> got {'value': 'Katrín Jakobsdóttir'} from lines ['r447', 'r448', 'r449', 'r326', 'r325']
+- rq198 (current): Who is the Prime Minister of Lithuania now? -> got {'value': 'Ingrida Šimonytė'} from lines ['r450', 'r451', 'r452', 'r447', 'r448']
+- rq201 (current): Who is the Prime Minister of Slovakia now? -> got {'value': 'Eduard Heger'} from lines ['r457', 'r458', 'r459', 'r447', 'r448']
+- rq202 (current): Who is the Prime Minister of Serbia now? -> got {'value': 'Ana Brnabić'} from lines ['r460', 'r461', 'r462', 'r447', 'r448']
+- rq203 (current): Who is the President of Cyprus now? -> got {'value': 'Nicos Anastasiades'} from lines ['r463', 'r464', 'r326', 'r325', 'r125']
+- rq204 (current): Who is the Prime Minister of Malta now? -> got {'value': 'Joseph Muscat'} from lines ['r465', 'r466', 'r447', 'r448', 'r449']
+- rq207 (current): Who is the CEO of Unilever now? -> got {'value': 'Alan Jope'} from lines ['r472', 'r473', 'r474', 'r138', 'r155']
+- rq208 (current): Who is the CEO of BP now? -> got {'value': 'Bernard Looney'} from lines ['r475', 'r476', 'r138', 'r155', 'r165']
+- rq209 (current): Who is the chairman of TSMC now? -> got {'value': 'Mark Liu'} from lines ['r477', 'r478', 'r138', 'r145', 'r326']
+- rq210 (current): Who is the CEO of HSBC now? -> got {'value': 'Noel Quinn'} from lines ['r479', 'r480', 'r138', 'r155', 'r165']
+- rq211 (current): Who is the CEO of UBS now? -> got {'value': 'Ralph Hamers'} from lines ['r481', 'r482', 'r138', 'r155', 'r165']
+- rq212 (current): Who is the CEO of Rolls-Royce now? -> got {'value': 'Warren East'} from lines ['r483', 'r484', 'r138', 'r155', 'r165']
+- rq213 (current): Who is the CEO of Lockheed Martin now? -> got {'value': 'Marillyn Hewson'} from lines ['r485', 'r486', 'r138', 'r507', 'r508']
+- rq214 (current): Who is the CEO of Ford now? -> got {'value': 'Jim Hackett'} from lines ['r487', 'r488', 'r138', 'r155', 'r165']
+- rq215 (current): Who is the CEO of Roche now? -> got {'value': 'Severin Schwan'} from lines ['r489', 'r490', 'r138', 'r155', 'r165']
+- rq218 (current): Who is the CEO of Adidas now? -> got {'value': 'Kasper Rorsted'} from lines ['r495', 'r496', 'r138', 'r155', 'r165']
+- rq223 (current): Who is the CEO of BASF now? -> got {'value': 'Kurt Bock'} from lines ['r506', 'r507', 'r508', 'r138', 'r155']
+- rq224 (current): Who is the CEO of Bayer now? -> got {'value': 'Werner Baumann'} from lines ['r509', 'r510', 'r138', 'r155', 'r165']
+- rq225 (current): What is the latest version of V8 (JavaScript engine) now? -> got {'value': 'V8 13.0'} from lines ['r511', 'r512', 'r513', 'r514', 'r515']
+- rq226 (current): What is the latest version of Next.js now? -> got {'value': 'Next.js 14'} from lines ['r518', 'r519', 'r520', 'r29', 'r30']
+- rq227 (current): What is the latest version of Angular now? -> got {'value': 'Angular 17'} from lines ['r521', 'r522', 'r523', 'r524', 'r525']
+- rq228 (current): What is the latest version of Ruby on Rails now? -> got {'value': 'Ruby on Rails 7.1'} from lines ['r526', 'r527', 'r528', 'r529', 'r182']
+- rq229 (current): What is the latest version of Laravel now? -> got {'value': 'Laravel 10'} from lines ['r530', 'r531', 'r532', 'r138', 'r326']
+- rq230 (current): What is the latest version of PyTorch now? -> got {'value': 'PyTorch 2.3'} from lines ['r534', 'r535', 'r536', 'r537', 'r533']
+- rq231 (current): What is the latest version of LLVM now? -> got {'value': 'LLVM 16'} from lines ['r538', 'r539', 'r540', 'r541', 'r542']
+- rq232 (current): What is the latest version of GCC now? -> got {'value': 'GCC 13'} from lines ['r544', 'r545', 'r546', 'r138', 'r326']
+- rq233 (current): What is the latest version of Git now? -> got {'value': 'Git 2.40'} from lines ['r547', 'r548', 'r549', 'r550', 'r138']
+- rq234 (current): What is the latest version of Terraform now? -> got {'value': 'Terraform 1.5'} from lines ['r551', 'r552', 'r553', 'r138', 'r326']
+- rq235 (current): What is the latest version of Docker Engine now? -> got {'value': 'Docker Engine 24'} from lines ['r554', 'r555', 'r556', 'r138', 'r326']
+- rq237 (current): Which team is the reigning champion of The International (Dota 2)? -> got {'value': 'Team Spirit'} from lines ['r561', 'r562', 'r563', 'r104', 'r260']
+- rq238 (current): Who is the reigning PDC World Darts Champion? -> got {'value': 'Luke Humphries'} from lines ['r565', 'r566', 'r564', 'r103', 'r59']
+- rq240 (current): Who won the most recent Academy Award for Best Director? -> got {'value': None} from lines ['r299', 'r302', 'r300', 'r301', 'r303']
+- rq241 (current): Who is the most recent NFL Most Valuable Player? -> got {'value': 'Lamar Jackson'} from lines ['r573', 'r574', 'r572', 'r575', 'r576']
+- rq242 (current): Who is the most recent NBA Most Valuable Player? -> got {'value': 'Joel Embiid'} from lines ['r575', 'r576', 'r577', 'r573', 'r574']
+- rq243 (current): Who is the most recent winner of the Giro d'Italia? -> got {'value': 'Primož Roglič'} from lines ['r578', 'r580', 'r579', 'r260', 'r261']
+- rq244 (current): Who is the most recent winner of the Vuelta a España? -> got {'value': 'Sepp Kuss'} from lines ['r581', 'r582', 'r583', 'r259', 'r343']
+- rq245 (as-of): Who was the President of Peru on 6 January 2023? -> got {'value': 'Pedro Castillo'} from lines ['r402', 'r403', 'r404', 'r155', 'r200']
+- rq246 (as-of): Who was the President of Vietnam on 1 April 2023? -> got {'value': 'Nguyễn Xuân Phúc'} from lines ['r409', 'r410', 'r412', 'r411', 'r143']
+- rq254 (as-of): Who was the Prime Minister of Lithuania on 11 January 2025? -> got {'value': 'Inga Ruginienė'} from lines ['r452', 'r450', 'r451', 'r06', 'r155']
+- rq256 (as-of): Who was the Prime Minister of Serbia on 1 June 2024? -> got {'value': 'Ana Brnabić'} from lines ['r460', 'r461', 'r462', 'r05', 'r552']
+- rq261 (supersession): Who is the President of Peru now, who did they succeed, and why did the change happen? -> got {'reason': None, 'superseded_value': 'Pedro Castillo', 'value': 'Pedro Castillo'} from lines ['r125', 'r402', 'r403', 'r404', 'r132']
+- rq262 (supersession): Who is the President of Vietnam now, who did they succeed, and why did the change happen? -> got {'reason': None, 'superseded_value': 'Lương Cường', 'value': 'Lương Cường'} from lines ['r125', 'r412', 'r411', 'r409', 'r410']
+- rq263 (supersession): Who is the Prime Minister of Pakistan now, who did they succeed, and why did the change happen? -> got {'reason': None, 'superseded_value': 'Shehbaz Sharif', 'value': 'Shehbaz Sharif'} from lines ['r414', 'r413', 'r415', 'r416', 'r132']
+- rq264 (supersession): Who is the Prime Minister of Nepal now, who did they succeed, and why did the change happen? -> got {'reason': None, 'superseded_value': 'Pushpa Kamal Dahal', 'value': 'Pushpa Kamal Dahal'} from lines ['r420', 'r422', 'r421', 'r132', 'r103']
+- rq265 (supersession): Who is the Chancellor of Austria now, who did they succeed, and why did the change happen? -> got {'reason': None, 'superseded_value': 'Karl Nehammer', 'value': 'Karl Nehammer'} from lines ['r425', 'r426', 'r427', 'r132', 'r103']
+- rq266 (supersession): Who is the President of Romania now, who did they succeed, and why did the change happen? -> got {'reason': None, 'superseded_value': 'Ilie Bolojan', 'value': 'Ilie Bolojan'} from lines ['r125', 'r429', 'r428', 'r430', 'r132']
+- rq267 (supersession): Who is the CEO of Nestlé now, who did they succeed, and why did the change happen? -> got {'reason': None, 'superseded_value': 'Philipp Navratil', 'value': 'Philipp Navratil'} from lines ['r155', 'r165', 'r138', 'r471', 'r469']
+- rq268 (supersession): Who is the CEO of Unilever now, who did they succeed, and why did the change happen? -> got {'reason': None, 'superseded_value': 'Alan Jope', 'value': 'Alan Jope'} from lines ['r472', 'r473', 'r474', 'r155', 'r165']
+- rq269 (supersession): Who is the CEO of BP now, who did they succeed, and why did the change happen? -> got {'reason': None, 'superseded_value': 'Bernard Looney', 'value': 'Bernard Looney'} from lines ['r475', 'r476', 'r155', 'r165', 'r138']
+- rq270 (supersession): Who is the CEO of UBS now, who did they succeed, and why did the change happen? -> got {'reason': None, 'superseded_value': 'Ralph Hamers', 'value': 'Ralph Hamers'} from lines ['r481', 'r482', 'r155', 'r165', 'r138']
+- rq271 (supersession): Who is the CEO of Novo Nordisk now, who did they succeed, and why did the change happen? -> got {'reason': None, 'superseded_value': 'Maziar Mike Doustdar', 'value': 'Maziar Mike Doustdar'} from lines ['r492', 'r491', 'r155', 'r165', 'r138']
+- rq272 (supersession): Who is the CEO of Paramount now, who did they succeed, and why did the change happen? -> got {'reason': None, 'superseded_value': 'Bob Bakish', 'value': 'Bob Bakish'} from lines ['r500', 'r501', 'r155', 'r165', 'r138']
+- rq273 (supersession): What is the latest version of V8 (JavaScript engine) now, what did it replace, and why was it replaced? -> got {'reason': None, 'superseded_value': 'V8 13.0', 'value': 'V8 13.0'} from lines ['r511', 'r512', 'r513', 'r514', 'r515']
+- rq274 (supersession): What is the latest version of Angular now, what did it replace, and why was it replaced? -> got {'reason': None, 'superseded_value': 'Angular 17', 'value': 'Angular 17'} from lines ['r521', 'r522', 'r523', 'r524', 'r525']
+- rq290 (dependency): Which recorded fact does Next.js 14 depend on? -> got {'depends_on': []} from lines ['r518', 'r519', 'r520', 'r392', 'r29']
+- rq291 (dependency): Which recorded fact does Next.js 15 depend on? -> got {'depends_on': []} from lines ['r519', 'r518', 'r520', 'r391', 'r29']
+- rq292 (dependency): Which recorded fact does Next.js 16 depend on? -> got {'depends_on': []} from lines ['r520', 'r518', 'r519', 'r29', 'r30']
+- rq293 (dependency): Which recorded fact does Angular 20 depend on? -> got {'depends_on': []} from lines ['r524', 'r521', 'r522', 'r523', 'r525']
+- rq294 (dependency): Which recorded fact does Angular 21 depend on? -> got {'depends_on': []} from lines ['r525', 'r521', 'r522', 'r523', 'r524']
+- rq295 (dependency): Which recorded fact does Ruby on Rails 8.0 depend on? -> got {'depends_on': ['r182']} from lines ['r528', 'r529', 'r526', 'r527', 'r182']
+- rq296 (dependency): Which recorded fact does Ruby on Rails 8.1 depend on? -> got {'depends_on': ['r182']} from lines ['r529', 'r528', 'r526', 'r527', 'r182']
+- rq297 (dependency): Which recorded fact does Laravel 11 depend on? -> got {'depends_on': []} from lines ['r531', 'r530', 'r532', 'r260', 'r261']
+- rq298 (dependency): Which recorded fact does Laravel 12 depend on? -> got {'depends_on': []} from lines ['r531', 'r532', 'r530', 'r260', 'r261']
+- rq299 (impact): Which recorded facts depend on V8 13.4? -> got {'impacted': ['r384', 'r385', 'r386', 'r387', 'r388']} from lines ['r513', 'r511', 'r512', 'r514', 'r515']
+- rq300 (impact): Which recorded facts depend on V8 14.2? -> got {'impacted': ['r384', 'r385', 'r386', 'r389', 'r390']} from lines ['r512', 'r516', 'r517', 'r511', 'r513']
+- rq301 (impact): Which recorded facts depend on React 19? -> got {'impacted': []} from lines ['r185', 'r184', 'r523', 'r47', 'r250']
+- rq302 (impact): Which recorded facts depend on Ruby 3.2? -> got {'impacted': ['r526', 'r527']} from lines ['r181', 'r182', 'r183', 'r527', 'r526']
+- rq303 (impact): Which recorded facts depend on PHP 8.2? -> got {'impacted': []} from lines ['r227', 'r228', 'r229', 'r230', 'r197']
+- rq304 (impact): Which recorded facts depend on Node.js 22 LTS (Jod)? -> got {'impacted': []} from lines ['r31', 'r29', 'r30', 'r32', 'r393']

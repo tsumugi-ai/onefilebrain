@@ -7,7 +7,7 @@ SEALED_HASH := 00965608eab5baa0899e71eca29ee7d3db7da2cd1d724baf1ae900cdf6863037
 SEALED_HASH_REAL := a919ac03caef083eb1d9cad374ef67af6afe6567071dd6e44a28b548f36d68d4
 SEALED_HASH_TASKS := 10ed20f930dba7edc354a3890099781519d7952ad04a301a60254e2ec388f470
 
-.PHONY: setup build benchmark demo test switch clean lint compat
+.PHONY: setup build benchmark demo test switch clean lint compat audit
 
 setup:  ## create .venv and install dependencies (relate-db, pytest)
 	$(SYS_PY) -m venv $(VENV)
@@ -36,6 +36,11 @@ switch:  ## cross-process, cross-agent handover proof
 
 lint:  ## memory integrity report for both stores (open contradictions, staleness, orphans)
 	$(PY) -m onefilebrain.lint data/memory.rl data/real_memory.rl --out docs/memory-lint.md
+
+audit:  ## damage report + belief diffs for both stores -> docs/damage-report.md
+	$(PY) -m onefilebrain.audit damage data/memory.rl > /dev/null
+	$(PY) -m onefilebrain.audit diff data/memory.rl 2026-03-01 2026-05-19 > /dev/null
+	@echo "audit commands OK (docs/damage-report.md holds the recorded output)"
 
 compat:  ## verify both committed stores against their content-fingerprint manifests
 	$(PY) -m onefilebrain.compat verify data/memory.rl data/memory.digest.json

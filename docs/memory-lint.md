@@ -6,7 +6,7 @@ Metrics are defined in `src/onefilebrain/lint.py`; the score formula is printed 
 | store | facts | current | staleness load | open contradictions | no provenance | isolated | **score** |
 |---|---|---|---|---|---|---|---|
 | data/memory.rl | 36 | 30 | 16.7% | 0 | 0 | 4 | **96.7 / 100** |
-| data/real_memory.rl | 397 | 158 | 60.2% | 0 | 0 | 33 | **97.5 / 100** |
+| data/real_memory.rl | 583 | 225 | 61.4% | 0 | 0 | 33 | **98.3 / 100** |
 
 ## data/memory.rl
 
@@ -21,11 +21,11 @@ Metrics are defined in `src/onefilebrain/lint.py`; the score formula is printed 
 
 ## data/real_memory.rl
 
-**Verdict: PASS — no open contradictions; every fact carries provenance. 60.2% of the store is closed history a flat memory would still quote as current truth.**
+**Verdict: PASS — no open contradictions; every fact carries provenance. 61.4% of the store is closed history a flat memory would still quote as current truth.**
 
-- Facts: **397** (158 current, 239 closed by supersession)
-- Staleness load: **60.2%** of facts are closed history (a flat memory cannot tell these from current truth)
+- Facts: **583** (225 current, 358 closed by supersession)
+- Staleness load: **61.4%** of facts are closed history (a flat memory cannot tell these from current truth)
 - Open contradictions: **0** pair(s) in 0 unresolved group(s), of 0 conflict group(s) total
 - Orphaned provenance: **0** fact(s) with no recording episode
 - Isolated facts: **33** fact(s) in no DEPENDS_ON / SUPERSEDES / CONTRADICTS edge
-- **Memory integrity score: 97.5 / 100** (= 100 x [0.40 x 1.00 contradiction-free + 0.30 x 1.00 provenance coverage + 0.30 x 0.92 rationale linkage])
+- **Memory integrity score: 98.3 / 100** (= 100 x [0.40 x 1.00 contradiction-free + 0.30 x 1.00 provenance coverage + 0.30 x 0.94 rationale linkage])

@@ -58,5 +58,34 @@ db2.executeScript(script, null);
 const env2 = JSON.parse(db2.execute("MATCH (f:Fact)-[:RECORDED_IN]->(e:Episode {id:'e5'}) RETURN f.id AS id ORDER BY f.id", null));
 assert("fresh instance: e5 facts are f15,f16,f17", env2.rows.map((r) => r.id).join(",") === "f15,f16,f17", env2.rows.map((r) => r.id).join(","));
 
+// 6. Q-DAMAGE — every dead fact, and the blast radii of f03 / f07
+const dead = q("MATCH (n:Fact)-[s:SUPERSEDES]->(o:Fact) RETURN o.id AS dead_id, n.id AS closed_by ORDER BY o.id");
+assert("damage: exactly 6 dead facts", dead.length === 6, dead.length + " rows");
+assert("damage: f31 was closed by f32 (the retraction)", dead.some((r) => r.dead_id === "f31" && r.closed_by === "f32"), JSON.stringify(dead));
+const rad03 = q("MATCH (d:Fact)-[:DEPENDS_ON*1..]->(f:Fact {id:'f03'}) RETURN d.id AS id ORDER BY d.id");
+assert("damage: blast radius of f03 is f13,f27", rad03.map((r) => r.id).join(",") === "f13,f27", rad03.map((r) => r.id).join(","));
+const rad07 = q("MATCH (d:Fact)-[:DEPENDS_ON*1..]->(f:Fact {id:'f07'}) RETURN d.id AS id ORDER BY d.id");
+assert("damage: blast radius of f07 is f08,f36", rad07.map((r) => r.id).join(",") === "f08,f36", rad07.map((r) => r.id).join(","));
+
+// 7. Real-world store — ingest the big file in a fresh instance and
+//    run the multi-hop impact query (Electron -> Chromium -> V8)
+const db3 = new RelateDb();
+const realScript = readFileSync(join(here, "real_world.cypher"), "utf8");
+const rEnvs = db3.executeScript(realScript, null).map((s) => JSON.parse(s));
+const rBad = rEnvs.filter((e) => e.error);
+assert("real store: ingest has 0 errors", rBad.length === 0, rBad.length + " errors");
+function qr(cypher) {
+  const env = JSON.parse(db3.execute(cypher, null));
+  if (env.error) throw new Error(JSON.stringify(env.error));
+  return env.rows;
+}
+const rNodes = qr("MATCH (n) RETURN count(n) AS c")[0].c;
+assert("real store: node count = 817", rNodes === 817, "got " + rNodes);
+const rFacts = qr("MATCH (f:Fact) RETURN count(f) AS c")[0].c;
+assert("real store: fact count = 583", rFacts === 583, "got " + rFacts);
+const v8impact = qr("MATCH (d:Fact)-[:DEPENDS_ON*1..]->(f:Fact {id:'r517'}) RETURN d.id AS id ORDER BY d.id");
+assert("real store: impact of V8 14.2 (r517) is r390,r397 (Chromium 142, Electron 39)",
+  v8impact.map((r) => r.id).join(",") === "r390,r397", v8impact.map((r) => r.id).join(","));
+
 console.log(failed === 0 ? "\nALL TESTS PASSED" : "\n" + failed + " TEST(S) FAILED");
 process.exit(failed === 0 ? 0 : 1);
