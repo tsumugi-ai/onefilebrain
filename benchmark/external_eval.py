@@ -123,6 +123,13 @@ def graph_context(cur, seed_uids, mode):
                 if r["bu"]:
                     picked[r["bu"]] = r["bline"]
         else:  # session
+            # NOTE: the chained pattern's two IN_SESSION edges must be
+            # distinct relationships, so the seed turn itself is NOT
+            # matched as `o` — fetch the seed's own line explicitly.
+            seed = rows(cur, "MATCH (t:Turn {uid:$uid}) "
+                             "RETURN t.line AS line", {"uid": uid})
+            if seed:
+                picked[uid] = seed[0]["line"]
             found = rows(cur,
                          "MATCH (t:Turn {uid:$uid})-[:IN_SESSION]->(s:Session)"
                          "<-[:IN_SESSION]-(o:Turn) "

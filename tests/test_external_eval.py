@@ -30,3 +30,22 @@ def test_turn_lines_format():
     lines = ext.turn_lines(inst)
     assert lines[0] == ("s1#0", 0, 0, "[2023/05/20] user: hi")
     assert lines[1][0] == "s1#1"
+
+
+def test_session_expansion_includes_seed_turn(tmp_path):
+    """Regression: Cypher relationship uniqueness in the chained
+    IN_SESSION pattern excludes the seed turn itself; the expansion
+    must add it back explicitly."""
+    inst = {"question_id": "t1", "question_type": "single-session-user",
+            "question": "q", "answer": "hello",
+            "question_date": "2023/06/01",
+            "haystack_dates": ["2023/05/20"], "haystack_session_ids": ["s1"],
+            "haystack_sessions": [[{"role": "user", "content": "hi"},
+                                   {"role": "assistant", "content": "hello"}]]}
+    ext.sid_order = {"s1": 0}
+    conn, _ = ext.build_store(inst, str(tmp_path / "t.rl"))
+    cur = conn.cursor()
+    lines = ext.graph_context(cur, ["s1#0"], "session")
+    conn.close()
+    assert any("user: hi" in ln for ln in lines)
+    assert any("assistant: hello" in ln for ln in lines)
