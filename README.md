@@ -384,6 +384,25 @@ make switch                  # the 3-process handover proof
 make demo                    # optional: serves the browser demo at http://localhost:8765 until Ctrl-C
 ```
 
+## Replicate this — independent runs welcome
+
+Every headline number above comes from sealed, reproducible runs —
+but so far, every full run has been executed by us or by an auditor
+we commissioned. An independent run is worth more than our word, so:
+
+1. Clone this repo and run the five-minute verification above
+   (Python 3.10+, no API keys, no network calls to any LLM).
+2. Check that `git diff --exit-code benchmark/` is empty — your
+   regenerated results should be byte-identical to the committed
+   ones.
+3. Post your environment and result as a
+   [replication report](../../issues/new?template=replication-report.md)
+   — matching or not. If your numbers differ from ours, we want to
+   know first, and we will say so in the open.
+
+Independent replications are listed in
+[docs/replications.md](docs/replications.md) as they arrive.
+
 ## Setup and run
 
 Prerequisites: Python 3.10+. The Relate CLI (from
