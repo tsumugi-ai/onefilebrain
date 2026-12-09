@@ -94,16 +94,19 @@ Three moments define the demo:
    to run if a sealed set has been altered.
    Beyond the sealed three: the same tasks run by **real LLM agents**,
    twice (run 1 via MCP: graph strict 4/7 vs flat 0/7; run 2 via the
-   Python API, with flat in two file variants: graph strict 5/7 —
-   7/7 on a labelled semantic reading — vs flat 0/7 in both variants;
+   Python API, with flat in two file variants: graph strict 5/7 vs flat 0/7 in both variants (a semantic
+  reading of run 2 would count 7/7; it is the builders'
+  self-grading, and the strict scores — run 1: 4/7, run 2: 5/7 —
+  are the citable ones);
    zero stale errors in every live-agent condition; transcripts
    committed — `benchmark/llm_agent_results.md`,
    `docs/live-agent-eval.md`); a
    **hybrid entry point** (natural language → vector candidates →
    graph verification) scoring 169/169 on the sealed
    current/provenance questions where retrieval alone scores 64
-   (ranking revised once by disclosed error analysis; on
-   author-written rewordings it scores 11/17 vs retrieval's 6/17); a
+   (ranking revised once by disclosed error analysis on the
+  sealed set — tuning on the test set, disclosed; on
+  author-written rewordings it scores 11/17 vs retrieval's 6/17); a
    **memory lint** that audits the memory's own integrity
    (96.7/100 and 98.3/100); a **damage report** that lists every
    dead fact with its DEPENDS_ON blast radius (Lantern: 6 dead, 2
@@ -112,6 +115,15 @@ Three moments define the demo:
    120 beliefs changed) — `docs/damage-report.md`; and a case study
    on a real overturned decision record (PEP 632, the removal of
    Python's distutils).
+
+And one evaluation that is not ours at all: **LongMemEval**
+(third-party authored; pre-registered 50-instance subset,
+answer-evidence recall) — **flat 27/50, graph-window 27/50,
+graph-session 28/50**: a draw on raw chat histories, published
+with its analysis in `benchmark/external_results.md`. The
+graph's margins in the sealed suites come from the extracted
+fact layer; the external run is there to bound that claim, not
+to extend it.
 
 ### Why Relate is necessary, not decorative
 

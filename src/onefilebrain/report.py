@@ -1,4 +1,4 @@
-"""Combine the three official result files into benchmark/results.md.
+"""Combine the official result files into benchmark/results.md.
 
 benchmark/results_lantern.md  — suite 1: Project Lantern recall benchmark
 benchmark/results_real.md     — suite 2: real-world recall benchmark
@@ -21,8 +21,8 @@ Three sealed evaluations, all reproduced by `make benchmark`:
 
 1. **Suite 1 — Project Lantern recall benchmark** (25 questions over a
    fictional project memory).
-2. **Suite 2 — real-world recall benchmark** (177 questions over 397
-   real, source-cited changing-world facts in 158 chains, including
+2. **Suite 2 — real-world recall benchmark** (304 questions over 583
+   real, source-cited changing-world facts in 225 chains, including
    dependency and impact questions over documented DEPENDS_ON relations
    between real facts).
 3. **Agent-level task evaluation** (7 multi-step tasks assembled by a
@@ -30,8 +30,37 @@ Three sealed evaluations, all reproduced by `make benchmark`:
 
 Every question/task set was frozen and its SHA-256 recorded in the
 README and in git history *before* its official run; each runner
-refuses to produce results from a tampered file. Full per-question and
-per-task detail follows.
+refuses to produce results from a tampered file.
+
+## Methodological disclosures (read before the numbers)
+
+- **All three sealed suites are self-authored.** Suite 2's 304
+  questions were machine-generated from the corpus itself by
+  `benchmark/extend_questions.py`, over author-curated facts, and the
+  graph condition answers through the same structured representation
+  the questions were generated from. The figure that carries weight
+  is the *contrast* on identical questions (graph 304/304 vs flat
+  90/304); the absolute 304/304 partly reflects generator alignment.
+- **The hybrid entry point was tuned on the sealed test set.** Its
+  slot ranking was revised once using error analysis on the sealed
+  questions (documented in `benchmark/hybrid_results.md`). The
+  mitigation is an unsealed, author-written paraphrase probe on
+  phrasings the evaluation never showed it: hybrid 11/17 vs
+  retrieval-only 6/17, failures printed in
+  `benchmark/paraphrase_results.md`.
+- **Live-agent runs:** strict sealed scores are graph 4/7 (run 1)
+  and 5/7 (run 2); flat scored 0/7 in every attempt. Any higher
+  "semantic" reading is the builders' own grading, not a sealed
+  score.
+- **The externally-authored check is section 4 below** (LongMemEval,
+  third-party questions and answers, pre-registered subset): on raw
+  chat histories with no fact extraction, the graph conditions tie
+  the flat baseline (flat 27/50, graph-window 27/50, graph-session
+  28/50) at several times the context tokens. The sealed suites'
+  margins come from the extracted fact layer; section 4 bounds the
+  claim accordingly.
+
+Full per-question and per-task detail follows.
 
 ---
 """
@@ -43,6 +72,11 @@ def main():
         path = os.path.join(BENCH, name)
         with open(path) as fh:
             parts.append(fh.read().rstrip() + "\n\n---\n")
+    ext = os.path.join(BENCH, "external_results.md")
+    if os.path.exists(ext):
+        with open(ext) as fh:
+            parts.append("## 4 — External evaluation (third-party authored, unsealed)\n\n"
+                         + fh.read().rstrip() + "\n")
     out = os.path.join(BENCH, "results.md")
     with open(out, "w") as fh:
         fh.write("\n".join(parts))

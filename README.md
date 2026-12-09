@@ -20,23 +20,29 @@ traversable graph path as proof, not a plausible paragraph.
 Every question/task set was frozen and SHA-256-sealed in this README
 and in git history *before* its official run; the runners refuse to
 score a tampered set. Full detail: [`benchmark/results.md`](benchmark/results.md).
+External check (third-party authored, unsealed): LongMemEval
+subset — flat 27/50, graph-window 27/50, graph-session 28/50 on
+answer-evidence recall; see 'External evaluation' below.
 Mock-judging against the field: [`MOCK-JUDGING.md`](MOCK-JUDGING.md).
 Usage evidence, honestly labelled: a 3-session dogfooding log from
 real work on this entry ([`docs/dogfooding-log.md`](docs/dogfooding-log.md))
-and a cold-run replication by a fresh-context agent that completed
-the full documented path from a new clone — setup, build, the test
-suite (31 tests at cold-run time), all three sealed benchmarks
-byte-identical, the switch
-handover proof, and the WASM demo tests — under the entrant's
-explicit approval. The corpus and question set were then extended
-and re-sealed (v3, below; 44 tests now), and the v3 state was
-re-verified end-to-end from a fresh clone in the final sprint —
-setup, build, all 44 tests, sealed benchmarks byte-identical,
-switch proof, WASM tests, all green. Two earlier attempts were stopped by an environment
-execution-risk gate before any code ran; the complete history,
-including those blocks, is kept in
-[`docs/cold-run-log.md`](docs/cold-run-log.md). Neither is
-presented as external adoption; no unaffiliated users are claimed.
+and a cold-run history stated precisely, because an earlier
+summary of it in this repo overstated what happened: two
+independent cold-run attempts by fresh-context agents were
+stopped by an environment execution-risk gate *before any code
+ran*; the full fresh-clone gate (setup, build, tests, sealed
+benchmarks byte-identical, switch handover proof, WASM demo
+tests) was then executed by the entrant side under the
+entrant's explicit approval — entrant-run, not independent,
+and not a replication. On 2026-12-09 a genuinely independent
+audit — by a reviewer who did not build this entry — ran the
+complete fresh-clone gate green and re-verified the
+load-bearing numbers; its report is included in this repo
+([`docs/independent-audit-2026-12-09.md`](docs/independent-audit-2026-12-09.md)),
+and the complete cold-run history, including the gate blocks,
+is kept in [`docs/cold-run-log.md`](docs/cold-run-log.md).
+Neither is presented as external adoption; no unaffiliated
+users are claimed.
 
 ## The moment
 
@@ -174,7 +180,7 @@ below is reproduced by the included benchmark.
   (`@relate/relate-wasm`) and rebuilds the identical graph in-tab from
   `data/world.cypher`, the same script that builds the `.rl` file.
 
-## The benchmark (the genre's first, and it is sealed)
+## The benchmark (sealed — and, to our knowledge, the first in this genre)
 
 25 questions over the Lantern memory in 7 categories — current state,
 provenance, dependency chains (2–4 hops), supersession, bi-temporal
@@ -249,6 +255,15 @@ history):
 a919ac03caef083eb1d9cad374ef67af6afe6567071dd6e44a28b548f36d68d4
 ```
 
+**Disclosure (repeated in `benchmark/results.md`):** the 304
+questions were machine-generated from this corpus by
+`benchmark/extend_questions.py`, over author-curated facts, and
+the graph condition answers through the same structured
+representation the questions were generated from. The result
+worth citing is the *contrast* on identical questions (graph
+304/304 vs flat 90/304); the absolute 304/304 partly reflects
+that generator alignment.
+
 ### Agent-level task evaluation (7 tasks)
 
 Single questions are not tasks. This harness measures **task
@@ -286,13 +301,17 @@ explains why the strict numbers undersell both sides (episode
 titles instead of ids; paraphrase drift instead of canonical
 values), where flat genuinely failed (impact analysis: 3 false
 positives in the dependency closure), and the caveats (n=1,
-transcripts in `docs/llm-agent-transcripts/`). A second,
-independent live-agent run (graph via the Python API; flat in two
-file variants, one of them the baseline's exact line format) is
-recorded in [`docs/live-agent-eval.md`](docs/live-agent-eval.md):
-**graph strict 5/7 (7/7 on a labelled semantic reading), flat 0/7
-in both variants, zero stale-fact errors anywhere** — two runs now
-agree on the pattern.
+transcripts in `docs/llm-agent-transcripts/`). A second live-agent run (fresh agent context, run by the
+builders — not an unaffiliated party; graph via the Python API,
+flat in two file variants, one of them the baseline's exact line
+format) is recorded in
+[`docs/live-agent-eval.md`](docs/live-agent-eval.md):
+**graph strict 5/7, flat 0/7 in both variants, zero stale-fact
+errors anywhere** — two runs now agree on the pattern. (A
+semantic reading of run 2 would count the graph side as 7/7;
+that reading is the builders' own grading, is not sealed, and
+the strict scores — run 1: 4/7, run 2: 5/7 — are the ones to
+cite.)
 
 ### The hybrid entry point — retrieval proposes, the graph disposes
 
@@ -303,9 +322,11 @@ verification**. Retrieval alone ranks the superseded PostgreSQL fact
 graph is what knows it is no longer true. On the sealed suites'
 current/provenance questions (169): graph API 169, **hybrid 169**,
 retrieval-only 64, flat BM25 44, with **95 rescues** (top candidate
-stale, hybrid still correct). The slot ranking behind that score was
-revised once by disclosed error analysis on this (unsealed)
-evaluation — the four cases are written up in
+stale, hybrid still correct). The slot ranking behind that score was revised once by error
+analysis on the sealed question set itself — tuning on the test
+set, disclosed here and in `benchmark/hybrid_results.md`; the
+unsealed paraphrase probe below is the counterweight that was
+never tuned on — the four cases are written up in
 [`benchmark/hybrid_results.md`](benchmark/hybrid_results.md) — and
 an author-written paraphrase probe checks the front door on
 phrasings the evaluation never showed it: hybrid 11/17 vs
@@ -320,6 +341,25 @@ encoded as a graph and as flat text. Graph 6/6; flat has no as-of
 operation and answers both dated questions with the wrong era.
 [`docs/adr-case-study.md`](docs/adr-case-study.md), reproducible via
 `benchmark/adr_case.py`.
+
+### External evaluation — LongMemEval (third-party authored)
+
+Everything above is self-authored, and an independent audit
+said so. So the same two conditions were also run against
+questions and answers written by somebody else: **LongMemEval**
+(Wu et al., ICLR 2025), used as-is, on a pre-registered subset
+(every 10th instance by file order, N = 50; protocol in
+[`benchmark/EXTERNAL.md`](benchmark/EXTERNAL.md), committed
+before the run). Metric: deterministic answer-evidence recall —
+the gold answer string appears in the context handed to a
+model — not the official LLM-judge accuracy. Result: **flat
+27/50, graph-window 27/50, graph-session 28/50**, at 1,261.8 /
+4,721.1 / 10,128.4 average context tokens per question. On raw
+chat histories, with no fact extraction, traversal expansion is
+a draw — the graph's sealed-suite margins come from the
+extracted bi-temporal fact layer, and this run is published,
+with analysis, to bound the claim:
+[`benchmark/external_results.md`](benchmark/external_results.md).
 
 ## For judges: verify everything in five minutes
 

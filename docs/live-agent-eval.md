@@ -1,6 +1,6 @@
 # Live-agent evidence pack — run 2 (2026-12-09)
 
-A second, independent live-agent run of the seven sealed agent tasks
+A second live-agent run of the seven sealed agent tasks (fresh-context agents run by the builders — not an unaffiliated third party)
 (`benchmark/agent_tasks.json`, SHA-256
 `10ed20f930dba7edc354a3890099781519d7952ad04a301a60254e2ec388f470`),
 performed by fresh LLM agents that had no access to the task set's
@@ -84,7 +84,7 @@ run 1).
 ## Caveats
 
 - n=1 per condition per run; LLM behaviour varies between runs.
-  Two independent runs now agree on the strict pattern (graph 4–5/7,
+  Two builder-run, fresh-context runs now agree on the strict pattern (graph 4–5/7,
   flat 0/7, no stale errors on either side).
 - The graph condition used the Python API rather than MCP (run 1
   used MCP). The API exposes the same recall operations the MCP
