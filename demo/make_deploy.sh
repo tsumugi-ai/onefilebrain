@@ -7,6 +7,6 @@ set -e
 cd "$(dirname "$0")"
 rm -rf deploy
 mkdir -p deploy
-cp index.html app.js style.css world.cypher real_world.cypher memory.rl deploy/
+cp index.html app.js style.css world.cypher real_world.cypher memory.rl shot-kill.jpg shot-resurrect.jpg shot-poison.jpg shot-time.jpg deploy/
 cp -r vendor deploy/vendor
 echo "deploy/ assembled: $(find deploy -type f | wc -l) files, $(du -sh deploy | cut -f1)"

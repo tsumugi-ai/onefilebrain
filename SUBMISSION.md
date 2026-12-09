@@ -157,10 +157,11 @@ which we do not claim.
 ### Try it
 
 - Browser demo (real Relate WASM engine, no install, no keys):
-  `make demo` → http://localhost:8765 — switch between the 74-node
-  project store and the 817-node real-world store in the same engine;
-  the Lantern store's scripted questions include Q-DAMAGE, the
-  damage report
+  https://tsumugi-ai.github.io/onefilebrain/ — switch between the
+  74-node project store and the 817-node real-world store in the same
+  engine; the Lantern store's scripted questions include Q-DAMAGE,
+  the damage report. (Prefer to run it locally instead?
+  `make demo` → http://localhost:8765)
 - Benchmark: `make setup && make build && make benchmark`
 - Handover: `make switch`
 - Memory self-audit: `make lint`

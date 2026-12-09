@@ -101,6 +101,13 @@ button.sigbtn.ghost{background:#10182b;border-style:dashed}
 .mq .mq-was{color:var(--muted);font-size:11.5px}
 .mq.changed{border-color:#9a3412}
 
+/* ---- stills fallback ---- */
+.stills-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+@media (max-width:980px){.stills-grid{grid-template-columns:1fr}}
+.still{margin:0;background:var(--panel2);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.still img{width:100%;display:block}
+.still figcaption{padding:8px 12px;font-size:13px;font-weight:600;color:var(--text)}
+
 .storebtn { background: var(--panel2, #16213a); color: var(--text, #e6edf7); border: 1px solid var(--line, #1e2a44); border-radius: 8px; padding: 4px 10px; cursor: pointer; font-size: 13px; margin: 0 2px; }
 .storebtn:disabled { opacity: .45; cursor: default; }
 button[data-q]:disabled, #handoverBtn:disabled, #integrityBtn:disabled { opacity: .45; cursor: default; }

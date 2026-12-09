@@ -2,6 +2,10 @@
 
 **One agent's memory. One file. Any agent can pick it up and keep working.**
 
+▶ **Live demo (no install):** https://tsumugi-ai.github.io/onefilebrain/ · 🎬 **2-minute video:** https://www.youtube.com/watch?v=d-8G3qMvptM
+
+![An agent is killed; a different agent resurrects its memory from one .rl file](assets/signature.gif)
+
 OneFileBrain stores an AI agent's entire long-term memory — every fact,
 decision, rationale, and correction from a whole project — as a **single
 Relate file**. Hand that one file to a *different* agent, on a different
