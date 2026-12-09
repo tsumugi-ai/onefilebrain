@@ -29,6 +29,47 @@ say so.
 | Documentation & reproducibility | **14 / 15** | Auditor's score, held by us even after fixing what he cited. The fix sprint corrected the cold-run summary (it now states that both independent attempts were gate-blocked, that the entrant ran the gate under approval, and that the first genuinely independent full-gate run is the 2026-12-09 audit itself), put strict live-agent scores (4/7, 5/7) ahead of any semantic reading everywhere (semantic readings are now labelled builders' self-grading), fixed a stale cover in `benchmark/results.md` (177/397 → 304/583/225), and added a prominent methodological-disclosures section (machine-generated questions; hybrid tuned on the sealed set; paraphrase-probe mitigation). The defects are closed; we do not award ourselves the point back for closing them. |
 | **Total** | **90** (91 at submission) | vs the auditor's 90 / ~91–92. We land at the bottom of his submission range because the +1 for hosting/video is the only submission-night gain we can name in advance. |
 
+## Round 7 note (2026-12-09, after round 6): production use
+
+One line of the round-6 Usefulness basis is no longer true, and
+this note corrects the score for exactly that line and no other.
+
+Round 6 held Usefulness at the auditor's **17**, with the basis
+stating, in part: "no unaffiliated external users, **no production
+deployment**". On 2026-12-09 the entry went into genuine
+production use inside the builder organisation's real work: the
+working memory of the AI prize-hunting line — a real, ongoing
+line with weekly/daily recurring agent sessions — is now a
+OneFileBrain file (25 real facts: the line's rotation, deadlines,
+targets, and owner decisions), used across three process-separated
+sessions the day it was created, and load-bearing in the line's
+current action brief, which a cold process generated from the
+file alone. Two of the day's facts were superseded the same day
+(Kaggle active → on hold by owner order; QNX full-pool candidate
+→ niche-only by owner decision), and planning from either stale
+value would have produced a wrong real-world action; the brief
+rests on the superseding facts, with the stale ones never returned
+as current. Full log, the live store, and the session scripts:
+[`docs/production-use-log.md`](docs/production-use-log.md).
+
+**Adjustment: Usefulness 17 → 18.** Reasoning, against the
+auditor's framework rather than our old one: the specific
+deduction "no production deployment" is now factually closed —
+there is a real deployment, on a real workflow, with real state
+and a documented case of the memory changing an outcome. What
+remains of the auditor's deduction stands untouched: this is the
+builder organisation's own production use, **not** unaffiliated
+external adoption; there are still no external users; and every
+effect size in the sealed suites is still measured on
+self-designed evaluations, with the one external benchmark a
+draw. Awarding more than +1 would claim the external-adoption
+point we do not have; awarding zero would leave a closed
+deduction on the books. **Revised totals: 91 now, 92 at
+submission** (the submission figure keeps round 6's projected
++1 Functionality for hosting/video, unchanged). This note is the
+builders' own mock judging adjusting one line; the independent
+auditor has not re-scored, and no other category moves.
+
 ## What the fix sprint changed (and what it did not)
 
 1. **Corrections (Fix 1).** Every overstatement the audit flagged
@@ -94,7 +135,7 @@ Dimension table (G2 focus, corrected):
 | Live demo | WASM demo (real engine), both stores switchable (74 ↔ 817 nodes); hosting publish-ready, goes live at submission | WDUDT: hosted demo live now |
 | Demo video | Recorded (1:47); narration cites the previous sealed run — re-record from the updated script is a submission-night checklist item, disclosed in SUBMISSION.md | Receipts 1:55, Memory Dial 1:43 — both final |
 | Tests | 48 pytest + Node WASM checks (incl. against the deploy tree) | Memory Dial: 26 pytest + 18-check verifier |
-| Real usage evidence | Builder dogfooding (3 sessions, 0 stale incidents); **no unaffiliated users — conceded** | None stated anywhere in G2 |
+| Real usage evidence | Builder dogfooding (3 sessions, 0 stale incidents) **plus builder production use**: a real work line's live memory (25 real facts, 4 supersessions, brief generated from the file alone — `docs/production-use-log.md`; see round 7 note); **no unaffiliated users — conceded** | None stated anywhere in G2 |
 
 ## Remaining deductions, stated coldly
 
