@@ -182,19 +182,19 @@ which we do not claim.
 ## Demo video
 
 **Recorded:** [`assets/demo-video.mp4`](assets/demo-video.mp4) —
-1:47, 1280×720. It is a programmatic capture of the *real* shipped
-demo (headless Chrome driven over CDP against the local demo server;
-every click is the demo's real button and every answer is the live
-WASM engine's), with locally synthesized narration (Piper TTS) and
-the script's on-screen text burned in. No screen acting, no mocked
-answers. The frame-by-frame script it follows lives in
-[`VIDEO-SCRIPT.md`](VIDEO-SCRIPT.md). **Honest status:** this take's
-narration cites the previous sealed run (177 questions / 397
-facts); the script has been updated to the final sealed numbers
-(304 / 583, plus the damage-report beat) and the video is
-re-recorded from it before submission — the old take is not
-presented as current. Remaining human steps: re-record, then upload
-to YouTube/Vimeo at submission time and link it here.
+1:59 (118.8s), 1920×1080. It is a programmatic capture of the *real*
+shipped demo (the live browser demo driven against the real Relate
+WASM engine; every click is the demo's real button and every answer
+is the live engine's), with locally synthesized narration (Piper
+TTS) and the script's on-screen text burned in. No screen acting, no
+mocked answers. The frame-by-frame script it follows lives in
+[`VIDEO-SCRIPT.md`](VIDEO-SCRIPT.md). This is the final take: its
+narration and on-screen numbers cite the final sealed run
+(304 questions / 583 facts / 225 chains / 817 nodes), it opens with
+the kill-and-resurrect sequence (0:00–0:27), and it is uploaded
+(unlisted) at https://www.youtube.com/watch?v=d-8G3qMvptM and linked
+as the video demo on the Devpost submission (submitted
+2026-12-09).
 
 ## Cover image
 
@@ -209,10 +209,12 @@ no third-party marks. Regenerate with `assets/make_cover.py`.
 - [ ] Add GitHub topics: `relate` (required) and `relate-neo4j-hackathon`.
 - [ ] Confirm `data/memory.rl`, `data/real_memory.rl` and
       `benchmark/results.md` are in the repo.
-- [ ] Re-record the demo video from the updated `VIDEO-SCRIPT.md`
-      (≤ 2 minutes) — the current `assets/demo-video.mp4` (1:47)
-      cites the previous sealed run's numbers.
-- [ ] Upload the video to YouTube/Vimeo as public/unlisted-with-link.
+- [x] Re-record the demo video from the updated `VIDEO-SCRIPT.md`
+      (≤ 2 minutes) — done 2026-12-09: the final take (1:59,
+      1920×1080) cites the final sealed numbers (304/583/225/817).
+- [x] Upload the video to YouTube/Vimeo as public/unlisted-with-link
+      — done 2026-12-09: https://www.youtube.com/watch?v=d-8G3qMvptM
+      (unlisted), linked on the Devpost submission.
 - [ ] Publish the browser demo — prepared and verified locally
       (subpath-safe); follow the runbook in `demo/HOSTING.md`
       (GitHub Pages workflow is in `.github/workflows/pages.yml`;
