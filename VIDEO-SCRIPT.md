@@ -1,14 +1,20 @@
 # Demo video — frame-by-frame shooting script (≤ 2:00)
 
-> **Status: SCRIPT REVISED (2026-12-09) — re-record required.**
-> A recording exists (`assets/demo-video.mp4`, 1:47) but it follows
-> the *previous* script. This revision opens with the signature
-> sequence ("Kill the agent. Keep the memory."), replaces the
-> scripted integrity check with the **live** poison injection, and
-> adds the time-travel finale — all real buttons in the shipped
-> demo's signature card. Segments 1, 4 and 5 below are new and must
-> be recorded; segments 2, 3, 6 and 7 keep narration close to the
-> existing take. This file remains the authoritative script.
+> **Status: RECORDED (2026-12-09) — `assets/demo-video.mp4`, 1:59.**
+> The current recording follows this revised script exactly: the
+> signature sequence ("Kill the agent. Keep the memory.") opens,
+> the poison is injected and retracted **live**, and the
+> time-travel finale closes the demo beats. All visuals are
+> captures of the actual shipped demo (`demo/deploy/`) driven in a
+> real browser — every state (death, resurrection, CONTRADICTS
+> flag, damage report, scrubber endpoints 189 → 225 beliefs /
+> 120 changed) was produced by the real Relate WASM engine at
+> capture time. Narration is AI TTS (Piper, en_US-amy-medium) of
+> the script text below, timed to the segments; on-screen text
+> overlays are burned in. All numbers are the current sealed ones
+> (304 questions / 583 facts / 225 chains / 817 nodes /
+> 86,016-byte file); no figure from the previous 177/397 run
+> appears.
 
 Total narration: ~276 words ≈ 1:58 at a calm 140 words/minute. Every
 click below is a real button in the shipped demo; nothing is mocked,
