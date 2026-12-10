@@ -1,10 +1,11 @@
 # External benchmark results — LongMemEval (third-party authored)
 
-Protocol: `benchmark/EXTERNAL.md` (committed before this run).
+Protocol: `benchmark/EXTERNAL.md` as amended by
+`benchmark/EXTERNAL-ADDENDUM-N100.md` (both committed before this run).
 Data file SHA-256 verified: `08d8dad4be43ee2049a22ff5674eb86725d0ce5ff434cde2627e5e8e7e117894`
 
 Dataset: **LongMemEval** (`longmemeval_s`, Wu et al., ICLR 2025),
-used as-is; subset = every 10th instance by file order, N = 50.
+used as-is; subset = every 5th instance by file order, N = 100.
 Metric: deterministic **answer-evidence recall** — the gold answer
 string appears in the context the condition hands to a model.
 Not the official LLM-judge accuracy; not comparable to published
