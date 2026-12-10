@@ -126,16 +126,38 @@ not a document — is where the reversal was recorded.
 - **Store now:** **31 facts** (25 current, 6 superseded),
   **48 nodes, 102 relationships**, 4 episodes across 2 days.
 
+## Day 2, later — session 5 (2026-12-11, a fifth process)
+
+The same night, the line's plan reversed a third time — and the
+owner also ordered this log's final form: the Usefulness numbers
+on the submission will be refreshed once more, on the morning of
+2026-12-12, just before the edit window closes.
+
+- **Cold open:** session 5 read the then-current plan (pf26,
+  all five categories) from the file alone before writing.
+- **The reversal:** the owner dropped the 4th-place BearSSL
+  entry (pf33 supersedes pf28: submission stands, all brush-up
+  plans cancelled), re-sequenced the sweep weakest-pools-first
+  with the Ports redo rebuilt from scratch but deferred to last
+  (pf32 supersedes pf26), and the session recorded PulseGuard's
+  on-guest verification (pf34) and the completed Relate fix pass
+  with its deadline-eve refresh order (pf35 supersedes pf30).
+- **Post-write check:** a fresh view reads qnx.target = pf32
+  and qnx.submission = pf33; pf26/pf28/pf30 report
+  `superseded`. Stale-fact incidents: **0**, again.
+- **Store now:** **35 facts** (26 current, 9 superseded),
+  **53 nodes, 120 relationships**, 5 episodes across 2 days.
+
 ## Honest limits
 
 - The users are the builder organisation's own agents and its
   owner — real production use of a real workflow, **not**
   unaffiliated external adoption; no external users are claimed.
 - Sessions 1–3 ran on 2026-12-09 because that is the day the
-  line's state genuinely reversed twice; session 4 ran on
-  2026-12-11, the day it reversed again. The file is the line's
-  live store going forward, and this log records its use as it
-  happens.
+  line's state genuinely reversed twice; sessions 4 and 5 ran on
+  2026-12-11, the day it reversed twice more. The file is the
+  line's live store going forward, and this log records its use
+  as it happens.
 - Scale evidence for the product lives in the sealed benchmarks;
   this store is deliberately the size of the real state it tracks
-  (31 facts), not a synthetic enlargement of it.
+  (35 facts), not a synthetic enlargement of it.
