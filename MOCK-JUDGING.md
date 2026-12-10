@@ -70,6 +70,46 @@ submission** (the submission figure keeps round 6's projected
 builders' own mock judging adjusting one line; the independent
 auditor has not re-scored, and no other category moves.
 
+## Round 8 note (2026-12-11): N=100, a second audit, and what is still true
+
+Three facts postdate round 7, and this note records them without
+re-scoring anything ourselves.
+
+- **The external exam now has a leader.** The pre-registered
+  scale-up to N=100 (addendum committed before the run) broke
+  the N=50 draw: **flat 49/100, graph-window 50/100,
+  graph-session 53/100**. The margin is one-directional
+  (discordant pairs 4-0) and concentrated in multi-session
+  questions (17/27 vs 13/27); knowledge-update (12/15) and
+  temporal-reasoning (5/27) tie. The cost stands as published:
+  graph-session spends ~8x flat's context tokens.
+- **Production use ran a second day** (sessions 4-5,
+  2026-12-11), absorbing two more same-day owner reversals:
+  **35 facts, 9 superseded**, daily cold briefs still planning
+  from current values only.
+- **A second independent audit** (2026-12-11, fresh clone;
+  [`docs/independent-audit-2026-12-11.md`](docs/independent-audit-2026-12-11.md))
+  reproduced every load-bearing number - including the full
+  N=100 run, row for row - and scored the entry **93/100**
+  (Creativity 8, Relate 28, Functionality 24, Usefulness 19,
+  Documentation 14). Usefulness rose on the external lead and
+  the deepened production use. Documentation was held at 14
+  because the N=100 result was then referenced by no
+  judge-facing document; that defect is fixed in the state
+  this note ships with (README, SUBMISSION and Devpost now
+  carry it), but we do not award ourselves the point for
+  closing it - **93, the auditor's number, is the score this
+  file carries.**
+
+Still true, and still conceded: no unaffiliated external
+users; the external anchor is one benchmark family; the win
+costs ~8x tokens. Two further pre-registered runs - the full
+set (N=500) and a graph-budget condition capped at 3,000
+tokens - are registered in
+`benchmark/EXTERNAL-ADDENDUM-SCALEUP-2026-12-11.md` to test
+exactly those two weaknesses. Their outcomes will be recorded
+in a round 9 note, whichever way they land.
+
 ## What the fix sprint changed (and what it did not)
 
 1. **Corrections (Fix 1).** Every overstatement the audit flagged
