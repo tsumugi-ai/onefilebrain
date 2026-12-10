@@ -102,14 +102,40 @@ returned as current. Stale-fact incidents in these sessions: **0**.
   documents: the next session inherits pf16/p18/p21/p23 as current
   and pf04/pf06/pf13/pf14 as history.
 
+## Day 2 — session 4 (2026-12-11, a fourth process)
+
+Two days later the line's state reversed again, and the file —
+not a document — is where the reversal was recorded.
+
+- **Cold open:** session 4 briefed itself from the file alone and
+  correctly read the then-current values (pf17 niche strategy,
+  pf18 QNX niche-only) before writing anything.
+- **The reversal:** the owner rejected the niche-only scope and
+  the design mindset behind it. Session 4 recorded pf27 (the
+  100-point design doctrine) superseding pf17, and pf26 (QNX: all
+  five categories) superseding pf18 — both with the owner's
+  reasons on the SUPERSEDES edges — plus the BearSSL submission
+  (pf28), the Ports redo order (pf29), and the Relate re-audit
+  order (pf30).
+- **The brief:** the session then generated the line's
+  2026-12-11 action brief cold from the file
+  (`production-use/action-brief-2026-12-11.md`, recorded as pf31).
+  Planning from the superseded pf18 would have scoped the QNX
+  work to two slots against a direct owner order; the brief
+  plans from pf26/pf27. Stale-fact incidents: **0**, again.
+- **Store now:** **31 facts** (25 current, 6 superseded),
+  **48 nodes, 102 relationships**, 4 episodes across 2 days.
+
 ## Honest limits
 
 - The users are the builder organisation's own agents and its
   owner — real production use of a real workflow, **not**
   unaffiliated external adoption; no external users are claimed.
-- The three sessions ran on one day because that is the day the
-  line's state genuinely reversed twice; the file is the line's
-  live store going forward, and this log records its first day.
+- Sessions 1–3 ran on 2026-12-09 because that is the day the
+  line's state genuinely reversed twice; session 4 ran on
+  2026-12-11, the day it reversed again. The file is the line's
+  live store going forward, and this log records its use as it
+  happens.
 - Scale evidence for the product lives in the sealed benchmarks;
   this store is deliberately the size of the real state it tracks
-  (25 facts), not a synthetic enlargement of it.
+  (31 facts), not a synthetic enlargement of it.

@@ -215,11 +215,10 @@ no third-party marks. Regenerate with `assets/make_cover.py`.
 - [x] Upload the video to YouTube/Vimeo as public/unlisted-with-link
       — done 2026-12-09: https://www.youtube.com/watch?v=d-8G3qMvptM
       (unlisted), linked on the Devpost submission.
-- [ ] Publish the browser demo — prepared and verified locally
-      (subpath-safe); follow the runbook in `demo/HOSTING.md`
-      (GitHub Pages workflow is in `.github/workflows/pages.yml`;
-      one Settings toggle remains). Add the live link on Devpost.
-- [ ] On Devpost: create the project, paste Title / Tagline / Full
+- [x] Publish the browser demo — done 2026-12-09: live at
+      https://tsumugi-ai.github.io/onefilebrain/ (GitHub Pages),
+      linked on Devpost and in the README.
+- [x] On Devpost: create the project, paste Title / Tagline / Full
       description from this file, upload `assets/cover.png` as the
       project image, link the repo and the video, list Built-with,
       and include the AI-use disclosure from the README.
