@@ -26,7 +26,9 @@ and in git history *before* its official run; the runners refuse to
 score a tampered set. Full detail: [`benchmark/results.md`](benchmark/results.md).
 External check (third-party authored, unsealed): LongMemEval
 subset — flat 27/50, graph-window 27/50, graph-session 28/50 on
-answer-evidence recall; see 'External evaluation' below.
+answer-evidence recall; pre-registered scale-up at N = 100:
+flat 49/100, graph-window 50/100, graph-session 53/100; see
+'External evaluation' below.
 Mock-judging against the field: [`MOCK-JUDGING.md`](MOCK-JUDGING.md).
 Usage evidence, honestly labelled: a 3-session dogfooding log from
 real work on this entry ([`docs/dogfooding-log.md`](docs/dogfooding-log.md)),
