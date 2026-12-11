@@ -409,6 +409,11 @@ flat (49/100, discordant 1-0), level with graph-window at
 ~29% of its token cost. The recall/cost frontier is
 measured, not asserted:
 [`benchmark/external_results_budget.md`](benchmark/external_results_budget.md).
+The budgeted traversal is a product API, not benchmark
+scaffolding: it ships in `src/onefilebrain/traversal.py`
+(`graph_context` with `mode="budget"` and a `token_cap`,
+alongside the window and session modes), and the benchmark
+runner calls it.
 
 ## For judges: verify everything in five minutes
 

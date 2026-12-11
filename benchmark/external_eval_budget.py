@@ -17,6 +17,10 @@ Run B of EXTERNAL-ADDENDUM-SCALEUP-2026-12-11.md: adds the
 graph-budget condition (traversal admitted under a 3,000-token
 cap, priority and accounting fixed in the addendum before this
 runner was written).
+
+All traversal (window / session / budget) is the product API in
+`onefilebrain.traversal`; this runner holds no traversal logic
+of its own.
 """
 
 import argparse
@@ -32,6 +36,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 from onefilebrain.baseline import FlatMemory          # noqa: E402
 from onefilebrain.model import connect, rows          # noqa: E402
 from onefilebrain.tokens import estimate_tokens       # noqa: E402
+from onefilebrain.traversal import graph_context      # noqa: E402
 
 PINNED_SHA256 = "08d8dad4be43ee2049a22ff5674eb86725d0ce5ff434cde2627e5e8e7e117894"
 STRIDE = 5
@@ -109,94 +114,7 @@ def build_store(instance, path):
     return conn, line_by_uid
 
 
-def graph_context(cur, seed_uids, mode):
-    """Expand seed turns by traversal; return ordered unique lines."""
-    picked = {}
-    for uid in seed_uids:
-        if mode == "window":
-            found = rows(cur,
-                         "MATCH (t:Turn {uid:$uid}) "
-                         "OPTIONAL MATCH (t)-[:NEXT*1..2]->(a:Turn) "
-                         "OPTIONAL MATCH (t)<-[:NEXT*1..2]-(b:Turn) "
-                         "RETURN t.uid AS u, t.line AS line, "
-                         "a.uid AS au, a.line AS aline, "
-                         "b.uid AS bu, b.line AS bline", {"uid": uid})
-            for r in found:
-                picked[r["u"]] = r["line"]
-                if r["au"]:
-                    picked[r["au"]] = r["aline"]
-                if r["bu"]:
-                    picked[r["bu"]] = r["bline"]
-        else:  # session
-            # NOTE: the chained pattern's two IN_SESSION edges must be
-            # distinct relationships, so the seed turn itself is NOT
-            # matched as `o` — fetch the seed's own line explicitly.
-            seed = rows(cur, "MATCH (t:Turn {uid:$uid}) "
-                             "RETURN t.line AS line", {"uid": uid})
-            if seed:
-                picked[uid] = seed[0]["line"]
-            found = rows(cur,
-                         "MATCH (t:Turn {uid:$uid})-[:IN_SESSION]->(s:Session)"
-                         "<-[:IN_SESSION]-(o:Turn) "
-                         "RETURN o.uid AS u, o.line AS line", {"uid": uid})
-            for r in found:
-                picked[r["u"]] = r["line"]
-    def order_key(item):
-        uid = item[0]
-        sid, ti = uid.rsplit("#", 1)
-        return (sid_order[sid], int(ti))
-    return [line for _, line in sorted(picked.items(), key=order_key)]
-
-
 BUDGET_CAP = 3000
-
-
-def budget_lines(cur, seed_uids, cap=BUDGET_CAP):
-    """graph-budget context, exactly as pre-registered in
-    EXTERNAL-ADDENDUM-SCALEUP-2026-12-11.md: seeds first (BM25
-    rank order), then the seed sessions' remaining turns by
-    distance from the nearest seed (ties: session order, turn
-    index); a turn is admitted only if the joined chronological
-    context stays within cap under estimate_tokens."""
-    line_by_uid = {}
-    sess_turns = {}
-    seed_tis = {}
-    for uid in seed_uids:
-        sid, ti = uid.rsplit("#", 1)
-        seed_tis.setdefault(sid, []).append(int(ti))
-    for sid in seed_tis:
-        found = rows(cur, "MATCH (s:Session {id:$sid})<-[:IN_SESSION]-(o:Turn) "
-                          "RETURN o.uid AS u, o.line AS line", {"sid": sid})
-        for r in found:
-            line_by_uid[r["u"]] = r["line"]
-            s2, t2 = r["u"].rsplit("#", 1)
-            sess_turns.setdefault(s2, []).append((int(t2), r["u"]))
-
-    def order_key(uid):
-        sid, ti = uid.rsplit("#", 1)
-        return (sid_order[sid], int(ti))
-
-    admitted = []
-
-    def fits(uid):
-        trial = sorted(admitted + [uid], key=order_key)
-        return estimate_tokens("\n".join(line_by_uid[u] for u in trial)) <= cap
-
-    seed_set = set(seed_uids)
-    for uid in seed_uids:
-        if uid in line_by_uid and fits(uid):
-            admitted.append(uid)
-    cands = []
-    for sid, turns in sess_turns.items():
-        for ti, uid in turns:
-            if uid in seed_set:
-                continue
-            dist = min(abs(ti - st) for st in seed_tis[sid])
-            cands.append((dist, sid_order[sid], ti, uid))
-    for _, _, _, uid in sorted(cands):
-        if fits(uid):
-            admitted.append(uid)
-    return [line_by_uid[u] for u in sorted(admitted, key=order_key)]
 
 
 sid_order = {}
@@ -213,9 +131,10 @@ def score_instance(instance, workdir):
     store = os.path.join(workdir, f"ext_{instance['question_id']}.rl")
     conn, _ = build_store(instance, store)
     cur = conn.cursor()
-    win_lines = graph_context(cur, seed_uids, "window")
-    ses_lines = graph_context(cur, seed_uids, "session")
-    bud_lines = budget_lines(cur, seed_uids)
+    win_lines = graph_context(cur, seed_uids, "window", sid_order)
+    ses_lines = graph_context(cur, seed_uids, "session", sid_order)
+    bud_lines = graph_context(cur, seed_uids, "budget", sid_order,
+                              token_cap=BUDGET_CAP)
     conn.close()
     os.remove(store)
 
