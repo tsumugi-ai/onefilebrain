@@ -213,6 +213,39 @@ Dimension table (G2 focus, corrected):
   further independent audit prices these runs; one is
   scheduled before the 2026-12-12 11:00 edit deadline.
 
+## Round 10 note (2026-12-11): the fact layer, on external data
+
+- **This answers the audit's Relate deduction directly.**
+  The 2026-12-11 audit held Relate at 28 because the core
+  evidence for the bi-temporal fact layer was self-authored
+  and the external run "deliberately does not exercise this
+  machinery". So the machinery itself - rule extraction into
+  a real store per instance, SUPERSEDES chains,
+  `fact_as_of` - was run on all 500 LongMemEval instances,
+  under a pre-registered addendum
+  (`benchmark/EXTERNAL-ADDENDUM-FACTLAYER-2026-12-11.md`).
+- **The evidence is a mechanism demonstration, not a score
+  condition, and we present it as exactly that.** No
+  hit-rate claim is registered or made. The typed route
+  fired on 3/500 instances and returned the chain's current
+  value in all 3: a mortgage pre-approval chain resolved to
+  $400,000 at the question date (scored hit); the disclosed
+  router case fix let a correctly extracted residence fact
+  answer (scored hit); a 5K personal-best chain resolved to
+  25:50, mechanism-correct and scored MISS on the gold
+  string's format - the miss stands in the count.
+- **Reach is the honest headline.** Typed facts exist for
+  105/500 instances (21.0%), chains in 18/500 (3.6%), and
+  the router matched only 8 questions. The prototype's
+  expectation of firing on ~4-6% did not hold over the full
+  exam (actual 0.6%), and the addendum's Outcome says so.
+  Extraction and routing coverage - not the store, not the
+  query layer - are where this mechanism stops on
+  third-party data today.
+- **We do not re-score.** Whether this retires any part of
+  the auditor's -2 is the auditor's call, in the re-audit
+  scheduled before the 2026-12-12 11:00 edit deadline.
+
 ## Gap history (rounds 1–5, condensed) and round 6
 
 Rounds 1–5 closed, in order: missing video (recorded; re-record

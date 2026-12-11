@@ -135,7 +135,18 @@ measured too (`benchmark/external_results_full.md`,
 `benchmark/external_results_budget.md`). The
 graph's margins in the sealed suites come from the extracted
 fact layer; the external run is there to bound that claim, not
-to extend it.
+to extend it. The fact layer itself has also been run on
+that exam — as a mechanism demonstration under a
+pre-registered addendum, not as a score condition: rule
+extraction into a real store per instance, answered by
+as-of queries over supersession chains, resolved a mortgage
+pre-approval chain to its current value ($400,000) at the
+question date, and returned the chain's current value in
+all 3 cases the typed route reached. Its reach is the
+measured limit: typed facts for 21.0% of instances, chains
+in 3.6%, the route firing on 3/500 — extraction coverage is
+the bottleneck, stated in full in
+`benchmark/external_results_factlayer.md`.
 
 And the product is in production use by its builders: since
 2026-12-09, the working memory of a real, ongoing work line —

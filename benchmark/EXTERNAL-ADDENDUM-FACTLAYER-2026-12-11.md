@@ -143,6 +143,63 @@ by name in the Outcome.
 5. **fact-stmt route**: hits over all 500 and average context
    tokens, as measured.
 
-## Outcome
+## Outcome (run executed 2026-12-11, published as pre-registered)
 
-_To be filled in after the run, exactly as measured._
+Runner `external_eval_factlayer.py`; full table in
+`benchmark/external_results_factlayer.md`.
+
+**Typed route, all 500:** routed **8/500**, fired **3/500**,
+hits **2**, value hits **2**, mechanism-correct **3/3** as-of
+answers checked, average context 71.0 tokens over the 3 fired
+instances. All three firings are knowledge-update questions:
+
+- `852ce960` (mortgage pre-approval): chain $350,000
+  @2023-08-11 -> $400,000 @2023-11-30; the as-of query at the
+  question date returned **$400,000** - scored hit, value hit,
+  mechanism-correct.
+- `830ce83f` ("Where did Rachel move to ...?"): the
+  pre-registered router fix routed the question; the single
+  extracted fact (`rachel.residence = the suburbs`,
+  2023-05-27) was returned - scored hit, value hit,
+  mechanism-correct. In the prototype this instance's correct
+  fact sat unused behind the case bug; the fix's effect is
+  exactly this one instance, and it is visible as such.
+- `6a1eabeb` (charity 5K personal best): chain 27:12 ->
+  25:50; supersession resolved to **25:50**, the semantically
+  correct current value - mechanism-correct, and scored
+  **MISS**, because the gold string's normalized form appears
+  in no context. As registered: the two facts are reported
+  separately, and the miss stands in the count.
+
+**The registered expectation missed, and that is recorded
+too.** The prototype expected the typed route to fire on
+roughly 4-6% of instances; it fired on 3/500 (0.6%), and the
+router matched only 8 questions at all. The extrapolation
+came from a knowledge-update + multi-session subset - the
+two question families the router's patterns were written
+from - and does not hold over the full exam. The narrowest
+gate is the router itself, then extraction: the mechanism
+was correct in 3 of 3 cases it was reached, and it was
+reached almost nowhere.
+
+**Coverage reproduced the prototype's extraction-only pass
+exactly**: 105/500 instances (21.0%) with >= 1 typed fact,
+128 typed facts, 292,880 statement facts, predicate
+distribution unchanged (residence 110 of 128). Supersession:
+18/500 instances (3.6%) contain a chain - 18 chains,
+19 SUPERSEDES edges in total.
+
+**fact-stmt route:** 170/500 hits at 358.8 average context
+tokens - below flat's published 221/500 on the same set, as
+the prototype's subset already indicated. Reported as
+measured; no claim is made from it.
+
+**What this establishes, as registered and no more:** the
+bi-temporal machinery - extraction into a real store,
+supersession chains, as-of resolution - operates correctly
+on third-party data in every case it was reached (3/3,
+including a two-value money chain resolved at the question
+date). Reach is the bottleneck: extraction coverage 21%,
+chains 3.6%, router firing 0.6%. This is a mechanism
+demonstration with its coverage table, not a benchmark
+condition, and no hit-rate claim follows from it.

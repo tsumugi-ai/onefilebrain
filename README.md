@@ -415,6 +415,28 @@ scaffolding: it ships in `src/onefilebrain/traversal.py`
 alongside the window and session modes), and the benchmark
 runner calls it.
 
+The fact layer itself was then run on the same exam, as a
+mechanism demonstration under its own pre-registered
+addendum
+([`benchmark/EXTERNAL-ADDENDUM-FACTLAYER-2026-12-11.md`](benchmark/EXTERNAL-ADDENDUM-FACTLAYER-2026-12-11.md)):
+deterministic rule extraction built a real OneFileBrain
+store per instance, and questions were answered by
+`fact_as_of` over the extracted supersession chains. Where
+the mechanism was reached, it resolved correctly on
+third-party data: a mortgage pre-approval chain ($350,000,
+then $400,000) answered $400,000 at the question date, and
+a charity 5K personal-best chain resolved to the current
+25:50 (the metric scores that one MISS - the gold string's
+format appears in no context - and the miss stands in the
+published count). Reach, not correctness, is the measured
+bottleneck: typed facts were extracted for 105/500
+instances (21.0%), supersession chains formed in 18/500
+(3.6%), and the typed route fired on 3/500, returning the
+chain's current value in all 3. Extraction and routing
+coverage are the open problem, stated plainly in the full
+results:
+[`benchmark/external_results_factlayer.md`](benchmark/external_results_factlayer.md).
+
 ## For judges: verify everything in five minutes
 
 ```sh
