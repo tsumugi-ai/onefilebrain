@@ -123,3 +123,63 @@ def budgeted_graph_context(cur, seed_uids, session_order,
         if fits(uid):
             admitted.append(uid)
     return [line_by_uid[u] for u in sorted(admitted, key=order_key)]
+
+
+def session_order_from_store(cur):
+    """Derive the session_order mapping (session id -> index) from a
+    Turn/Session store itself: the Session nodes' `n` property, falling
+    back to the order the store returns them in. This is the same
+    mapping the benchmark runners build from the dataset; deriving it
+    from the store is what lets the CLI / MCP surfaces call
+    graph_context without a dataset at hand."""
+    found = rows(cur, "MATCH (s:Session) RETURN s.id AS id, s.n AS n")
+    found.sort(key=lambda r: (r["n"] is None,
+                              r["n"] if r["n"] is not None else 0))
+    return {r["id"]: i for i, r in enumerate(found)}
+
+
+# -- CLI surface ------------------------------------------------------------
+# `python -m onefilebrain.traversal --store turns.rl --seeds s1#3,s1#7
+#   --mode budget [--token-cap 3000]`
+# A thin call into graph_context above; the CLI holds no traversal
+# logic of its own.
+
+def main(argv=None):
+    import argparse
+    import sys
+
+    from .model import connect
+
+    ap = argparse.ArgumentParser(
+        prog="onefilebrain.traversal",
+        description="Expand seed turns over a Turn/Session Relate store "
+                    "with the product traversal modes.")
+    ap.add_argument("--store", required=True,
+                    help="path to a Turn/Session .rl store")
+    ap.add_argument("--seeds", required=True,
+                    help="comma-separated seed turn uids, e.g. s1#3,s1#7")
+    ap.add_argument("--mode", choices=["window", "session", "budget"],
+                    default="session")
+    ap.add_argument("--token-cap", type=int, default=None,
+                    help="hard token cap for --mode budget "
+                         f"(default {DEFAULT_TOKEN_CAP})")
+    args = ap.parse_args(argv)
+
+    conn = connect(args.store)
+    try:
+        cur = conn.cursor()
+        order = session_order_from_store(cur)
+        seeds = [s.strip() for s in args.seeds.split(",") if s.strip()]
+        lines = graph_context(cur, seeds, args.mode, order,
+                              token_cap=args.token_cap)
+    finally:
+        conn.close()
+    for line in lines:
+        print(line)
+    print(f"[{args.mode}] {len(lines)} turns · "
+          f"{estimate_tokens(chr(10).join(lines))} tokens", file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

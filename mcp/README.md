@@ -62,3 +62,39 @@ Because the server is read-only and the memory is one file, handing an
 agent this MCP config *is* handing it the project's memory — the third
 surface (after the Python API and the browser WASM demo) reading the
 identical graph.
+
+## The product tools — OneFileBrain's own MCP server
+
+The server above is Relate's generic surface: the caller writes the
+Cypher. OneFileBrain also ships its own MCP server that exposes the
+**product API as named tools** — the recall operations of
+`onefilebrain.recall` and the traversal modes of
+`onefilebrain.traversal`, each handler a thin call into those modules
+(standard-library stdio JSON-RPC, no extra dependency, read-only):
+
+```sh
+python -m onefilebrain.mcp_server --store data/memory.rl --turns-store turns.rl
+```
+
+```json
+{
+  "mcpServers": {
+    "onefilebrain-api": {
+      "command": "python",
+      "args": ["-m", "onefilebrain.mcp_server",
+               "--store", "/ABS/PATH/data/memory.rl",
+               "--turns-store", "/ABS/PATH/turns.rl"]
+    }
+  }
+}
+```
+
+Tools over `--store` (a Fact store): `current_fact`, `fact_as_of`,
+`fact_history`, `fact_supersession`, `fact_depends_on`, `fact_impact`,
+`contradictions`, `fact_status`, `fact_source`. Over `--turns-store`
+(a Turn/Session store): `graph_context` with `mode` = `window` /
+`session` / `budget` and an optional `token_cap` — the same traversal
+the external benchmark's graph conditions run. Either store flag may
+be omitted; tools for the missing store answer with a tool error
+saying which flag to add. Covered by `tests/test_surfaces.py`, which
+asserts the tools' outputs equal the product API called directly.

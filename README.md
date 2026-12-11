@@ -131,10 +131,23 @@ statements the page issues and asserts the live results.
 - **Python:** `pip install .` from this repo — verified from a clean
   virtualenv: the installed package opens `data/memory.rl` and answers
   recall queries from any working directory.
+- **Command line:** `python -m onefilebrain.recall --store
+  data/memory.rl as-of pricing model 2026-03-15` — every recall
+  operation (current / as-of / history / supersession / depends-on /
+  impact / contradictions / status / source) is a subcommand, and
+  `python -m onefilebrain.traversal --store turns.rl --seeds s1#3
+  --mode budget` reaches the window / session / budget traversal
+  modes over a Turn/Session store. Both CLIs are thin calls into the
+  same product API the benchmarks measure.
 - **Any MCP-capable agent:** paste the config in
   [`mcp/README.md`](mcp/README.md) into your host, point it at a
   `.rl` memory file, restart — verified end-to-end against Relate
   v1.5.0 (`initialize` → `tools/list` → `read_cypher` → `get_schema`).
+  Or serve the product operations themselves as named MCP tools with
+  OneFileBrain's own server: `python -m onefilebrain.mcp_server
+  --store data/memory.rl [--turns-store turns.rl]` exposes
+  `fact_as_of`, `current_fact`, `graph_context` (all three traversal
+  modes) and the rest of the recall API — no hand-written Cypher.
 - **Browser:** the demo in [`demo/`](demo/) is a static site —
   `./demo/make_deploy.sh` assembles the exact publishable directory
   (real Relate WASM engine, no CDN, no keys).
@@ -441,6 +454,31 @@ coverage are the open problem, stated plainly in the full
 results:
 [`benchmark/external_results_factlayer.md`](benchmark/external_results_factlayer.md).
 
+A pre-registered follow-up (2026-12-12,
+[`benchmark/EXTERNAL-ADDENDUM-FACTLAYER-V2-2026-12-12.md`](benchmark/EXTERNAL-ADDENDUM-FACTLAYER-V2-2026-12-12.md))
+then widened the two deterministic front ends — the
+extractor's pattern library and the question router — with
+the machinery behind them unchanged, and re-ran all 500.
+Its registered primary reach criterion (the typed route
+firing on at least 12/500) was **missed**: the route fired
+on 4/500 (v1: 3/500; routed 18/500 vs 8), with 3 scored
+hits, and it stayed mechanism-correct in every case it
+reached — 4/4 as-of answers (v1: 3/3). The control
+condition reproduced v1 exactly (170/500), so the
+comparison is valid. Coverage did rise, but the headline
+figures must not be quoted without their decomposition:
+one new pattern family (`university`) is over-broad and
+matches everyday motion rather than education — 802 of
+the 1,015 typed facts carry that predicate, mostly noise.
+Excluding it, the same run measures typed facts in
+163/500 instances (32.6%, v1: 21.0%) and chains in 27/500
+(5.4%, v1: 3.6%) — a real but far smaller gain, and the
+firing bottleneck sits in the shape of the questions
+themselves, which no wider front end of this shape
+reaches. Full results, published as measured:
+[`benchmark/external_results_factlayer_v2.md`](benchmark/external_results_factlayer_v2.md)
+(runner: `benchmark/external_eval_factlayer_v2.py`).
+
 ## For judges: verify everything in five minutes
 
 ```sh
@@ -494,6 +532,9 @@ make lint                                # memory integrity report for both stor
 make audit                               # damage report + belief diff smoke run on both stores
 make demo                                # browser demo on http://localhost:8765
 PYTHONPATH=src .venv/bin/python -m onefilebrain.hybrid "What database does the project use now?"   # natural-language entry point
+PYTHONPATH=src .venv/bin/python -m onefilebrain.recall --store data/memory.rl as-of pricing model 2026-03-15   # recall CLI: every recall op is a subcommand
+PYTHONPATH=src .venv/bin/python -m onefilebrain.traversal --store turns.rl --seeds s1#3 --mode budget   # traversal CLI: window / session / budget over a Turn/Session store
+PYTHONPATH=src .venv/bin/python -m onefilebrain.mcp_server --store data/memory.rl   # the product API as MCP tools (stdio)
 .venv/bin/python benchmark/hybrid_eval.py    # hybrid evaluation -> benchmark/hybrid_results.md
 .venv/bin/python benchmark/adr_case.py       # PEP 632 case study -> docs/adr-case-study.md
 ```
@@ -580,6 +621,9 @@ Runs the real Relate WASM engine in your tab: the signature sequence
 ("Kill the agent. Keep the memory." — see *The moment* above), the
 graph explorer, the scripted questions (each answer shows its Cypher,
 its proof path highlighted in the graph, and its context size), the
+**as-of explorer** — the unscripted form of `fact_as_of`: pick any
+entity + predicate in either store and a date, and the fact valid on
+that date is computed live next to today's — the
 **"Hand the file to a NEW agent"** handover, and the integrity check
 that catches the poisoned fact. Details:
 [`demo/README.md`](demo/README.md).
@@ -593,6 +637,25 @@ relate serve --database data/memory.rl --mcp stdio --read-only
 Verified end-to-end (initialize → tools/list → `read_cypher`).
 Configs for Claude Code / Claude Desktop / Cursor:
 [`mcp/README.md`](mcp/README.md).
+
+That server is Relate's generic surface — the caller writes the
+Cypher. OneFileBrain also ships its own MCP server that exposes the
+product API as named tools (standard-library stdio JSON-RPC, no extra
+dependency, read-only):
+
+```sh
+python -m onefilebrain.mcp_server --store data/memory.rl --turns-store turns.rl
+```
+
+Tools: `current_fact`, `fact_as_of`, `fact_history`,
+`fact_supersession`, `fact_depends_on`, `fact_impact`,
+`contradictions`, `fact_status`, `fact_source` (over `--store`) and
+`graph_context` — the window / session / budget traversal modes —
+over `--turns-store`. Every handler is a thin call into
+`onefilebrain.recall` / `onefilebrain.traversal`, so an agent working
+over MCP runs exactly the code the benchmarks measure. Covered by
+`tests/test_surfaces.py` (tool outputs are asserted equal to the
+product API called directly).
 
 ## Where the data lives
 

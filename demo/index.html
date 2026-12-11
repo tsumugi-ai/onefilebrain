@@ -124,6 +124,15 @@
       <button data-q="damage"><span class="q">Q-DAMAGE · A fact we killed turned out to matter. What breaks?</span><span class="d">Damage report: every superseded / retracted fact + its DEPENDS_ON blast radius</span></button>
     </div>
 
+    <h3>As-of explorer — the product API, unscripted</h3>
+    <p class="sub">Q3 above is one fixed as-of question. This explorer is the general surface — the same bi-temporal recall as the Python <code>Memory.fact_as_of</code>, the CLI (<code>python -m onefilebrain.recall as-of &lt;entity&gt; &lt;predicate&gt; &lt;date&gt;</code>) and the MCP <code>fact_as_of</code> tool. Pick <i>any</i> entity and predicate in the loaded store, choose a date, and the fact valid on that date is computed live, next to the fact that is current today. It works on both stores.</p>
+    <div class="asof-bar">
+      <label>Entity <select id="asofEntity"></select></label>
+      <label>Predicate <select id="asofPredicate"></select></label>
+      <label>Date <input type="date" id="asofDate" value="2026-03-15"></label>
+      <button class="primary" id="asofBtn">Ask as-of &#8594;</button>
+    </div>
+
     <h3>Switch agent — the handover moment</h3>
     <p class="sub">This destroys the current <code>RelateDb</code> instance, creates a brand-new one with zero prior state, rebuilds the identical graph from <code>world.cypher</code>, and asks the handover question as the new agent, Beacon.</p>
     <button class="primary" id="handoverBtn">Hand the file to a NEW agent (Beacon) &#8594;</button>

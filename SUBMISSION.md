@@ -146,7 +146,24 @@ all 3 cases the typed route reached. Its reach is the
 measured limit: typed facts for 21.0% of instances, chains
 in 3.6%, the route firing on 3/500 — extraction coverage is
 the bottleneck, stated in full in
-`benchmark/external_results_factlayer.md`.
+`benchmark/external_results_factlayer.md`. A pre-registered
+follow-up (2026-12-12,
+`benchmark/EXTERNAL-ADDENDUM-FACTLAYER-V2-2026-12-12.md`)
+widened the extractor's patterns and the question router
+and re-ran all 500 with the machinery unchanged: its
+registered primary reach criterion (firing on at least
+12/500) was missed — the route fired on 4/500, with 3
+scored hits, and stayed mechanism-correct in all 4 cases
+it reached (4/4 as-of answers). Coverage rose, with a
+qualification that is part of the result: one new pattern
+family (`university`) over-matches everyday motion rather
+than education (802 of 1,015 typed facts, mostly noise),
+so the headline coverage (81.0% of instances with a typed
+fact, 46.8% with a chain) must not be quoted alone;
+excluding that predicate, the same run measures typed
+facts in 32.6% of instances and chains in 5.4% — above
+v1's 21.0% and 3.6%, but a far smaller gain, published as
+measured in `benchmark/external_results_factlayer_v2.md`.
 
 And the product is in production use by its builders: since
 2026-12-09, the working memory of a real, ongoing work line —
@@ -190,14 +207,19 @@ which we do not claim.
   https://tsumugi-ai.github.io/onefilebrain/ — switch between the
   74-node project store and the 817-node real-world store in the same
   engine; the Lantern store's scripted questions include Q-DAMAGE,
-  the damage report. (Prefer to run it locally instead?
+  the damage report. Both stores also carry the unscripted **as-of
+  explorer**: pick any entity + predicate and a date, and the fact
+  valid on that date is computed live next to today's — the demo
+  form of `fact_as_of`. (Prefer to run it locally instead?
   `make demo` → http://localhost:8765)
 - Benchmark: `make setup && make build && make benchmark`
 - Handover: `make switch`
 - Memory self-audit: `make lint`
 - Damage report / belief diff: `python -m onefilebrain.audit damage data/memory.rl` · `python -m onefilebrain.audit diff data/real_memory.rl 2023-06-01 2026-01-01`
 - Natural language: `python -m onefilebrain.hybrid "What database does the project use now?"`
-- MCP: `relate serve --database data/memory.rl --mcp stdio --read-only`
+- Recall CLI: `python -m onefilebrain.recall --store data/memory.rl as-of pricing model 2026-03-15` — every recall operation (current / as-of / history / supersession / depends-on / impact / contradictions / status / source) as a subcommand
+- Traversal CLI: `python -m onefilebrain.traversal --store turns.rl --seeds s1#3 --mode budget` — the window / session / budget expansion modes over a Turn/Session store
+- MCP: `relate serve --database data/memory.rl --mcp stdio --read-only` (Relate's generic `read_cypher` surface), or the product API as named tools: `python -m onefilebrain.mcp_server --store data/memory.rl --turns-store turns.rl` exposes `fact_as_of`, `current_fact`, `graph_context` (all three traversal modes) and the rest of the recall API — thin calls into the same modules, no hand-written Cypher
 
 ## Built with
 

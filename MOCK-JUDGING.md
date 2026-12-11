@@ -246,6 +246,52 @@ Dimension table (G2 focus, corrected):
   the auditor's -2 is the auditor's call, in the re-audit
   scheduled before the 2026-12-12 11:00 edit deadline.
 
+## Round 11 note (2026-12-12): the product API, reachable from every surface
+
+The audit's Functionality deduction was that the core machinery
+lived on the benchmark side of the house: the traversal modes were
+a product API (`onefilebrain.traversal`) that only the benchmark
+runners called, the fact layer's as-of recall was reachable only
+from Python (or by hand-writing Cypher against Relate's generic
+MCP server), and the demo's as-of was one scripted question with a
+fixed date. Round 11 adds no new logic — it adds the missing
+*reach*, each surface a thin call into the same modules:
+
+- **CLI.** `python -m onefilebrain.recall` exposes every recall
+  operation as a subcommand (`current / as-of / history /
+  supersession / depends-on / impact / contradictions / status /
+  source`); `python -m onefilebrain.traversal` exposes the
+  window / session / budget modes over any Turn/Session store,
+  deriving the session order from the store itself.
+- **MCP.** `python -m onefilebrain.mcp_server` serves the product
+  API as named tools (`fact_as_of`, `current_fact`, `graph_context`
+  in all three modes, and the rest of the recall API) over stdio —
+  standard-library JSON-RPC, no extra dependency, read-only. It
+  complements Relate's generic `read_cypher` server; it does not
+  replace it.
+- **Demo.** The browser demo gains an unscripted **as-of
+  explorer**: any (entity, predicate) pair in either store plus a
+  date, computed live by the WASM engine with the as-of fact shown
+  next to today's. Its queries were verified headlessly against
+  the real engine on both stores (Lantern pricing @2026-03-15 →
+  the per-seat fact, matching the Python API; UK prime minister
+  @2024-06-01 → Sunak), and the pre-existing demo suite still
+  passes in full.
+
+**Verification.** `tests/test_surfaces.py` (11 tests) asserts each
+surface's output equals the product API called directly — a
+surface passes only by calling the same code. Suite: 64 passed
+(53 + 11). Sealed benchmark files byte-identical; `make switch`
+PASS; demo WASM suite ALL TESTS PASSED.
+
+**What did not change.** The traversal modes still do not appear
+in the browser demo as modes: the demo's stores are Fact stores
+and hold no Turn/Session nodes, so there is nothing honest for a
+window/session/budget control to operate on — the demo surface
+for traversal remains the CLI and MCP tools. No scores are
+re-stated here; whether this retires any part of the auditor's
+Functionality deduction is the auditor's call.
+
 ## Gap history (rounds 1–5, condensed) and round 6
 
 Rounds 1–5 closed, in order: missing video (recorded; re-record

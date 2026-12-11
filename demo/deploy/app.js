@@ -432,6 +432,64 @@ function runQuestion(key, extraNote) {
   $("#result").scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
+/* ------------- as-of explorer (unscripted fact_as_of) -------------
+   The general bi-temporal surface: the same query semantics as the
+   Python Memory.fact_as_of / the recall CLI / the MCP fact_as_of
+   tool, over any (entity, predicate) in the loaded store. The option
+   lists are populated from the store itself at load time. */
+let asofPairs = [];   // [{entity, predicate}] present in the loaded store
+
+function populateAsOf() {
+  const env = exec("MATCH (f:Fact)-[:ABOUT]->(e:Entity) RETURN DISTINCT e.id AS entity, f.predicate AS predicate");
+  asofPairs = env.rows.map((r) => ({ entity: r.entity, predicate: r.predicate }));
+  const ents = [...new Set(asofPairs.map((p) => p.entity))].sort();
+  const es = $("#asofEntity");
+  es.innerHTML = ents.map((e) => "<option value='" + esc(e) + "'>" + esc(e) + "</option>").join("");
+  if (ents.includes("pricing")) es.value = "pricing";
+  syncAsOfPredicates();
+  $("#asofDate").value = storeName === "lantern" ? "2026-03-15" : "2024-06-01";
+}
+function syncAsOfPredicates() {
+  const ent = $("#asofEntity").value;
+  const preds = [...new Set(asofPairs.filter((p) => p.entity === ent).map((p) => p.predicate))].sort();
+  const ps = $("#asofPredicate");
+  ps.innerHTML = preds.map((p) => "<option value='" + esc(p) + "'>" + esc(p) + "</option>").join("");
+  if (preds.includes("model")) ps.value = "model";
+}
+function runAsOf() {
+  const entity = $("#asofEntity").value, predicate = $("#asofPredicate").value, d = $("#asofDate").value;
+  if (!entity || !predicate || !d) return;
+  const steps = [
+    { label: "As-of — the fact valid on " + d + " (the fact_as_of query)",
+      cypher: "MATCH (f:Fact)-[:ABOUT]->(ent:Entity {id:'" + entity + "'})\nWHERE f.predicate = '" + predicate + "' AND f.valid_from <= date('" + d + "') AND (f.valid_to IS NULL OR f.valid_to > date('" + d + "'))\nRETURN f.id AS id, f.value AS value, f.statement AS statement, f.valid_from AS valid_from, f.valid_to AS valid_to" },
+    { label: "For contrast — the fact that is current today",
+      cypher: "MATCH (f:Fact)-[:ABOUT]->(ent:Entity {id:'" + entity + "'})\nWHERE f.predicate = '" + predicate + "' AND f.valid_to IS NULL\nRETURN f.id AS id, f.value AS value, f.statement AS statement, f.valid_from AS valid_from, f.valid_to AS valid_to" },
+  ];
+  const S = steps.map((s) => exec(s.cypher).rows);
+  const r = S[0][0], cur = S[1][0];
+  let answer;
+  if (!r) {
+    answer = "No <b>" + esc(entity) + "." + esc(predicate) + "</b> fact was valid on <b>" + esc(d) +
+      "</b> — the slot was empty then (or did not exist yet). The current-fact query would never tell you that; the as-of query can.";
+  } else {
+    answer = "On <b>" + esc(d) + "</b>, <b>" + esc(entity) + "." + esc(predicate) + "</b> was <b>" + esc(r.value) +
+      "</b> (" + esc(r.id) + ", valid " + esc(fmtVal(r.valid_from)) + " → " + esc(fmtVal(r.valid_to)) + ").<br><i>" + esc(r.statement) + "</i>";
+    if (cur && cur.id !== r.id) {
+      answer += "<br>Today the same slot holds <b>" + esc(cur.value) + "</b> (" + esc(cur.id) +
+        ") — the as-of answer and the current answer are different facts, and the graph knows both.";
+    } else if (cur) {
+      answer += "<br>That fact is still the current one today.";
+    }
+  }
+  const keys = [entity];
+  if (r) keys.push(r.id);
+  if (cur) keys.push(cur.id);
+  setHighlight(keys);
+  sessionQuestions++;
+  renderSteps("As-of explorer · " + entity + "." + predicate + " @ " + d, steps, S, answer, false);
+  $("#result").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
 /* ---------------- boot / rebuild ---------------- */
 async function buildDb() {
   if (db) { try { db.free(); } catch (e) { /* already freed */ } db = null; }
@@ -477,6 +535,7 @@ async function loadStore(name) {
   $("#storeNote").style.display = lanternOnly ? "" : "none";
   $("#storeLanternBtn").style.fontWeight = name === "lantern" ? "700" : "400";
   $("#storeRealBtn").style.fontWeight = name === "real" ? "700" : "400";
+  populateAsOf();
   return st;
 }
 
@@ -525,6 +584,11 @@ document.querySelectorAll("button[data-q]").forEach((b) => {
     try { runQuestion(b.dataset.q); }
     catch (e) { $("#result").innerHTML = "<div class='answer warnbox'><span class='err'>Query failed: " + esc(e.message) + "</span></div>"; }
   });
+});
+$("#asofEntity").addEventListener("change", syncAsOfPredicates);
+$("#asofBtn").addEventListener("click", () => {
+  try { runAsOf(); }
+  catch (e) { $("#result").innerHTML = "<div class='answer warnbox'><span class='err'>Query failed: " + esc(e.message) + "</span></div>"; }
 });
 $("#storeLanternBtn").addEventListener("click", async (e) => {
   if (storeName === "lantern") return;
