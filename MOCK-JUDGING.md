@@ -196,6 +196,23 @@ Dimension table (G2 focus, corrected):
 - **No external users.** Conceded since round 1 and still true.
   The beta kit exists; a kit is not usage.
 
+## Round 9 note (2026-12-11): the two pre-registered follow-ups
+
+- **Full set (N=500):** flat 221, graph-window 239,
+  graph-session 251. Discordant pairs **30-0** - the N=100
+  margin was not a subset artefact. The lead now also
+  appears in knowledge-update (+6) and temporal-reasoning
+  (+4); multi-session remains largest (+14).
+- **graph-budget (cap 3,000, fixed before implementation):**
+  50/100 at 2,929 average tokens - ahead of flat (49;
+  discordant 1-0), level with graph-window at ~37% fewer
+  tokens, 3 short of graph-session at ~29% of its cost. The
+  cost objection now has a measured frontier instead of a
+  single expensive point.
+- **We do not re-score.** The auditor's 93 stands until a
+  further independent audit prices these runs; one is
+  scheduled before the 2026-12-12 11:00 edit deadline.
+
 ## Gap history (rounds 1–5, condensed) and round 6
 
 Rounds 1–5 closed, in order: missing video (recorded; re-record
