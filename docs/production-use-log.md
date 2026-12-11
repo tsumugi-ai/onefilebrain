@@ -148,6 +148,44 @@ on the submission will be refreshed once more, on the morning of
 - **Store now:** **35 facts** (26 current, 9 superseded),
   **53 nodes, 120 relationships**, 5 episodes across 2 days.
 
+## Day 3 — session 6 (2026-12-12, night, a sixth process)
+
+The refresh session 5 recorded as ordered for the morning of
+2026-12-12 was moved up by the owner to the night before: he
+cannot act in the morning, so this run is the last push before
+the 11:00 JST edit deadline.
+
+- **Cold open:** session 6 read the then-current focus (pf35,
+  the fix pass complete, refresh pending) from the file alone
+  before writing.
+- **The execution:** pf36 supersedes pf35 — the final
+  Usefulness refresh executed tonight, in this run: session 6's
+  recording, a cold brief (session 7, below), the document sync
+  to the three-day counts, the Devpost final check, an
+  independent re-audit, and the full repository push. The same
+  session recorded the QNX line's completed-package state
+  (pf37: all six packages finished and re-audited; submissions
+  pending the owner's browser session).
+- **Post-write check:** a fresh view reads
+  prize_line.current_focus = pf36; pf35 reports `superseded`.
+  Stale-fact incidents: **0**, again.
+- **Store now:** **37 facts** (27 current, 10 superseded),
+  **56 nodes, 130 relationships**, 6 episodes across 3 days.
+
+## Day 3, later — session 7 (2026-12-12, a seventh process)
+
+- A seventh process that never ran sessions 1–6 opened the
+  file, asserted the current focus is pf36 (the executed final
+  pass) and not pf35 (the superseded morning plan), and
+  generated the line's post-Relate action brief
+  (`production-use/action-brief-2026-12-12.md`) from memory
+  reads alone — Relate closed, QNX submission next, Codegeist
+  after — then recorded the brief back into the memory
+  (pf38 + Artifact node).
+- **Store now:** **38 facts** (28 current, 10 superseded),
+  **59 nodes, 139 relationships**, 7 episodes across 3 days
+  (2026-12-09, 2026-12-11, 2026-12-12).
+
 ## Honest limits
 
 - The users are the builder organisation's own agents and its
@@ -155,9 +193,11 @@ on the submission will be refreshed once more, on the morning of
   unaffiliated external adoption; no external users are claimed.
 - Sessions 1–3 ran on 2026-12-09 because that is the day the
   line's state genuinely reversed twice; sessions 4 and 5 ran on
-  2026-12-11, the day it reversed twice more. The file is the
+  2026-12-11, the day it reversed twice more; sessions 6 and 7
+  ran on the night of 2026-12-12 because the owner moved the
+  final pass up from the morning. The file is the
   line's live store going forward, and this log records its use
   as it happens.
 - Scale evidence for the product lives in the sealed benchmarks;
   this store is deliberately the size of the real state it tracks
-  (35 facts), not a synthetic enlargement of it.
+  (38 facts), not a synthetic enlargement of it.
