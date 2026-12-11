@@ -389,6 +389,27 @@ used ~8x flat's context tokens (10,060 vs 1,261 average per
 question). Full results and per-type breakdown:
 [`benchmark/external_results_n100.md`](benchmark/external_results_n100.md).
 
+Full set, also pre-registered (same addendum): all 500
+instances - **flat 221/500, graph-window 239/500,
+graph-session 251/500**. The subset ordering holds at full
+scale, and the margin is one-directional: graph-session
+answers 30 questions flat misses and loses none that flat
+answers (discordant pairs 30-0). The lead is largest in
+multi-session questions (61 vs 47) and now also appears in
+knowledge-update (61 vs 55) and temporal-reasoning (35 vs
+31), both of which tied at N = 100:
+[`benchmark/external_results_full.md`](benchmark/external_results_full.md).
+
+The cost objection is answered with a fourth condition,
+graph-budget (pre-registered in the same addendum):
+whole-session traversal admitted under a hard 3,000-token
+cap scores **50/100 at 2,929 average tokens** - ahead of
+flat (49/100, discordant 1-0), level with graph-window at
+~37% fewer tokens, and 3 short of graph-session's 53 at
+~29% of its token cost. The recall/cost frontier is
+measured, not asserted:
+[`benchmark/external_results_budget.md`](benchmark/external_results_budget.md).
+
 ## For judges: verify everything in five minutes
 
 ```sh

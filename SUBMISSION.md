@@ -125,7 +125,14 @@ pre-registered scale-up to N = 100 (addendum committed before
 the run) breaks the draw: **flat 49/100, graph-window 50/100,
 graph-session 53/100**, the margin concentrated in
 multi-session questions (`benchmark/external_results_n100.md`).
-The
+On the full 500-instance set (same pre-registered addendum)
+the ordering holds and widens: **flat 221/500, graph-session
+251/500, discordant pairs 30-0**, the lead largest in
+multi-session questions (61 vs 47). A fourth, budgeted
+condition (traversal under a 3,000-token cap) scores 50/100
+at 2,929 average tokens, so the recall/cost frontier is
+measured too (`benchmark/external_results_full.md`,
+`benchmark/external_results_budget.md`). The
 graph's margins in the sealed suites come from the extracted
 fact layer; the external run is there to bound that claim, not
 to extend it.

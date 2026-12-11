@@ -68,6 +68,24 @@ per-instance table is published with each result.
   lost lead bounds the claim the other way, and will be
   reported as such.
 
-## Outcome
+## Outcome (runs executed 2026-12-11, published as pre-registered)
 
-_To be filled in after the runs, exactly as measured._
+**Run A - full set (N=500):** flat 221/500, graph-window
+239/500, **graph-session 251/500**. The N=100 ordering holds at
+full scale and the margin is one-directional: graph-session
+answers 30 questions flat misses and loses none that flat
+answers (**discordant pairs 30-0**). By type, the lead is
+largest in multi-session (61 vs 47) and now also appears in
+knowledge-update (61 vs 55) and temporal-reasoning (35 vs 31),
+which tied at N=100. Full table:
+`benchmark/external_results_full.md`.
+
+**Run B - graph-budget (N=100, cap 3,000):** **50/100** at
+2,929 average context tokens - ahead of flat (49/100,
+discordant 1-0), level with graph-window (50/100) at ~37%
+fewer tokens (2,929 vs 4,626), and 3 short of graph-session
+(53/100) at ~29% of its token cost (2,929 vs 10,060). The cap
+bounds the lead, as registered: budgeting keeps a thin,
+one-directional edge over flat, not the full session margin.
+The recall/cost frontier is now four measured points, not one
+expensive one. Full table: `benchmark/external_results_budget.md`.
